@@ -1,0 +1,18 @@
+name = "x-street-2"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./.test/d1/site"
+binding = "ASSETS"
+run_worker_first = ["/", "/card", "/card/", "/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "x-street-2-db"
+database_id = "4f074dd0-6c84-4a10-96e4-60d12bc42685"
+
+[build]
+command = "python3 build_cache.py"

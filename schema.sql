@@ -1,0 +1,20 @@
+CREATE TABLE places (
+ id TEXT PRIMARY KEY COLLATE NOCASE,
+ x INTEGER NOT NULL, z INTEGER NOT NULL,
+ plot TEXT NOT NULL, profile TEXT,
+ updated INTEGER NOT NULL DEFAULT 0,
+ UNIQUE(x,z),
+ CHECK(json_extract(plot,'$.id')=id AND json_extract(plot,'$.x')=x AND json_extract(plot,'$.z')=z)
+);
+CREATE TABLE portraits(url TEXT PRIMARY KEY, image TEXT NOT NULL);
+
+CREATE TABLE IF NOT EXISTS battle_homes (
+ browser TEXT PRIMARY KEY NOT NULL,
+ handle TEXT NOT NULL REFERENCES places(id)
+);
+CREATE TABLE IF NOT EXISTS battle_wins (
+ browser TEXT PRIMARY KEY NOT NULL,
+ handle TEXT NOT NULL REFERENCES places(id),
+ elapsed_ms INTEGER NOT NULL CHECK(elapsed_ms > 0)
+);
+CREATE INDEX IF NOT EXISTS battle_time ON battle_wins(elapsed_ms);

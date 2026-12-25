@@ -1,0 +1,13 @@
+server {
+  listen 80;
+  server_name x2.tiandiyoyo.com;
+  access_log /data/wwwlogs/x2.tiandiyoyo.com_nginx.log combined;
+  root /data/wwwroot/x2.tiandiyoyo.com;
+  charset utf-8;
+  index index.html;
+  location /.well-known/acme-challenge/ {
+    root /data/wwwroot/x2.tiandiyoyo.com;
+  }
+  location = /robots.txt { try_files /robots.txt =404; }
+  location / { try_files $uri $uri/ /index.html; }
+}

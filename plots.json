@@ -1,0 +1,4689 @@
+[
+  {
+    "id": "ZHAOlb8r",
+    "x": -83,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "Xqqc1w",
+    "x": -39,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "julsix2333",
+    "x": -17,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "peng815",
+    "x": -17,
+    "z": 39,
+    "turn": 1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "Waterfullsun",
+    "x": -17,
+    "z": 61,
+    "turn": 1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "hanqing1120",
+    "x": -17,
+    "z": 83,
+    "turn": 1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "Wutongshu2732",
+    "x": -39,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "abc123953468547",
+    "x": -61,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "DawangDev",
+    "x": -83,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "Pengchenop",
+    "x": -105,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "choiceone88",
+    "x": -105,
+    "z": 83,
+    "turn": -1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "公园",
+    "x": -105,
+    "z": 61,
+    "turn": -1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "AppleGan97",
+    "x": -105,
+    "z": 39,
+    "turn": -1,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "HieOrbit",
+    "x": -83,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "学校",
+    "x": -61,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "l1483705",
+    "x": -39,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "DISONYYDS",
+    "x": -17,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "yisvin",
+    "x": -17,
+    "z": -83,
+    "turn": 1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "kakabb88",
+    "x": -17,
+    "z": -61,
+    "turn": 1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "EVAtk7b",
+    "x": -17,
+    "z": -39,
+    "turn": 1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "MrPeanutVlog",
+    "x": -39,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "SeanAPanda",
+    "x": -61,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "FileS645",
+    "x": -83,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "LabaoG29889",
+    "x": -105,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "wrt_win",
+    "x": -105,
+    "z": -39,
+    "turn": -1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "wjamdoing",
+    "x": -105,
+    "z": -61,
+    "turn": -1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "z1530359581",
+    "x": -105,
+    "z": -83,
+    "turn": -1,
+    "owner": false,
+    "zone": 1
+  },
+  {
+    "id": "Gqing0930",
+    "x": 39,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "QianRay_xiao",
+    "x": 61,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "363185052L",
+    "x": 83,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "IWVRsaOuHo2dFxo",
+    "x": 105,
+    "z": -105,
+    "turn": 2,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "G1383290",
+    "x": 105,
+    "z": -83,
+    "turn": 1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "运动场",
+    "x": 105,
+    "z": -61,
+    "turn": 1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "Icechenbb1",
+    "x": 105,
+    "z": -39,
+    "turn": 1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "cheny71674110",
+    "x": 83,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "NiuNiu99911",
+    "x": 61,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "yueqi02",
+    "x": 39,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "tiandi_zhang",
+    "x": 17,
+    "z": -17,
+    "turn": 0,
+    "owner": true,
+    "zone": 2
+  },
+  {
+    "id": "wubuke_",
+    "x": 17,
+    "z": -39,
+    "turn": -1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "xiaoxie80",
+    "x": 17,
+    "z": -61,
+    "turn": -1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "mftai666",
+    "x": 17,
+    "z": -83,
+    "turn": -1,
+    "owner": false,
+    "zone": 2
+  },
+  {
+    "id": "XINSHIDAIGO",
+    "x": 39,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "humoni_moonix",
+    "x": 61,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "sujing110",
+    "x": 83,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "taketokennn",
+    "x": 105,
+    "z": 39,
+    "turn": 1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "RichWang013",
+    "x": 105,
+    "z": 61,
+    "turn": 1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "iecbearli",
+    "x": 105,
+    "z": 83,
+    "turn": 1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "heydengai",
+    "x": 83,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "商场",
+    "x": 61,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "Bitcoin_2026",
+    "x": 39,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "9ovovov",
+    "x": 17,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "WKXbud",
+    "x": 17,
+    "z": 83,
+    "turn": -1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "MuY_TF001",
+    "x": 17,
+    "z": 39,
+    "turn": -1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "lang75464",
+    "owner": false,
+    "x": -17,
+    "z": -17,
+    "turn": 0,
+    "zone": 1
+  },
+  {
+    "id": "wangjiankang9",
+    "owner": false,
+    "x": 17,
+    "z": 17,
+    "turn": 2,
+    "zone": 4
+  },
+  {
+    "id": "mengmengair",
+    "owner": false,
+    "x": 17,
+    "z": -105,
+    "turn": 2,
+    "zone": 2
+  },
+  {
+    "id": "bio1098895",
+    "owner": false,
+    "x": 105,
+    "z": -17,
+    "turn": 0,
+    "zone": 2
+  },
+  {
+    "id": "leodefii",
+    "owner": false,
+    "x": -105,
+    "z": 17,
+    "turn": 2,
+    "zone": 3
+  },
+  {
+    "id": "SICTWen",
+    "owner": false,
+    "x": 105,
+    "z": 17,
+    "turn": 2,
+    "zone": 4
+  },
+  {
+    "id": "lixngyng5",
+    "owner": false,
+    "x": -17,
+    "z": 105,
+    "turn": 0,
+    "zone": 3
+  },
+  {
+    "id": "iamdailun",
+    "owner": false,
+    "x": -105,
+    "z": -105,
+    "turn": 2,
+    "zone": 1
+  },
+  {
+    "id": "kuailewenhao",
+    "owner": false,
+    "x": 105,
+    "z": 105,
+    "turn": 0,
+    "zone": 4
+  },
+  {
+    "id": "shho91425216",
+    "owner": false,
+    "x": 139,
+    "z": -17,
+    "turn": -1,
+    "zone": 5
+  },
+  {
+    "id": "even366",
+    "owner": false,
+    "x": 139,
+    "z": -39,
+    "turn": -1,
+    "zone": 5
+  },
+  {
+    "id": "JJBrainLoot",
+    "owner": false,
+    "x": 139,
+    "z": -61,
+    "turn": -1,
+    "zone": 5
+  },
+  {
+    "id": "laochen128",
+    "owner": false,
+    "x": 139,
+    "z": -83,
+    "turn": -1,
+    "zone": 5
+  },
+  {
+    "id": "realTigerLiang",
+    "owner": false,
+    "x": 139,
+    "z": -105,
+    "turn": -1,
+    "zone": 5
+  },
+  {
+    "id": "lifengtian2026",
+    "owner": false,
+    "x": 161,
+    "z": -17,
+    "turn": 0,
+    "zone": 5
+  },
+  {
+    "id": "LiangXiong_chat",
+    "owner": false,
+    "x": 161,
+    "z": -105,
+    "turn": 2,
+    "zone": 5
+  },
+  {
+    "id": "fchn161037",
+    "owner": false,
+    "x": 183,
+    "z": -105,
+    "turn": 2,
+    "zone": 5
+  },
+  {
+    "id": "Liuting3r",
+    "owner": false,
+    "x": 83,
+    "z": -349,
+    "turn": 2,
+    "zone": 34
+  },
+  {
+    "id": "lanmeiking",
+    "owner": false,
+    "x": 205,
+    "z": -105,
+    "turn": 2,
+    "zone": 5
+  },
+  {
+    "id": "wangpangpang126",
+    "owner": false,
+    "x": 227,
+    "z": -17,
+    "turn": 0,
+    "zone": 5
+  },
+  {
+    "id": "TCL7788",
+    "owner": false,
+    "x": 227,
+    "z": -39,
+    "turn": 1,
+    "zone": 5
+  },
+  {
+    "id": "baibaikei",
+    "owner": false,
+    "x": 227,
+    "z": -61,
+    "turn": 1,
+    "zone": 5
+  },
+  {
+    "id": "xutongtong",
+    "owner": false,
+    "x": 227,
+    "z": -83,
+    "turn": 1,
+    "zone": 5
+  },
+  {
+    "id": "Taoism168168",
+    "owner": false,
+    "x": 227,
+    "z": -105,
+    "turn": 2,
+    "zone": 5
+  },
+  {
+    "id": "wudawei8848",
+    "owner": false,
+    "x": 139,
+    "z": 105,
+    "turn": -1,
+    "zone": 6
+  },
+  {
+    "id": "tmhyt1",
+    "owner": false,
+    "x": 139,
+    "z": 83,
+    "turn": -1,
+    "zone": 6
+  },
+  {
+    "id": "Yuanxing_999",
+    "owner": false,
+    "x": 139,
+    "z": 61,
+    "turn": -1,
+    "zone": 6
+  },
+  {
+    "id": "andy604285",
+    "owner": false,
+    "x": 139,
+    "z": 39,
+    "turn": -1,
+    "zone": 6
+  },
+  {
+    "id": "HeZhi59010",
+    "owner": false,
+    "x": 139,
+    "z": 17,
+    "turn": -1,
+    "zone": 6
+  },
+  {
+    "id": "feijiu613",
+    "owner": false,
+    "x": 161,
+    "z": 105,
+    "turn": 0,
+    "zone": 6
+  },
+  {
+    "id": "AasenVS",
+    "owner": false,
+    "x": 161,
+    "z": 17,
+    "turn": 2,
+    "zone": 6
+  },
+  {
+    "id": "aoi_sola",
+    "owner": false,
+    "x": 183,
+    "z": 105,
+    "turn": 0,
+    "zone": 6,
+    "narrow": true
+  },
+  {
+    "id": "AIProfolio",
+    "owner": false,
+    "x": 183,
+    "z": 17,
+    "turn": 2,
+    "zone": 6
+  },
+  {
+    "id": "lwqbepk",
+    "owner": false,
+    "x": 61,
+    "z": -349,
+    "turn": 2,
+    "zone": 34
+  },
+  {
+    "id": "niuma8895",
+    "owner": false,
+    "x": 205,
+    "z": 17,
+    "turn": 2,
+    "zone": 6
+  },
+  {
+    "id": "Ccoiako",
+    "owner": false,
+    "x": 227,
+    "z": 105,
+    "turn": 0,
+    "zone": 6
+  },
+  {
+    "id": "CharlesShang66",
+    "owner": false,
+    "x": 227,
+    "z": 39,
+    "turn": 1,
+    "zone": 6
+  },
+  {
+    "id": "angus5788",
+    "owner": false,
+    "x": 227,
+    "z": 17,
+    "turn": 2,
+    "zone": 6
+  },
+  {
+    "id": "babykingmaxking",
+    "owner": false,
+    "x": 139,
+    "z": 139,
+    "turn": 2,
+    "zone": 7
+  },
+  {
+    "id": "deepsea1699",
+    "owner": false,
+    "x": 161,
+    "z": 139,
+    "turn": 2,
+    "zone": 7
+  },
+  {
+    "id": "Ian32xz",
+    "owner": false,
+    "x": 183,
+    "z": 139,
+    "turn": 2,
+    "zone": 7
+  },
+  {
+    "id": "jerrychen0awi",
+    "owner": false,
+    "x": 227,
+    "z": 139,
+    "turn": 2,
+    "zone": 7
+  },
+  {
+    "id": "likebookmark",
+    "owner": false,
+    "x": 139,
+    "z": 161,
+    "turn": -1,
+    "zone": 7
+  },
+  {
+    "id": "mia0crrgyq",
+    "owner": false,
+    "x": 227,
+    "z": 183,
+    "turn": 1,
+    "zone": 7
+  },
+  {
+    "id": "Pavotttt",
+    "owner": false,
+    "x": 227,
+    "z": 205,
+    "turn": 1,
+    "zone": 7
+  },
+  {
+    "id": "hgp_han",
+    "owner": false,
+    "x": 139,
+    "z": 227,
+    "turn": -1,
+    "zone": 7
+  },
+  {
+    "id": "serendipitycc6",
+    "owner": false,
+    "x": 205,
+    "z": 227,
+    "turn": 0,
+    "zone": 7
+  },
+  {
+    "id": "liqing732676",
+    "owner": false,
+    "x": 39,
+    "z": -349,
+    "turn": 2,
+    "zone": 34
+  },
+  {
+    "id": "Theo_Mile",
+    "owner": false,
+    "x": 17,
+    "z": 139,
+    "turn": 2,
+    "zone": 8
+  },
+  {
+    "id": "withsunny3",
+    "owner": false,
+    "x": 39,
+    "z": 139,
+    "turn": 2,
+    "zone": 8
+  },
+  {
+    "id": "UntamedFutures",
+    "owner": false,
+    "x": 61,
+    "z": 139,
+    "turn": 2,
+    "zone": 8
+  },
+  {
+    "id": "VoltBuddy",
+    "owner": false,
+    "x": 83,
+    "z": 139,
+    "turn": 2,
+    "zone": 8
+  },
+  {
+    "id": "songsanren",
+    "owner": false,
+    "x": 105,
+    "z": 139,
+    "turn": 2,
+    "zone": 8
+  },
+  {
+    "id": "oncedeity",
+    "owner": false,
+    "x": 17,
+    "z": 161,
+    "turn": -1,
+    "zone": 8
+  },
+  {
+    "id": "YangExplores",
+    "owner": false,
+    "x": 105,
+    "z": 161,
+    "turn": 1,
+    "zone": 8
+  },
+  {
+    "id": "lbang_2580",
+    "owner": false,
+    "x": 17,
+    "z": -349,
+    "turn": -1,
+    "zone": 34
+  },
+  {
+    "id": "wang_yi35656",
+    "owner": false,
+    "x": 17,
+    "z": 205,
+    "turn": -1,
+    "zone": 8
+  },
+  {
+    "id": "zhouruhe5416",
+    "owner": false,
+    "x": 105,
+    "z": 205,
+    "turn": 1,
+    "zone": 8
+  },
+  {
+    "id": "someoneluan",
+    "owner": false,
+    "x": 17,
+    "z": 227,
+    "turn": -1,
+    "zone": 8
+  },
+  {
+    "id": "Hanaanaaan",
+    "owner": false,
+    "x": 39,
+    "z": 227,
+    "turn": 0,
+    "zone": 8
+  },
+  {
+    "id": "LudamoCrypto",
+    "owner": false,
+    "x": 61,
+    "z": 227,
+    "turn": 0,
+    "zone": 8
+  },
+  {
+    "id": "Super_Man_low",
+    "owner": false,
+    "x": 83,
+    "z": 227,
+    "turn": 0,
+    "zone": 8
+  },
+  {
+    "id": "wushanyunyu1",
+    "owner": false,
+    "x": 105,
+    "z": 227,
+    "turn": 1,
+    "zone": 8
+  },
+  {
+    "id": "HAOqbvhs",
+    "owner": false,
+    "x": -105,
+    "z": 139,
+    "turn": 2,
+    "zone": 9
+  },
+  {
+    "id": "zhouuohzz",
+    "owner": false,
+    "x": -83,
+    "z": 139,
+    "turn": 2,
+    "zone": 9
+  },
+  {
+    "id": "YoungNoWude",
+    "owner": false,
+    "x": -61,
+    "z": 139,
+    "turn": 2,
+    "zone": 9
+  },
+  {
+    "id": "ant202013",
+    "owner": false,
+    "x": -39,
+    "z": 139,
+    "turn": 2,
+    "zone": 9
+  },
+  {
+    "id": "coxn3187",
+    "owner": false,
+    "x": -17,
+    "z": 139,
+    "turn": 2,
+    "zone": 9
+  },
+  {
+    "id": "HelloLillli",
+    "owner": false,
+    "x": -105,
+    "z": 161,
+    "turn": -1,
+    "zone": 9
+  },
+  {
+    "id": "jkcming",
+    "owner": false,
+    "x": -105,
+    "z": 205,
+    "turn": -1,
+    "zone": 9
+  },
+  {
+    "id": "quietpartsx",
+    "owner": false,
+    "x": -17,
+    "z": 205,
+    "turn": 1,
+    "zone": 9
+  },
+  {
+    "id": "jackdav18740243",
+    "owner": false,
+    "x": -105,
+    "z": 227,
+    "turn": -1,
+    "zone": 9
+  },
+  {
+    "id": "DaVinJ67",
+    "owner": false,
+    "x": -83,
+    "z": 227,
+    "turn": 0,
+    "zone": 9
+  },
+  {
+    "id": "deepUniverse999",
+    "owner": false,
+    "x": 227,
+    "z": -261,
+    "turn": 0,
+    "zone": 35
+  },
+  {
+    "id": "QWQ0857QWQ",
+    "owner": false,
+    "x": -39,
+    "z": 227,
+    "turn": 0,
+    "zone": 9
+  },
+  {
+    "id": "jayjayhow0419",
+    "owner": false,
+    "x": -17,
+    "z": 227,
+    "turn": 1,
+    "zone": 9
+  },
+  {
+    "id": "LenardReads",
+    "owner": false,
+    "x": -139,
+    "z": 139,
+    "turn": 1,
+    "zone": 10
+  },
+  {
+    "id": "laotan",
+    "owner": false,
+    "x": -139,
+    "z": 161,
+    "turn": 1,
+    "zone": 10
+  },
+  {
+    "id": "linxiyu85",
+    "owner": false,
+    "x": -139,
+    "z": 183,
+    "turn": 1,
+    "zone": 10
+  },
+  {
+    "id": "lijian0831",
+    "owner": false,
+    "x": -139,
+    "z": 205,
+    "turn": 1,
+    "zone": 10
+  },
+  {
+    "id": "LIYUNLONG1111",
+    "owner": false,
+    "x": -139,
+    "z": 227,
+    "turn": 1,
+    "zone": 10
+  },
+  {
+    "id": "heimagege",
+    "owner": false,
+    "x": -161,
+    "z": 139,
+    "turn": 2,
+    "zone": 10
+  },
+  {
+    "id": "MatongMR",
+    "owner": false,
+    "x": -161,
+    "z": 227,
+    "turn": 0,
+    "zone": 10
+  },
+  {
+    "id": "misa201001",
+    "owner": false,
+    "x": 205,
+    "z": -261,
+    "turn": 0,
+    "zone": 35
+  },
+  {
+    "id": "JustAsukaHF",
+    "owner": false,
+    "x": -205,
+    "z": 139,
+    "turn": 2,
+    "zone": 10
+  },
+  {
+    "id": "InkEagleVision",
+    "owner": false,
+    "x": -205,
+    "z": 227,
+    "turn": 0,
+    "zone": 10
+  },
+  {
+    "id": "02gaolengsegu",
+    "owner": false,
+    "x": -227,
+    "z": 139,
+    "turn": 2,
+    "zone": 10
+  },
+  {
+    "id": "Qianliyyds",
+    "owner": false,
+    "x": -227,
+    "z": 161,
+    "turn": -1,
+    "zone": 10
+  },
+  {
+    "id": "chenyilei2017",
+    "owner": false,
+    "x": -227,
+    "z": 183,
+    "turn": -1,
+    "zone": 10
+  },
+  {
+    "id": "3_1_415926",
+    "owner": false,
+    "x": -227,
+    "z": 205,
+    "turn": -1,
+    "zone": 10
+  },
+  {
+    "id": "DaFuXiao",
+    "owner": false,
+    "x": -227,
+    "z": 227,
+    "turn": 0,
+    "zone": 10
+  },
+  {
+    "id": "ZSS_HK",
+    "owner": false,
+    "x": -139,
+    "z": 17,
+    "turn": 1,
+    "zone": 11
+  },
+  {
+    "id": "gulaozi",
+    "owner": false,
+    "x": -139,
+    "z": 39,
+    "turn": 1,
+    "zone": 11
+  },
+  {
+    "id": "harryhuang0202",
+    "owner": false,
+    "x": -139,
+    "z": 61,
+    "turn": 1,
+    "zone": 11
+  },
+  {
+    "id": "brandon_bai",
+    "owner": false,
+    "x": -139,
+    "z": 83,
+    "turn": 1,
+    "zone": 11
+  },
+  {
+    "id": "CCtaking",
+    "owner": false,
+    "x": -161,
+    "z": 17,
+    "turn": 2,
+    "zone": 11
+  },
+  {
+    "id": "Kinzhixun",
+    "owner": false,
+    "x": -161,
+    "z": 105,
+    "turn": 0,
+    "zone": 11
+  },
+  {
+    "id": "zEcNaF5eZm87238",
+    "owner": false,
+    "x": -183,
+    "z": 105,
+    "turn": 0,
+    "zone": 11
+  },
+  {
+    "id": "Lelelena147",
+    "owner": false,
+    "x": -205,
+    "z": 17,
+    "turn": 2,
+    "zone": 11
+  },
+  {
+    "id": "fffo78341202",
+    "owner": false,
+    "x": -205,
+    "z": 105,
+    "turn": 0,
+    "zone": 11
+  },
+  {
+    "id": "CurHoward",
+    "owner": false,
+    "x": -227,
+    "z": 17,
+    "turn": 2,
+    "zone": 11
+  },
+  {
+    "id": "Kisssbk",
+    "owner": false,
+    "x": -227,
+    "z": 39,
+    "turn": -1,
+    "zone": 11
+  },
+  {
+    "id": "LovesangR",
+    "owner": false,
+    "x": -227,
+    "z": 61,
+    "turn": -1,
+    "zone": 11
+  },
+  {
+    "id": "Masionww",
+    "owner": false,
+    "x": 183,
+    "z": -261,
+    "turn": 0,
+    "zone": 35
+  },
+  {
+    "id": "yi_jing94918",
+    "owner": false,
+    "x": -227,
+    "z": 105,
+    "turn": 0,
+    "zone": 11
+  },
+  {
+    "id": "thevernaldawn",
+    "owner": false,
+    "x": -139,
+    "z": -83,
+    "turn": 1,
+    "zone": 12
+  },
+  {
+    "id": "CZ_HEYI",
+    "owner": false,
+    "x": -139,
+    "z": -61,
+    "turn": 1,
+    "zone": 12
+  },
+  {
+    "id": "Blackbear14vk",
+    "owner": false,
+    "x": -139,
+    "z": -17,
+    "turn": 1,
+    "zone": 12
+  },
+  {
+    "id": "cnn_o6",
+    "owner": false,
+    "x": -161,
+    "z": -105,
+    "turn": 2,
+    "zone": 12
+  },
+  {
+    "id": "Tian981020",
+    "owner": false,
+    "x": -161,
+    "z": -17,
+    "turn": 0,
+    "zone": 12
+  },
+  {
+    "id": "1n4j365",
+    "owner": false,
+    "x": 161,
+    "z": -261,
+    "turn": 0,
+    "zone": 35
+  },
+  {
+    "id": "sgecqz",
+    "owner": false,
+    "x": -205,
+    "z": -105,
+    "turn": 2,
+    "zone": 12
+  },
+  {
+    "id": "Ihaveafriend0",
+    "owner": false,
+    "x": -205,
+    "z": -17,
+    "turn": 0,
+    "zone": 12
+  },
+  {
+    "id": "VC_kxs",
+    "owner": false,
+    "x": -227,
+    "z": -105,
+    "turn": 2,
+    "zone": 12
+  },
+  {
+    "id": "Jeff_chen0315",
+    "owner": false,
+    "x": -227,
+    "z": -83,
+    "turn": -1,
+    "zone": 12
+  },
+  {
+    "id": "EkkoBTC",
+    "owner": false,
+    "x": -227,
+    "z": -61,
+    "turn": -1,
+    "zone": 12
+  },
+  {
+    "id": "grow_fishing",
+    "owner": false,
+    "x": -227,
+    "z": -39,
+    "turn": -1,
+    "zone": 12
+  },
+  {
+    "id": "biquanjinmayi",
+    "owner": false,
+    "x": -227,
+    "z": -17,
+    "turn": 0,
+    "zone": 12
+  },
+  {
+    "id": "Web3shiguangzhe",
+    "owner": false,
+    "x": -139,
+    "z": -139,
+    "turn": 0,
+    "zone": 13
+  },
+  {
+    "id": "fngmn134813",
+    "owner": false,
+    "x": -161,
+    "z": -139,
+    "turn": 0,
+    "zone": 13
+  },
+  {
+    "id": "BTC_TIANMU",
+    "owner": false,
+    "x": -183,
+    "z": -139,
+    "turn": 0,
+    "zone": 13
+  },
+  {
+    "id": "No00C3",
+    "owner": false,
+    "x": -205,
+    "z": -139,
+    "turn": 0,
+    "zone": 13
+  },
+  {
+    "id": "xuxiaoxiao666",
+    "owner": false,
+    "x": -227,
+    "z": -139,
+    "turn": 0,
+    "zone": 13
+  },
+  {
+    "id": "2025jiker",
+    "owner": false,
+    "x": -139,
+    "z": -161,
+    "turn": 1,
+    "zone": 13
+  },
+  {
+    "id": "Yuan8028",
+    "owner": false,
+    "x": -227,
+    "z": -161,
+    "turn": -1,
+    "zone": 13
+  },
+  {
+    "id": "Dammmuadr8",
+    "owner": false,
+    "x": -139,
+    "z": -183,
+    "turn": 1,
+    "zone": 13
+  },
+  {
+    "id": "xuliang198241",
+    "owner": false,
+    "x": 139,
+    "z": -261,
+    "turn": 0,
+    "zone": 35
+  },
+  {
+    "id": "xiaolikpo",
+    "owner": false,
+    "x": -139,
+    "z": -205,
+    "turn": 1,
+    "zone": 13
+  },
+  {
+    "id": "0x123dead",
+    "owner": false,
+    "x": -227,
+    "z": -205,
+    "turn": -1,
+    "zone": 13
+  },
+  {
+    "id": "0xEthan666",
+    "owner": false,
+    "x": -139,
+    "z": -227,
+    "turn": 1,
+    "zone": 13
+  },
+  {
+    "id": "HenryGu27795521",
+    "owner": false,
+    "x": -161,
+    "z": -227,
+    "turn": 2,
+    "zone": 13
+  },
+  {
+    "id": "Sunmouren33kb",
+    "owner": false,
+    "x": -183,
+    "z": -227,
+    "turn": 2,
+    "zone": 13
+  },
+  {
+    "id": "ahuangchat",
+    "owner": false,
+    "x": -205,
+    "z": -227,
+    "turn": 2,
+    "zone": 13
+  },
+  {
+    "id": "LIdayi1519",
+    "owner": false,
+    "x": -227,
+    "z": -227,
+    "turn": -1,
+    "zone": 13
+  },
+  {
+    "id": "FranzLuka",
+    "owner": false,
+    "x": -17,
+    "z": -139,
+    "turn": 0,
+    "zone": 14
+  },
+  {
+    "id": "a10025250",
+    "owner": false,
+    "x": -39,
+    "z": -139,
+    "turn": 0,
+    "zone": 14
+  },
+  {
+    "id": "Alexjjang7",
+    "owner": false,
+    "x": -61,
+    "z": -139,
+    "turn": 0,
+    "zone": 14
+  },
+  {
+    "id": "Yaoliwy",
+    "owner": false,
+    "x": -83,
+    "z": -139,
+    "turn": 0,
+    "zone": 14
+  },
+  {
+    "id": "syexiansheng",
+    "owner": false,
+    "x": -105,
+    "z": -139,
+    "turn": 0,
+    "zone": 14
+  },
+  {
+    "id": "RaymondXChannel",
+    "owner": false,
+    "x": -17,
+    "z": -161,
+    "turn": 1,
+    "zone": 14
+  },
+  {
+    "id": "BitHunterCN",
+    "owner": false,
+    "x": -105,
+    "z": -161,
+    "turn": -1,
+    "zone": 14
+  },
+  {
+    "id": "CJDS1314",
+    "owner": false,
+    "x": -17,
+    "z": -183,
+    "turn": 1,
+    "zone": 14
+  },
+  {
+    "id": "ai_caixia",
+    "owner": false,
+    "x": -105,
+    "z": -183,
+    "turn": -1,
+    "zone": 14
+  },
+  {
+    "id": "htcm202326170",
+    "owner": false,
+    "x": -17,
+    "z": -205,
+    "turn": 1,
+    "zone": 14
+  },
+  {
+    "id": "CanYueChangFeng",
+    "owner": false,
+    "x": -105,
+    "z": -205,
+    "turn": -1,
+    "zone": 14
+  },
+  {
+    "id": "juanmao",
+    "owner": false,
+    "x": -17,
+    "z": -227,
+    "turn": 1,
+    "zone": 14
+  },
+  {
+    "id": "chlovelyn",
+    "owner": false,
+    "x": -39,
+    "z": -227,
+    "turn": 2,
+    "zone": 14
+  },
+  {
+    "id": "62qoe",
+    "owner": false,
+    "x": 227,
+    "z": -283,
+    "turn": 1,
+    "zone": 35
+  },
+  {
+    "id": "changyouxi",
+    "owner": false,
+    "x": -83,
+    "z": -227,
+    "turn": 2,
+    "zone": 14
+  },
+  {
+    "id": "Mileson07",
+    "owner": false,
+    "x": -105,
+    "z": -227,
+    "turn": -1,
+    "zone": 14
+  },
+  {
+    "id": "realchendahuang",
+    "owner": false,
+    "x": 105,
+    "z": -139,
+    "turn": 0,
+    "zone": 15
+  },
+  {
+    "id": "chenergou1996",
+    "owner": false,
+    "x": 83,
+    "z": -139,
+    "turn": 0,
+    "zone": 15
+  },
+  {
+    "id": "CYong39513",
+    "owner": false,
+    "x": 61,
+    "z": -139,
+    "turn": 0,
+    "zone": 15
+  },
+  {
+    "id": "80PWWHnI6U17485",
+    "owner": false,
+    "x": 39,
+    "z": -139,
+    "turn": 0,
+    "zone": 15
+  },
+  {
+    "id": "jackiez000",
+    "owner": false,
+    "x": 17,
+    "z": -139,
+    "turn": 0,
+    "zone": 15
+  },
+  {
+    "id": "ZHAOibkr",
+    "owner": false,
+    "x": 105,
+    "z": -161,
+    "turn": 1,
+    "zone": 15
+  },
+  {
+    "id": "asi5201",
+    "owner": false,
+    "x": 17,
+    "z": -161,
+    "turn": -1,
+    "zone": 15
+  },
+  {
+    "id": "dashiAIxz",
+    "owner": false,
+    "x": 105,
+    "z": -183,
+    "turn": 1,
+    "zone": 15
+  },
+  {
+    "id": "5tdgha",
+    "owner": false,
+    "x": 139,
+    "z": -283,
+    "turn": -1,
+    "zone": 35
+  },
+  {
+    "id": "LogicNonse",
+    "owner": false,
+    "x": 105,
+    "z": -205,
+    "turn": 1,
+    "zone": 15
+  },
+  {
+    "id": "DunYex",
+    "owner": false,
+    "x": 17,
+    "z": -205,
+    "turn": -1,
+    "zone": 15
+  },
+  {
+    "id": "kykylin77",
+    "owner": false,
+    "x": 105,
+    "z": -227,
+    "turn": 1,
+    "zone": 15
+  },
+  {
+    "id": "Dicknpxl",
+    "owner": false,
+    "x": 83,
+    "z": -227,
+    "turn": 2,
+    "zone": 15
+  },
+  {
+    "id": "DoodooDuckBaby",
+    "owner": false,
+    "x": 61,
+    "z": -227,
+    "turn": 2,
+    "zone": 15
+  },
+  {
+    "id": "nasi79874",
+    "owner": false,
+    "x": 39,
+    "z": -227,
+    "turn": 2,
+    "zone": 15
+  },
+  {
+    "id": "dengyufei42",
+    "owner": false,
+    "x": 17,
+    "z": -227,
+    "turn": -1,
+    "zone": 15
+  },
+  {
+    "id": "liamAlpha_cn",
+    "owner": false,
+    "x": 139,
+    "z": -139,
+    "turn": -1,
+    "zone": 16
+  },
+  {
+    "id": "ChenY390353",
+    "owner": false,
+    "x": 227,
+    "z": -305,
+    "turn": 1,
+    "zone": 35
+  },
+  {
+    "id": "frankiee_cs",
+    "owner": false,
+    "x": 139,
+    "z": -183,
+    "turn": -1,
+    "zone": 16
+  },
+  {
+    "id": "gaooofy",
+    "owner": false,
+    "x": 139,
+    "z": -205,
+    "turn": -1,
+    "zone": 16
+  },
+  {
+    "id": "GaoXiaoxiao2022",
+    "owner": false,
+    "x": 139,
+    "z": -227,
+    "turn": -1,
+    "zone": 16
+  },
+  {
+    "id": "Mercury86456701",
+    "owner": false,
+    "x": 161,
+    "z": -139,
+    "turn": 0,
+    "zone": 16
+  },
+  {
+    "id": "Haihai41",
+    "owner": false,
+    "x": 161,
+    "z": -227,
+    "turn": 2,
+    "zone": 16
+  },
+  {
+    "id": "EatGua_X",
+    "owner": false,
+    "x": 183,
+    "z": -139,
+    "turn": 0,
+    "zone": 16
+  },
+  {
+    "id": "nickling017",
+    "owner": false,
+    "x": 183,
+    "z": -227,
+    "turn": 2,
+    "zone": 16
+  },
+  {
+    "id": "hnrr163487",
+    "owner": false,
+    "x": 205,
+    "z": -139,
+    "turn": 0,
+    "zone": 16
+  },
+  {
+    "id": "HeLi8866",
+    "owner": false,
+    "x": 205,
+    "z": -227,
+    "turn": 2,
+    "zone": 16
+  },
+  {
+    "id": "HadiATG666",
+    "owner": false,
+    "x": 227,
+    "z": -139,
+    "turn": 0,
+    "zone": 16
+  },
+  {
+    "id": "heitieya",
+    "owner": false,
+    "x": 227,
+    "z": -161,
+    "turn": 1,
+    "zone": 16
+  },
+  {
+    "id": "vv_cosmos",
+    "owner": false,
+    "x": 227,
+    "z": -183,
+    "turn": 1,
+    "zone": 16
+  },
+  {
+    "id": "Andy_whhh",
+    "owner": false,
+    "x": 227,
+    "z": -205,
+    "turn": 1,
+    "zone": 16
+  },
+  {
+    "id": "Keejiante",
+    "owner": false,
+    "x": 227,
+    "z": -227,
+    "turn": 2,
+    "zone": 16
+  },
+  {
+    "id": "gaoyy9",
+    "owner": false,
+    "x": 261,
+    "z": -139,
+    "turn": -1,
+    "zone": 17
+  },
+  {
+    "id": "jianyi99",
+    "owner": false,
+    "x": 261,
+    "z": -161,
+    "turn": -1,
+    "zone": 17
+  },
+  {
+    "id": "hua7248",
+    "owner": false,
+    "x": 261,
+    "z": -183,
+    "turn": -1,
+    "zone": 17
+  },
+  {
+    "id": "jiucaiyigengen1",
+    "owner": false,
+    "x": 261,
+    "z": -205,
+    "turn": -1,
+    "zone": 17
+  },
+  {
+    "id": "Hannah_juzi",
+    "owner": false,
+    "x": 261,
+    "z": -227,
+    "turn": -1,
+    "zone": 17
+  },
+  {
+    "id": "shizidada",
+    "owner": false,
+    "x": 283,
+    "z": -139,
+    "turn": 0,
+    "zone": 17
+  },
+  {
+    "id": "KyxBtc",
+    "owner": false,
+    "x": 283,
+    "z": -227,
+    "turn": 2,
+    "zone": 17
+  },
+  {
+    "id": "pomao11",
+    "owner": false,
+    "x": 305,
+    "z": -139,
+    "turn": 0,
+    "zone": 17
+  },
+  {
+    "id": "lbz7354",
+    "owner": false,
+    "x": 305,
+    "z": -227,
+    "turn": 2,
+    "zone": 17
+  },
+  {
+    "id": "LaoHuAICrypto",
+    "owner": false,
+    "x": 139,
+    "z": -305,
+    "turn": -1,
+    "zone": 35
+  },
+  {
+    "id": "laowei2026",
+    "owner": false,
+    "x": 327,
+    "z": -227,
+    "turn": 2,
+    "zone": 17
+  },
+  {
+    "id": "feifeifree35750",
+    "owner": false,
+    "x": 349,
+    "z": -139,
+    "turn": 0,
+    "zone": 17
+  },
+  {
+    "id": "o607j",
+    "owner": false,
+    "x": 349,
+    "z": -161,
+    "turn": 1,
+    "zone": 17
+  },
+  {
+    "id": "youlixiang4",
+    "owner": false,
+    "x": 349,
+    "z": -183,
+    "turn": 1,
+    "zone": 17
+  },
+  {
+    "id": "Ryanlin999",
+    "owner": false,
+    "x": 349,
+    "z": -205,
+    "turn": 1,
+    "zone": 17
+  },
+  {
+    "id": "nikohito69",
+    "owner": false,
+    "x": 349,
+    "z": -227,
+    "turn": 2,
+    "zone": 17
+  },
+  {
+    "id": "lingdujiemi",
+    "owner": false,
+    "x": 261,
+    "z": -17,
+    "turn": -1,
+    "zone": 18
+  },
+  {
+    "id": "mrlingg8",
+    "owner": false,
+    "x": 261,
+    "z": -39,
+    "turn": -1,
+    "zone": 18
+  },
+  {
+    "id": "ssslumdunk",
+    "owner": false,
+    "x": 261,
+    "z": -61,
+    "turn": -1,
+    "zone": 18
+  },
+  {
+    "id": "lilng131533",
+    "owner": false,
+    "x": 261,
+    "z": -83,
+    "turn": -1,
+    "zone": 18
+  },
+  {
+    "id": "Ping96975258722",
+    "owner": false,
+    "x": 261,
+    "z": -105,
+    "turn": -1,
+    "zone": 18
+  },
+  {
+    "id": "qqa16801",
+    "owner": false,
+    "x": 283,
+    "z": -17,
+    "turn": 0,
+    "zone": 18
+  },
+  {
+    "id": "Mobiustuan",
+    "owner": false,
+    "x": 283,
+    "z": -105,
+    "turn": 2,
+    "zone": 18
+  },
+  {
+    "id": "zhoumo2020",
+    "owner": false,
+    "x": 227,
+    "z": -327,
+    "turn": 1,
+    "zone": 35
+  },
+  {
+    "id": "nana_ai_diary",
+    "owner": false,
+    "x": 305,
+    "z": -105,
+    "turn": 2,
+    "zone": 18
+  },
+  {
+    "id": "mikyyz1",
+    "owner": false,
+    "x": 327,
+    "z": -17,
+    "turn": 0,
+    "zone": 18
+  },
+  {
+    "id": "Ohyeah1688",
+    "owner": false,
+    "x": 327,
+    "z": -105,
+    "turn": 2,
+    "zone": 18
+  },
+  {
+    "id": "pitw174420",
+    "owner": false,
+    "x": 349,
+    "z": -17,
+    "turn": 0,
+    "zone": 18
+  },
+  {
+    "id": "Qingting6969",
+    "owner": false,
+    "x": 349,
+    "z": -39,
+    "turn": 1,
+    "zone": 18
+  },
+  {
+    "id": "w15038510619",
+    "owner": false,
+    "x": 349,
+    "z": -61,
+    "turn": 1,
+    "zone": 18
+  },
+  {
+    "id": "maxiaohui66",
+    "owner": false,
+    "x": 349,
+    "z": -83,
+    "turn": 1,
+    "zone": 18
+  },
+  {
+    "id": "sape666888",
+    "owner": false,
+    "x": 349,
+    "z": -105,
+    "turn": 2,
+    "zone": 18
+  },
+  {
+    "id": "Cgmccc",
+    "owner": false,
+    "x": 261,
+    "z": 105,
+    "turn": -1,
+    "zone": 19
+  },
+  {
+    "id": "DesertCamelX",
+    "owner": false,
+    "x": 261,
+    "z": 83,
+    "turn": -1,
+    "zone": 19
+  },
+  {
+    "id": "binliu123",
+    "owner": false,
+    "x": 261,
+    "z": 61,
+    "turn": -1,
+    "zone": 19
+  },
+  {
+    "id": "supereasyit",
+    "owner": false,
+    "x": 261,
+    "z": 39,
+    "turn": -1,
+    "zone": 19
+  },
+  {
+    "id": "TqMiracle18260",
+    "owner": false,
+    "x": 261,
+    "z": 17,
+    "turn": -1,
+    "zone": 19
+  },
+  {
+    "id": "mzixioxio155612",
+    "owner": false,
+    "x": 283,
+    "z": 105,
+    "turn": 0,
+    "zone": 19
+  },
+  {
+    "id": "XJuan100001",
+    "owner": false,
+    "x": 283,
+    "z": 17,
+    "turn": 2,
+    "zone": 19
+  },
+  {
+    "id": "copol66",
+    "owner": false,
+    "x": 305,
+    "z": 105,
+    "turn": 0,
+    "zone": 19
+  },
+  {
+    "id": "susanryanlin",
+    "owner": false,
+    "x": 305,
+    "z": 17,
+    "turn": 2,
+    "zone": 19
+  },
+  {
+    "id": "huagechen",
+    "owner": false,
+    "x": 327,
+    "z": 105,
+    "turn": 0,
+    "zone": 19
+  },
+  {
+    "id": "0x_SunXiaomei",
+    "owner": false,
+    "x": 327,
+    "z": 17,
+    "turn": 2,
+    "zone": 19
+  },
+  {
+    "id": "sunyunran",
+    "owner": false,
+    "x": 349,
+    "z": 105,
+    "turn": 0,
+    "zone": 19
+  },
+  {
+    "id": "simonluosa",
+    "owner": false,
+    "x": 349,
+    "z": 83,
+    "turn": 1,
+    "zone": 19
+  },
+  {
+    "id": "CC94419075",
+    "owner": false,
+    "x": 349,
+    "z": 61,
+    "turn": 1,
+    "zone": 19
+  },
+  {
+    "id": "0xTanlang",
+    "owner": false,
+    "x": 139,
+    "z": -327,
+    "turn": -1,
+    "zone": 35
+  },
+  {
+    "id": "Ma26562548",
+    "owner": false,
+    "x": 349,
+    "z": 17,
+    "turn": 2,
+    "zone": 19
+  },
+  {
+    "id": "planehaha",
+    "owner": false,
+    "x": 261,
+    "z": 227,
+    "turn": -1,
+    "zone": 20
+  },
+  {
+    "id": "MLian61704",
+    "owner": false,
+    "x": 261,
+    "z": 205,
+    "turn": -1,
+    "zone": 20
+  },
+  {
+    "id": "tiantianquan05",
+    "owner": false,
+    "x": 261,
+    "z": 183,
+    "turn": -1,
+    "zone": 20
+  },
+  {
+    "id": "Coinduoya",
+    "owner": false,
+    "x": 261,
+    "z": 161,
+    "turn": -1,
+    "zone": 20
+  },
+  {
+    "id": "tualatrix",
+    "owner": false,
+    "x": 261,
+    "z": 139,
+    "turn": -1,
+    "zone": 20
+  },
+  {
+    "id": "haotianche21370",
+    "owner": false,
+    "x": 227,
+    "z": -349,
+    "turn": 1,
+    "zone": 35
+  },
+  {
+    "id": "tutujun444",
+    "owner": false,
+    "x": 283,
+    "z": 139,
+    "turn": 2,
+    "zone": 20
+  },
+  {
+    "id": "udbdhbdbc",
+    "owner": false,
+    "x": 305,
+    "z": 227,
+    "turn": 0,
+    "zone": 20
+  },
+  {
+    "id": "wangqifei88",
+    "owner": false,
+    "x": 305,
+    "z": 139,
+    "turn": 2,
+    "zone": 20
+  },
+  {
+    "id": "wangbanxian",
+    "owner": false,
+    "x": 327,
+    "z": 227,
+    "turn": 0,
+    "zone": 20
+  },
+  {
+    "id": "chuxianzi666888",
+    "owner": false,
+    "x": 327,
+    "z": 139,
+    "turn": 2,
+    "zone": 20
+  },
+  {
+    "id": "Akali4020",
+    "owner": false,
+    "x": 349,
+    "z": 227,
+    "turn": 0,
+    "zone": 20
+  },
+  {
+    "id": "Bottlecap8699",
+    "owner": false,
+    "x": 349,
+    "z": 205,
+    "turn": 1,
+    "zone": 20
+  },
+  {
+    "id": "WangDaWang123",
+    "owner": false,
+    "x": 349,
+    "z": 183,
+    "turn": 1,
+    "zone": 20
+  },
+  {
+    "id": "jinanni2024",
+    "owner": false,
+    "x": 349,
+    "z": 161,
+    "turn": 1,
+    "zone": 20
+  },
+  {
+    "id": "hjr20271010",
+    "owner": false,
+    "x": 349,
+    "z": 139,
+    "turn": 2,
+    "zone": 20
+  },
+  {
+    "id": "C19851104rh",
+    "owner": false,
+    "x": 205,
+    "z": -349,
+    "turn": 2,
+    "zone": 35
+  },
+  {
+    "id": "weichen_ink",
+    "owner": false,
+    "x": 283,
+    "z": 261,
+    "turn": 2,
+    "zone": 21
+  },
+  {
+    "id": "Yesterdaysut",
+    "owner": false,
+    "x": 305,
+    "z": 261,
+    "turn": 2,
+    "zone": 21
+  },
+  {
+    "id": "SuoWu50215",
+    "owner": false,
+    "x": 327,
+    "z": 261,
+    "turn": 2,
+    "zone": 21
+  },
+  {
+    "id": "snmu285876",
+    "owner": false,
+    "x": 349,
+    "z": 261,
+    "turn": 2,
+    "zone": 21
+  },
+  {
+    "id": "JackruoX",
+    "owner": false,
+    "x": 261,
+    "z": 283,
+    "turn": -1,
+    "zone": 21
+  },
+  {
+    "id": "sushuwen218",
+    "owner": false,
+    "x": 349,
+    "z": 283,
+    "turn": 1,
+    "zone": 21
+  },
+  {
+    "id": "xiatongxueya",
+    "owner": false,
+    "x": 261,
+    "z": 305,
+    "turn": -1,
+    "zone": 21
+  },
+  {
+    "id": "btcmos",
+    "owner": false,
+    "x": 349,
+    "z": 305,
+    "turn": 1,
+    "zone": 21
+  },
+  {
+    "id": "laozhangrich",
+    "owner": false,
+    "x": 261,
+    "z": 327,
+    "turn": -1,
+    "zone": 21
+  },
+  {
+    "id": "vista8",
+    "owner": false,
+    "x": 349,
+    "z": 327,
+    "turn": 1,
+    "zone": 21
+  },
+  {
+    "id": "BaiGuShi",
+    "owner": false,
+    "x": 261,
+    "z": 349,
+    "turn": -1,
+    "zone": 21
+  },
+  {
+    "id": "touming269892",
+    "owner": false,
+    "x": 283,
+    "z": 349,
+    "turn": 0,
+    "zone": 21
+  },
+  {
+    "id": "hggvd393107",
+    "owner": false,
+    "x": 305,
+    "z": 349,
+    "turn": 0,
+    "zone": 21
+  },
+  {
+    "id": "yellomao",
+    "owner": false,
+    "x": 327,
+    "z": 349,
+    "turn": 0,
+    "zone": 21
+  },
+  {
+    "id": "my0x4c",
+    "owner": false,
+    "x": 349,
+    "z": 349,
+    "turn": 1,
+    "zone": 21
+  },
+  {
+    "id": "lwssfxhj",
+    "owner": false,
+    "x": 139,
+    "z": 261,
+    "turn": 2,
+    "zone": 22
+  },
+  {
+    "id": "Jack_Ma945",
+    "owner": false,
+    "x": 161,
+    "z": 261,
+    "turn": 2,
+    "zone": 22
+  },
+  {
+    "id": "ming69621583",
+    "owner": false,
+    "x": 183,
+    "z": 261,
+    "turn": 2,
+    "zone": 22
+  },
+  {
+    "id": "0xpaofu6",
+    "owner": false,
+    "x": 205,
+    "z": 261,
+    "turn": 2,
+    "zone": 22
+  },
+  {
+    "id": "blueplanet223",
+    "owner": false,
+    "x": 227,
+    "z": 261,
+    "turn": 2,
+    "zone": 22
+  },
+  {
+    "id": "amazing352002",
+    "owner": false,
+    "x": 139,
+    "z": 283,
+    "turn": -1,
+    "zone": 22
+  },
+  {
+    "id": "7gongg",
+    "owner": false,
+    "x": 227,
+    "z": 283,
+    "turn": 1,
+    "zone": 22
+  },
+  {
+    "id": "Xiemaimai610",
+    "owner": false,
+    "x": 139,
+    "z": 305,
+    "turn": -1,
+    "zone": 22
+  },
+  {
+    "id": "star_flow_ai",
+    "owner": false,
+    "x": 183,
+    "z": -349,
+    "turn": 2,
+    "zone": 35
+  },
+  {
+    "id": "YxzRainy",
+    "owner": false,
+    "x": 139,
+    "z": 327,
+    "turn": -1,
+    "zone": 22
+  },
+  {
+    "id": "kedaye111",
+    "owner": false,
+    "x": 227,
+    "z": 327,
+    "turn": 1,
+    "zone": 22
+  },
+  {
+    "id": "yangxin_6",
+    "owner": false,
+    "x": 139,
+    "z": 349,
+    "turn": -1,
+    "zone": 22
+  },
+  {
+    "id": "yese64511511",
+    "owner": false,
+    "x": 161,
+    "z": 349,
+    "turn": 0,
+    "zone": 22
+  },
+  {
+    "id": "XiTalking",
+    "owner": false,
+    "x": 183,
+    "z": 349,
+    "turn": 0,
+    "zone": 22
+  },
+  {
+    "id": "yiying001",
+    "owner": false,
+    "x": 205,
+    "z": 349,
+    "turn": 0,
+    "zone": 22
+  },
+  {
+    "id": "By_Yunqi",
+    "owner": false,
+    "x": 227,
+    "z": 349,
+    "turn": 1,
+    "zone": 22
+  },
+  {
+    "id": "TommyLS0720",
+    "owner": false,
+    "x": 17,
+    "z": 261,
+    "turn": 2,
+    "zone": 23
+  },
+  {
+    "id": "guige223",
+    "owner": false,
+    "x": 39,
+    "z": 261,
+    "turn": 2,
+    "zone": 23
+  },
+  {
+    "id": "gimcall",
+    "owner": false,
+    "x": 61,
+    "z": 261,
+    "turn": 2,
+    "zone": 23
+  },
+  {
+    "id": "JJJJZZZZS",
+    "owner": false,
+    "x": 83,
+    "z": 261,
+    "turn": 2,
+    "zone": 23
+  },
+  {
+    "id": "Lson2020",
+    "owner": false,
+    "x": 105,
+    "z": 261,
+    "turn": 2,
+    "zone": 23
+  },
+  {
+    "id": "jiamiyu_a8",
+    "owner": false,
+    "x": 17,
+    "z": 283,
+    "turn": -1,
+    "zone": 23
+  },
+  {
+    "id": "DeepSeek1017",
+    "owner": false,
+    "x": 105,
+    "z": 283,
+    "turn": 1,
+    "zone": 23
+  },
+  {
+    "id": "pppoeadsl",
+    "owner": false,
+    "x": 17,
+    "z": 305,
+    "turn": -1,
+    "zone": 23
+  },
+  {
+    "id": "huang18825",
+    "owner": false,
+    "x": 105,
+    "z": 305,
+    "turn": 1,
+    "zone": 23
+  },
+  {
+    "id": "Ckey319",
+    "owner": false,
+    "x": 17,
+    "z": 327,
+    "turn": -1,
+    "zone": 23
+  },
+  {
+    "id": "eptgxu",
+    "owner": false,
+    "x": 105,
+    "z": 327,
+    "turn": 1,
+    "zone": 23
+  },
+  {
+    "id": "mingtiandaol",
+    "owner": false,
+    "x": 161,
+    "z": -349,
+    "turn": 2,
+    "zone": 35
+  },
+  {
+    "id": "ZX2023225",
+    "owner": false,
+    "x": 39,
+    "z": 349,
+    "turn": 0,
+    "zone": 23
+  },
+  {
+    "id": "sfywyq",
+    "owner": false,
+    "x": 61,
+    "z": 349,
+    "turn": 0,
+    "zone": 23
+  },
+  {
+    "id": "Jijizhazha23",
+    "owner": false,
+    "x": 83,
+    "z": 349,
+    "turn": 0,
+    "zone": 23
+  },
+  {
+    "id": "mt5all",
+    "owner": false,
+    "x": 105,
+    "z": 349,
+    "turn": 1,
+    "zone": 23
+  },
+  {
+    "id": "airoxoo",
+    "owner": false,
+    "x": -105,
+    "z": 261,
+    "turn": 2,
+    "zone": 24
+  },
+  {
+    "id": "Alexvhyn",
+    "owner": false,
+    "x": -83,
+    "z": 261,
+    "turn": 2,
+    "zone": 24
+  },
+  {
+    "id": "qgwmz",
+    "owner": false,
+    "x": -61,
+    "z": 261,
+    "turn": 2,
+    "zone": 24
+  },
+  {
+    "id": "AndyL5cc",
+    "owner": false,
+    "x": -17,
+    "z": 261,
+    "turn": 2,
+    "zone": 24
+  },
+  {
+    "id": "antonyaigc",
+    "owner": false,
+    "x": -105,
+    "z": 283,
+    "turn": -1,
+    "zone": 24
+  },
+  {
+    "id": "Juzi6869",
+    "owner": false,
+    "x": -17,
+    "z": 283,
+    "turn": 1,
+    "zone": 24
+  },
+  {
+    "id": "B37gVh0VjQzqcMd",
+    "owner": false,
+    "x": -105,
+    "z": 305,
+    "turn": -1,
+    "zone": 24
+  },
+  {
+    "id": "Biomur326",
+    "owner": false,
+    "x": -105,
+    "z": 327,
+    "turn": -1,
+    "zone": 24
+  },
+  {
+    "id": "lushi1447172",
+    "owner": false,
+    "x": -17,
+    "z": 327,
+    "turn": 1,
+    "zone": 24
+  },
+  {
+    "id": "BoboShouyu",
+    "owner": false,
+    "x": -105,
+    "z": 349,
+    "turn": -1,
+    "zone": 24
+  },
+  {
+    "id": "shen_huan66348",
+    "owner": false,
+    "x": 139,
+    "z": -349,
+    "turn": -1,
+    "zone": 35
+  },
+  {
+    "id": "EASYA9_ccc",
+    "owner": false,
+    "x": -61,
+    "z": 349,
+    "turn": 0,
+    "zone": 24
+  },
+  {
+    "id": "Yj0029",
+    "owner": false,
+    "x": -39,
+    "z": 349,
+    "turn": 0,
+    "zone": 24
+  },
+  {
+    "id": "chenYijl",
+    "owner": false,
+    "x": -17,
+    "z": 349,
+    "turn": 1,
+    "zone": 24
+  },
+  {
+    "id": "CyanUnsleep",
+    "owner": false,
+    "x": -183,
+    "z": 261,
+    "turn": 2,
+    "zone": 25
+  },
+  {
+    "id": "DayDeaven",
+    "owner": false,
+    "x": -161,
+    "z": 261,
+    "turn": 2,
+    "zone": 25
+  },
+  {
+    "id": "DonghaoHm",
+    "owner": false,
+    "x": -139,
+    "z": 261,
+    "turn": 2,
+    "zone": 25
+  },
+  {
+    "id": "Eleven877",
+    "owner": false,
+    "x": -227,
+    "z": 283,
+    "turn": -1,
+    "zone": 25
+  },
+  {
+    "id": "enxu931",
+    "owner": false,
+    "x": -139,
+    "z": 283,
+    "turn": 1,
+    "zone": 25
+  },
+  {
+    "id": "FuRen86266",
+    "owner": false,
+    "x": -139,
+    "z": 305,
+    "turn": 1,
+    "zone": 25
+  },
+  {
+    "id": "garrix_wong",
+    "owner": false,
+    "x": -227,
+    "z": 327,
+    "turn": -1,
+    "zone": 25
+  },
+  {
+    "id": "0xGky",
+    "owner": false,
+    "x": -227,
+    "z": 349,
+    "turn": -1,
+    "zone": 25
+  },
+  {
+    "id": "harryshu9",
+    "owner": false,
+    "x": -183,
+    "z": 349,
+    "turn": 0,
+    "zone": 25
+  },
+  {
+    "id": "UFO2002616",
+    "owner": false,
+    "x": 261,
+    "z": -261,
+    "turn": -1,
+    "zone": 36
+  },
+  {
+    "id": "Gaoxinggang",
+    "owner": false,
+    "x": -139,
+    "z": 349,
+    "turn": 1,
+    "zone": 25
+  },
+  {
+    "id": "holiday_lwh",
+    "owner": false,
+    "x": -261,
+    "z": 261,
+    "turn": 1,
+    "zone": 26
+  },
+  {
+    "id": "iskunzhenbai",
+    "owner": false,
+    "x": -261,
+    "z": 327,
+    "turn": 1,
+    "zone": 26
+  },
+  {
+    "id": "J_tongxue",
+    "owner": false,
+    "x": -261,
+    "z": 349,
+    "turn": 1,
+    "zone": 26
+  },
+  {
+    "id": "4395Aron",
+    "owner": false,
+    "x": -283,
+    "z": 261,
+    "turn": 2,
+    "zone": 26
+  },
+  {
+    "id": "jiewangsss",
+    "owner": false,
+    "x": -283,
+    "z": 349,
+    "turn": 0,
+    "zone": 26
+  },
+  {
+    "id": "Deep___White",
+    "owner": false,
+    "x": -305,
+    "z": 349,
+    "turn": 0,
+    "zone": 26
+  },
+  {
+    "id": "john_domin46371",
+    "owner": false,
+    "x": -327,
+    "z": 261,
+    "turn": 2,
+    "zone": 26
+  },
+  {
+    "id": "kkoneoon",
+    "owner": false,
+    "x": -327,
+    "z": 349,
+    "turn": 0,
+    "zone": 26
+  },
+  {
+    "id": "zxy860215",
+    "owner": false,
+    "x": -349,
+    "z": 283,
+    "turn": -1,
+    "zone": 26
+  },
+  {
+    "id": "daniel_w_zj",
+    "owner": false,
+    "x": -349,
+    "z": 327,
+    "turn": -1,
+    "zone": 26
+  },
+  {
+    "id": "kk_one01",
+    "owner": false,
+    "x": -349,
+    "z": 349,
+    "turn": 0,
+    "zone": 26
+  },
+  {
+    "id": "LaoliuNotBull",
+    "owner": false,
+    "x": -261,
+    "z": 161,
+    "turn": 1,
+    "zone": 27
+  },
+  {
+    "id": "Zerycii",
+    "owner": false,
+    "x": -261,
+    "z": 183,
+    "turn": 1,
+    "zone": 27
+  },
+  {
+    "id": "lengqie",
+    "owner": false,
+    "x": -261,
+    "z": 205,
+    "turn": 1,
+    "zone": 27
+  },
+  {
+    "id": "leo114119",
+    "owner": false,
+    "x": -261,
+    "z": 227,
+    "turn": 1,
+    "zone": 27
+  },
+  {
+    "id": "butttecho",
+    "owner": false,
+    "x": -283,
+    "z": 139,
+    "turn": 2,
+    "zone": 27
+  },
+  {
+    "id": "lihw798",
+    "owner": false,
+    "x": -283,
+    "z": 227,
+    "turn": 0,
+    "zone": 27
+  },
+  {
+    "id": "Crypto_146827",
+    "owner": false,
+    "x": -305,
+    "z": 139,
+    "turn": 2,
+    "zone": 27
+  },
+  {
+    "id": "lingo24",
+    "owner": false,
+    "x": -305,
+    "z": 227,
+    "turn": 0,
+    "zone": 27
+  },
+  {
+    "id": "wenyanli914",
+    "owner": false,
+    "x": -327,
+    "z": 227,
+    "turn": 0,
+    "zone": 27
+  },
+  {
+    "id": "luckybbxj",
+    "owner": false,
+    "x": -349,
+    "z": 161,
+    "turn": -1,
+    "zone": 27
+  },
+  {
+    "id": "lzy230202",
+    "owner": false,
+    "x": -349,
+    "z": 205,
+    "turn": -1,
+    "zone": 27
+  },
+  {
+    "id": "mexEoa3DrKY2bDP",
+    "owner": false,
+    "x": -261,
+    "z": 17,
+    "turn": 1,
+    "zone": 28
+  },
+  {
+    "id": "Mikewake2000",
+    "owner": false,
+    "x": -261,
+    "z": 39,
+    "turn": 1,
+    "zone": 28
+  },
+  {
+    "id": "duanpupters",
+    "owner": false,
+    "x": -261,
+    "z": 61,
+    "turn": 1,
+    "zone": 28
+  },
+  {
+    "id": "Mokoka_x",
+    "owner": false,
+    "x": -261,
+    "z": 83,
+    "turn": 1,
+    "zone": 28
+  },
+  {
+    "id": "yanc8459",
+    "owner": false,
+    "x": -261,
+    "z": 105,
+    "turn": 1,
+    "zone": 28
+  },
+  {
+    "id": "linmumu223",
+    "owner": false,
+    "x": -283,
+    "z": 17,
+    "turn": 2,
+    "zone": 28
+  },
+  {
+    "id": "Nihaoya598",
+    "owner": false,
+    "x": -283,
+    "z": 105,
+    "turn": 0,
+    "zone": 28
+  },
+  {
+    "id": "nirox0216",
+    "owner": false,
+    "x": -305,
+    "z": 17,
+    "turn": 2,
+    "zone": 28
+  },
+  {
+    "id": "nkoniane",
+    "owner": false,
+    "x": -305,
+    "z": 105,
+    "turn": 0,
+    "zone": 28
+  },
+  {
+    "id": "ohouhou717",
+    "owner": false,
+    "x": 261,
+    "z": -327,
+    "turn": -1,
+    "zone": 36
+  },
+  {
+    "id": "Oicai777",
+    "owner": false,
+    "x": -327,
+    "z": 105,
+    "turn": 0,
+    "zone": 28
+  },
+  {
+    "id": "okaoluvp",
+    "owner": false,
+    "x": -349,
+    "z": 17,
+    "turn": 2,
+    "zone": 28
+  },
+  {
+    "id": "Pandachen0915",
+    "owner": false,
+    "x": -349,
+    "z": 61,
+    "turn": -1,
+    "zone": 28
+  },
+  {
+    "id": "PrismChemAI",
+    "owner": false,
+    "x": -349,
+    "z": 83,
+    "turn": -1,
+    "zone": 28
+  },
+  {
+    "id": "qiangzi_01",
+    "owner": false,
+    "x": -349,
+    "z": 105,
+    "turn": 0,
+    "zone": 28
+  },
+  {
+    "id": "ryunei",
+    "owner": false,
+    "x": -261,
+    "z": -105,
+    "turn": 1,
+    "zone": 29
+  },
+  {
+    "id": "nainaidenainai",
+    "owner": false,
+    "x": -261,
+    "z": -83,
+    "turn": 1,
+    "zone": 29
+  },
+  {
+    "id": "Dewei009",
+    "owner": false,
+    "x": -261,
+    "z": -61,
+    "turn": 1,
+    "zone": 29
+  },
+  {
+    "id": "zhagsheng",
+    "owner": false,
+    "x": -261,
+    "z": -17,
+    "turn": 1,
+    "zone": 29
+  },
+  {
+    "id": "lixinbao_X",
+    "owner": false,
+    "x": -283,
+    "z": -105,
+    "turn": 2,
+    "zone": 29
+  },
+  {
+    "id": "So19998258",
+    "owner": false,
+    "x": -305,
+    "z": -105,
+    "turn": 2,
+    "zone": 29
+  },
+  {
+    "id": "Songsixgod",
+    "owner": false,
+    "x": -305,
+    "z": -17,
+    "turn": 0,
+    "zone": 29
+  },
+  {
+    "id": "summer_lun35206",
+    "owner": false,
+    "x": -327,
+    "z": -105,
+    "turn": 2,
+    "zone": 29
+  },
+  {
+    "id": "suoha_A9",
+    "owner": false,
+    "x": 261,
+    "z": -349,
+    "turn": -1,
+    "zone": 36
+  },
+  {
+    "id": "wangchaoli8",
+    "owner": false,
+    "x": -349,
+    "z": -105,
+    "turn": 2,
+    "zone": 29
+  },
+  {
+    "id": "web3qimei",
+    "owner": false,
+    "x": -349,
+    "z": -83,
+    "turn": -1,
+    "zone": 29
+  },
+  {
+    "id": "jwx1250",
+    "owner": false,
+    "x": -349,
+    "z": -61,
+    "turn": -1,
+    "zone": 29
+  },
+  {
+    "id": "ImYanBoss",
+    "owner": false,
+    "x": -349,
+    "z": -39,
+    "turn": -1,
+    "zone": 29
+  },
+  {
+    "id": "yonex_liu",
+    "owner": false,
+    "x": -349,
+    "z": -17,
+    "turn": 0,
+    "zone": 29
+  },
+  {
+    "id": "zhspw7",
+    "owner": false,
+    "x": -261,
+    "z": -227,
+    "turn": 1,
+    "zone": 30
+  },
+  {
+    "id": "Zhaoshanheo",
+    "owner": false,
+    "x": -261,
+    "z": -205,
+    "turn": 1,
+    "zone": 30
+  },
+  {
+    "id": "Zhuguan135351",
+    "owner": false,
+    "x": -261,
+    "z": -183,
+    "turn": 1,
+    "zone": 30
+  },
+  {
+    "id": "fzc8848848",
+    "owner": false,
+    "x": -261,
+    "z": -161,
+    "turn": 1,
+    "zone": 30
+  },
+  {
+    "id": "zxwdlive",
+    "owner": false,
+    "x": -261,
+    "z": -139,
+    "turn": 1,
+    "zone": 30
+  },
+  {
+    "id": "zzleyi5201314",
+    "owner": false,
+    "x": -283,
+    "z": -227,
+    "turn": 2,
+    "zone": 30
+  },
+  {
+    "id": "yangweiwei2025",
+    "owner": false,
+    "x": -305,
+    "z": -227,
+    "turn": 2,
+    "zone": 30
+  },
+  {
+    "id": "dlYWMo4TOWR1kKF",
+    "owner": false,
+    "x": -305,
+    "z": -139,
+    "turn": 0,
+    "zone": 30
+  },
+  {
+    "id": "ILoveWildDreams",
+    "x": -61,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 3
+  },
+  {
+    "id": "Georgeandh",
+    "x": 17,
+    "z": 61,
+    "turn": -1,
+    "owner": false,
+    "zone": 4
+  },
+  {
+    "id": "mushanchu1",
+    "owner": false,
+    "x": -227,
+    "z": 261,
+    "turn": 2,
+    "zone": 25
+  },
+  {
+    "id": "huojian6681",
+    "owner": false,
+    "x": -327,
+    "z": 139,
+    "turn": 2,
+    "zone": 27
+  },
+  {
+    "x": 183,
+    "z": -17,
+    "turn": 0,
+    "zone": 5,
+    "owner": false,
+    "id": "mei_dai7158",
+    "autoFit": true
+  },
+  {
+    "x": 227,
+    "z": 83,
+    "turn": 1,
+    "zone": 6,
+    "owner": false,
+    "id": "lunaL12U21N14A1",
+    "autoFit": true
+  },
+  {
+    "x": 227,
+    "z": 61,
+    "turn": 1,
+    "zone": 6,
+    "owner": false,
+    "id": "Khazix0918",
+    "autoFit": true
+  },
+  {
+    "x": 205,
+    "z": 139,
+    "turn": 2,
+    "zone": 7,
+    "owner": false,
+    "id": "lucasasinboy",
+    "autoFit": true
+  },
+  {
+    "x": 227,
+    "z": 161,
+    "turn": 1,
+    "zone": 7,
+    "owner": false,
+    "id": "DearHua2025",
+    "autoFit": true
+  },
+  {
+    "x": 139,
+    "z": 183,
+    "turn": -1,
+    "zone": 7,
+    "owner": false,
+    "id": "paopaoksj",
+    "autoFit": true
+  },
+  {
+    "x": 139,
+    "z": 205,
+    "turn": -1,
+    "zone": 7,
+    "owner": false,
+    "id": "Sizhe_bitcat",
+    "autoFit": true
+  },
+  {
+    "x": 161,
+    "z": 227,
+    "turn": 0,
+    "zone": 7,
+    "owner": false,
+    "id": "dotey",
+    "autoFit": true
+  },
+  {
+    "x": 183,
+    "z": 227,
+    "turn": 0,
+    "zone": 7,
+    "owner": false,
+    "id": "wanerfu",
+    "autoFit": true
+  },
+  {
+    "x": 17,
+    "z": 183,
+    "turn": -1,
+    "zone": 8,
+    "owner": false,
+    "id": "HYhongyu8",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": 161,
+    "turn": 1,
+    "zone": 9,
+    "owner": false,
+    "id": "xy_xtony",
+    "autoFit": true
+  },
+  {
+    "x": -105,
+    "z": 183,
+    "turn": -1,
+    "zone": 9,
+    "owner": false,
+    "id": "zhouzhiro",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": 183,
+    "turn": 1,
+    "zone": 9,
+    "owner": false,
+    "id": "zuichunyan123",
+    "autoFit": true
+  },
+  {
+    "x": -183,
+    "z": 139,
+    "turn": 2,
+    "zone": 10,
+    "owner": false,
+    "id": "hassaandh",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": 105,
+    "turn": 1,
+    "zone": 11,
+    "owner": false,
+    "id": "wildwall1984",
+    "autoFit": true
+  },
+  {
+    "x": -183,
+    "z": 17,
+    "turn": 2,
+    "zone": 11,
+    "owner": false,
+    "id": "FeiyanXie",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -105,
+    "turn": 1,
+    "zone": 12,
+    "owner": false,
+    "id": "DongQingAsk",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -39,
+    "turn": 1,
+    "zone": 12,
+    "owner": false,
+    "id": "ZHhn0622",
+    "autoFit": true
+  },
+  {
+    "x": -183,
+    "z": -105,
+    "turn": 2,
+    "zone": 12,
+    "owner": false,
+    "id": "JFGAi",
+    "autoFit": true
+  },
+  {
+    "x": -39,
+    "z": 261,
+    "turn": 2,
+    "zone": 24,
+    "owner": false,
+    "id": "AvelyraX7",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": 305,
+    "turn": 1,
+    "zone": 24,
+    "owner": false,
+    "id": "okxxcc",
+    "autoFit": true
+  },
+  {
+    "x": -205,
+    "z": 261,
+    "turn": 2,
+    "zone": 25,
+    "owner": false,
+    "id": "sexla",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": 305,
+    "turn": -1,
+    "zone": 25,
+    "owner": false,
+    "id": "chrysanthemumXX",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": 327,
+    "turn": 1,
+    "zone": 25,
+    "owner": false,
+    "id": "chennan789",
+    "autoFit": true
+  },
+  {
+    "x": -205,
+    "z": 349,
+    "turn": 0,
+    "zone": 25,
+    "owner": false,
+    "id": "lipengyouup",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": 283,
+    "turn": 1,
+    "zone": 26,
+    "owner": false,
+    "id": "ddxdxx007",
+    "autoFit": true
+  },
+  {
+    "x": 261,
+    "z": -283,
+    "turn": -1,
+    "zone": 36,
+    "owner": false,
+    "id": "maqinuo0605",
+    "autoFit": true
+  },
+  {
+    "x": -305,
+    "z": 261,
+    "turn": 2,
+    "zone": 26,
+    "owner": false,
+    "id": "coolish",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": 261,
+    "turn": 2,
+    "zone": 26,
+    "owner": false,
+    "id": "smg_smudge",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": 305,
+    "turn": -1,
+    "zone": 26,
+    "owner": false,
+    "id": "LuBtc888",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": 139,
+    "turn": 1,
+    "zone": 27,
+    "owner": false,
+    "id": "0TwT012",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": 139,
+    "turn": 2,
+    "zone": 27,
+    "owner": false,
+    "id": "crypto_daha",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": 183,
+    "turn": -1,
+    "zone": 27,
+    "owner": false,
+    "id": "gpsma2025",
+    "autoFit": true
+  },
+  {
+    "x": 261,
+    "z": -305,
+    "turn": -1,
+    "zone": 36,
+    "owner": false,
+    "id": "o88oio",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": 39,
+    "turn": -1,
+    "zone": 28,
+    "owner": false,
+    "id": "Suu766",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -39,
+    "turn": 1,
+    "zone": 29,
+    "owner": false,
+    "id": "qg7777",
+    "autoFit": true
+  },
+  {
+    "x": -283,
+    "z": -17,
+    "turn": 0,
+    "zone": 29,
+    "owner": false,
+    "id": "kitesrox",
+    "autoFit": true
+  },
+  {
+    "x": -283,
+    "z": -139,
+    "turn": 0,
+    "zone": 30,
+    "owner": false,
+    "id": "ZhouTalks",
+    "autoFit": true
+  },
+  {
+    "x": -327,
+    "z": -227,
+    "turn": 2,
+    "zone": 30,
+    "owner": false,
+    "id": "laoyan86",
+    "autoFit": true
+  },
+  {
+    "x": -327,
+    "z": -139,
+    "turn": 0,
+    "zone": 30,
+    "owner": false,
+    "id": "bxiaokang",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -227,
+    "turn": 2,
+    "zone": 30,
+    "owner": false,
+    "id": "kritomgk",
+    "autoFit": true
+  },
+  {
+    "x": 283,
+    "z": -261,
+    "turn": 0,
+    "zone": 36,
+    "owner": false,
+    "id": "Ot44157",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -183,
+    "turn": -1,
+    "zone": 30,
+    "owner": false,
+    "id": "241221alice",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -161,
+    "turn": -1,
+    "zone": 30,
+    "owner": false,
+    "id": "Iron868",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -139,
+    "turn": 0,
+    "zone": 30,
+    "owner": false,
+    "id": "Amyk7nm",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -261,
+    "turn": 0,
+    "zone": 31,
+    "owner": false,
+    "id": "JuanUS0914",
+    "autoFit": true
+  },
+  {
+    "x": -283,
+    "z": -261,
+    "turn": 0,
+    "zone": 31,
+    "owner": false,
+    "id": "sama_ybp",
+    "autoFit": true
+  },
+  {
+    "x": -305,
+    "z": -261,
+    "turn": 0,
+    "zone": 31,
+    "owner": false,
+    "id": "blackym25",
+    "autoFit": true
+  },
+  {
+    "x": 283,
+    "z": -349,
+    "turn": 2,
+    "zone": 36,
+    "owner": false,
+    "id": "laomunova",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -261,
+    "turn": 0,
+    "zone": 31,
+    "owner": false,
+    "id": "kongkongda5588",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -283,
+    "turn": 1,
+    "zone": 31,
+    "owner": false,
+    "id": "haoyu7899",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -283,
+    "turn": -1,
+    "zone": 31,
+    "owner": false,
+    "id": "xueshengwanbi",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -305,
+    "turn": 1,
+    "zone": 31,
+    "owner": false,
+    "id": "wshngknshji1",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -305,
+    "turn": -1,
+    "zone": 31,
+    "owner": false,
+    "id": "xiaoshunli",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -327,
+    "turn": 1,
+    "zone": 31,
+    "owner": false,
+    "id": "weiyux2021",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -327,
+    "turn": -1,
+    "zone": 31,
+    "owner": false,
+    "id": "XiaoJi0403",
+    "autoFit": true
+  },
+  {
+    "x": -261,
+    "z": -349,
+    "turn": 1,
+    "zone": 31,
+    "owner": false,
+    "id": "ninisweet88",
+    "autoFit": true
+  },
+  {
+    "x": -283,
+    "z": -349,
+    "turn": 2,
+    "zone": 31,
+    "owner": false,
+    "id": "HanPaoao",
+    "autoFit": true
+  },
+  {
+    "x": -305,
+    "z": -349,
+    "turn": 2,
+    "zone": 31,
+    "owner": false,
+    "id": "shanyanggm",
+    "autoFit": true
+  },
+  {
+    "x": -327,
+    "z": -349,
+    "turn": 2,
+    "zone": 31,
+    "owner": false,
+    "id": "XiheXiheje2",
+    "autoFit": true
+  },
+  {
+    "x": -349,
+    "z": -349,
+    "turn": -1,
+    "zone": 31,
+    "owner": false,
+    "id": "5yNMMShAXi5kYQg",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -261,
+    "turn": 0,
+    "zone": 32,
+    "owner": false,
+    "id": "raywang",
+    "autoFit": true
+  },
+  {
+    "x": -161,
+    "z": -261,
+    "turn": 0,
+    "zone": 32,
+    "owner": false,
+    "id": "hhp121222",
+    "autoFit": true
+  },
+  {
+    "x": -183,
+    "z": -261,
+    "turn": 0,
+    "zone": 32,
+    "owner": false,
+    "id": "Tx090929",
+    "autoFit": true
+  },
+  {
+    "x": -205,
+    "z": -261,
+    "turn": 0,
+    "zone": 32,
+    "owner": false,
+    "id": "0xjackkk",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": -261,
+    "turn": 0,
+    "zone": 32,
+    "owner": false,
+    "id": "yang0668",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -283,
+    "turn": 1,
+    "zone": 32,
+    "owner": false,
+    "id": "zeusky9",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": -283,
+    "turn": -1,
+    "zone": 32,
+    "owner": false,
+    "id": "dameizhongguo3",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -305,
+    "turn": 1,
+    "zone": 32,
+    "owner": false,
+    "id": "K362687",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": -305,
+    "turn": -1,
+    "zone": 32,
+    "owner": false,
+    "id": "_FORAB",
+    "autoFit": true
+  },
+  {
+    "x": 305,
+    "z": -261,
+    "turn": 0,
+    "zone": 36,
+    "owner": false,
+    "id": "tradermige",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": -327,
+    "turn": -1,
+    "zone": 32,
+    "owner": false,
+    "id": "cj3214567667",
+    "autoFit": true
+  },
+  {
+    "x": -139,
+    "z": -349,
+    "turn": 1,
+    "zone": 32,
+    "owner": false,
+    "id": "Carrie_CengWong",
+    "autoFit": true
+  },
+  {
+    "x": -161,
+    "z": -349,
+    "turn": 2,
+    "zone": 32,
+    "owner": false,
+    "id": "leaf_sanren",
+    "autoFit": true
+  },
+  {
+    "x": -183,
+    "z": -349,
+    "turn": 2,
+    "zone": 32,
+    "owner": false,
+    "id": "Peter90116",
+    "autoFit": true
+  },
+  {
+    "x": -205,
+    "z": -349,
+    "turn": 2,
+    "zone": 32,
+    "owner": false,
+    "id": "shenpengwdh",
+    "autoFit": true
+  },
+  {
+    "x": -227,
+    "z": -349,
+    "turn": -1,
+    "zone": 32,
+    "owner": false,
+    "id": "10086110x",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": -261,
+    "turn": 0,
+    "zone": 33,
+    "owner": false,
+    "id": "vicentyip",
+    "autoFit": true
+  },
+  {
+    "x": -39,
+    "z": -261,
+    "turn": 0,
+    "zone": 33,
+    "owner": false,
+    "id": "dawnfiy",
+    "autoFit": true
+  },
+  {
+    "x": -61,
+    "z": -261,
+    "turn": 0,
+    "zone": 33,
+    "owner": false,
+    "id": "mtrainier2020",
+    "autoFit": true
+  },
+  {
+    "x": -83,
+    "z": -261,
+    "turn": 0,
+    "zone": 33,
+    "owner": false,
+    "id": "youy1qwq",
+    "autoFit": true
+  },
+  {
+    "x": -105,
+    "z": -261,
+    "turn": 0,
+    "zone": 33,
+    "owner": false,
+    "id": "Kenntnis22",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": -283,
+    "turn": 1,
+    "zone": 33,
+    "owner": false,
+    "id": "zengying1107",
+    "autoFit": true
+  },
+  {
+    "x": -105,
+    "z": -283,
+    "turn": -1,
+    "zone": 33,
+    "owner": false,
+    "id": "go8qo",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": -305,
+    "turn": 1,
+    "zone": 33,
+    "owner": false,
+    "id": "qiaols666",
+    "autoFit": true
+  },
+  {
+    "x": -105,
+    "z": -305,
+    "turn": -1,
+    "zone": 33,
+    "owner": false,
+    "id": "wangwan97978269",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": -327,
+    "turn": 1,
+    "zone": 33,
+    "owner": false,
+    "id": "JiangXiaoJie666",
+    "autoFit": true
+  },
+  {
+    "x": 305,
+    "z": -349,
+    "turn": 2,
+    "zone": 36,
+    "owner": false,
+    "id": "ytiihyslqlabpow",
+    "autoFit": true
+  },
+  {
+    "x": -17,
+    "z": -349,
+    "turn": 1,
+    "zone": 33,
+    "owner": false,
+    "id": "realNyarime",
+    "autoFit": true
+  },
+  {
+    "x": -39,
+    "z": -349,
+    "turn": 2,
+    "zone": 33,
+    "owner": false,
+    "id": "NFT_Chen",
+    "autoFit": true
+  },
+  {
+    "x": -61,
+    "z": -349,
+    "turn": 2,
+    "zone": 33,
+    "owner": false,
+    "id": "i52077",
+    "autoFit": true
+  },
+  {
+    "x": -83,
+    "z": -349,
+    "turn": 2,
+    "zone": 33,
+    "owner": false,
+    "id": "alexdata99",
+    "autoFit": true
+  },
+  {
+    "x": -105,
+    "z": -349,
+    "turn": -1,
+    "zone": 33,
+    "owner": false,
+    "id": "signallost_404",
+    "autoFit": true
+  },
+  {
+    "x": 105,
+    "z": -261,
+    "turn": 0,
+    "zone": 34,
+    "owner": false,
+    "id": "xieqianwan642",
+    "autoFit": true
+  },
+  {
+    "x": 83,
+    "z": -261,
+    "turn": 0,
+    "zone": 34,
+    "owner": false,
+    "id": "Q9925912",
+    "autoFit": true
+  },
+  {
+    "x": 61,
+    "z": -261,
+    "turn": 0,
+    "zone": 34,
+    "owner": false,
+    "id": "minlibuilds",
+    "autoFit": true
+  },
+  {
+    "x": 39,
+    "z": -261,
+    "turn": 0,
+    "zone": 34,
+    "owner": false,
+    "id": "feishutoday",
+    "autoFit": true
+  },
+  {
+    "x": 17,
+    "z": -261,
+    "turn": 0,
+    "zone": 34,
+    "owner": false,
+    "id": "qingyue820",
+    "autoFit": true
+  },
+  {
+    "x": 105,
+    "z": -283,
+    "turn": 1,
+    "zone": 34,
+    "owner": false,
+    "id": "Qiujiasi",
+    "autoFit": true
+  },
+  {
+    "x": 17,
+    "z": -283,
+    "turn": -1,
+    "zone": 34,
+    "owner": false,
+    "id": "tggjh14779",
+    "autoFit": true
+  },
+  {
+    "x": 105,
+    "z": -305,
+    "turn": 1,
+    "zone": 34,
+    "owner": false,
+    "id": "hsqyz888",
+    "autoFit": true
+  },
+  {
+    "x": 17,
+    "z": -305,
+    "turn": -1,
+    "zone": 34,
+    "owner": false,
+    "id": "Fred834567",
+    "autoFit": true
+  },
+  {
+    "x": 105,
+    "z": -327,
+    "turn": 1,
+    "zone": 34,
+    "owner": false,
+    "id": "wjf110",
+    "autoFit": true
+  },
+  {
+    "x": 17,
+    "z": -327,
+    "turn": -1,
+    "zone": 34,
+    "owner": false,
+    "id": "oooodjdjd",
+    "autoFit": true
+  },
+  {
+    "id": "34区运动场",
+    "x": 105,
+    "z": -349,
+    "turn": 1,
+    "owner": false,
+    "zone": 34,
+    "facility": "运动场"
+  },
+  {
+    "id": "5区学校",
+    "x": 205,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 5,
+    "facility": "学校"
+  },
+  {
+    "id": "6区公园",
+    "x": 205,
+    "z": 105,
+    "turn": 0,
+    "owner": false,
+    "zone": 6,
+    "facility": "公园"
+  },
+  {
+    "id": "7区商场",
+    "x": 227,
+    "z": 227,
+    "turn": 1,
+    "owner": false,
+    "zone": 7,
+    "facility": "商场"
+  },
+  {
+    "id": "8区学校",
+    "x": 105,
+    "z": 183,
+    "turn": 1,
+    "owner": false,
+    "zone": 8,
+    "facility": "学校"
+  },
+  {
+    "id": "9区商场",
+    "x": -61,
+    "z": 227,
+    "turn": 0,
+    "owner": false,
+    "zone": 9,
+    "facility": "商场"
+  },
+  {
+    "id": "10区公园",
+    "x": -183,
+    "z": 227,
+    "turn": 0,
+    "owner": false,
+    "zone": 10,
+    "facility": "公园"
+  },
+  {
+    "id": "11区学校",
+    "x": -227,
+    "z": 83,
+    "turn": -1,
+    "owner": false,
+    "zone": 11,
+    "facility": "学校"
+  },
+  {
+    "id": "12区运动场",
+    "x": -183,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 12,
+    "facility": "运动场"
+  },
+  {
+    "id": "13区公园",
+    "x": -227,
+    "z": -183,
+    "turn": -1,
+    "owner": false,
+    "zone": 13,
+    "facility": "公园"
+  },
+  {
+    "id": "14区商场",
+    "x": -61,
+    "z": -227,
+    "turn": 2,
+    "owner": false,
+    "zone": 14,
+    "facility": "商场"
+  },
+  {
+    "id": "15区学校",
+    "x": 17,
+    "z": -183,
+    "turn": -1,
+    "owner": false,
+    "zone": 15,
+    "facility": "学校"
+  },
+  {
+    "id": "16区运动场",
+    "x": 139,
+    "z": -161,
+    "turn": -1,
+    "owner": false,
+    "zone": 16,
+    "facility": "运动场"
+  },
+  {
+    "id": "17区商场",
+    "x": 327,
+    "z": -139,
+    "turn": 0,
+    "owner": false,
+    "zone": 17,
+    "facility": "商场"
+  },
+  {
+    "id": "18区公园",
+    "x": 305,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 18,
+    "facility": "公园"
+  },
+  {
+    "id": "19区商场",
+    "x": 349,
+    "z": 39,
+    "turn": 1,
+    "owner": false,
+    "zone": 19,
+    "facility": "商场"
+  },
+  {
+    "id": "20区学校",
+    "x": 283,
+    "z": 227,
+    "turn": 0,
+    "owner": false,
+    "zone": 20,
+    "facility": "学校"
+  },
+  {
+    "id": "21区公园",
+    "x": 261,
+    "z": 261,
+    "turn": 2,
+    "owner": false,
+    "zone": 21,
+    "facility": "公园"
+  },
+  {
+    "id": "22区运动场",
+    "x": 227,
+    "z": 305,
+    "turn": 1,
+    "owner": false,
+    "zone": 22,
+    "facility": "运动场"
+  },
+  {
+    "id": "23区公园",
+    "x": 17,
+    "z": 349,
+    "turn": -1,
+    "owner": false,
+    "zone": 23,
+    "facility": "公园"
+  },
+  {
+    "id": "24区学校",
+    "x": -83,
+    "z": 349,
+    "turn": 0,
+    "owner": false,
+    "zone": 24,
+    "facility": "学校"
+  },
+  {
+    "id": "25区商场",
+    "x": -161,
+    "z": 349,
+    "turn": 0,
+    "owner": false,
+    "zone": 25,
+    "facility": "商场"
+  },
+  {
+    "id": "26区学校",
+    "x": -261,
+    "z": 305,
+    "turn": 1,
+    "owner": false,
+    "zone": 26,
+    "facility": "学校"
+  },
+  {
+    "id": "27区运动场",
+    "x": -349,
+    "z": 227,
+    "turn": 0,
+    "owner": false,
+    "zone": 27,
+    "facility": "运动场"
+  },
+  {
+    "id": "28区公园",
+    "x": -327,
+    "z": 17,
+    "turn": 2,
+    "owner": false,
+    "zone": 28,
+    "facility": "公园"
+  },
+  {
+    "id": "29区商场",
+    "x": -327,
+    "z": -17,
+    "turn": 0,
+    "owner": false,
+    "zone": 29,
+    "facility": "商场"
+  },
+  {
+    "id": "30区运动场",
+    "x": -349,
+    "z": -205,
+    "turn": -1,
+    "owner": false,
+    "zone": 30,
+    "facility": "运动场"
+  },
+  {
+    "id": "31区公园",
+    "x": -327,
+    "z": -261,
+    "turn": 0,
+    "owner": false,
+    "zone": 31,
+    "facility": "公园"
+  },
+  {
+    "id": "32区运动场",
+    "x": -139,
+    "z": -327,
+    "turn": 1,
+    "owner": false,
+    "zone": 32,
+    "facility": "运动场"
+  },
+  {
+    "id": "33区学校",
+    "x": -105,
+    "z": -327,
+    "turn": -1,
+    "owner": false,
+    "zone": 33,
+    "facility": "学校"
+  }
+]
