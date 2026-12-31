@@ -234,7 +234,7 @@ async function serveCardAsset(req,env){
 async function battleRequest(req,db,action){
   const body=await req.json().catch(()=>null);
   if(!body)return reply({},400);
-  const {browser,x,z,won,elapsedMs}=body;
+  const {browser,x,z,won,placement,elapsedMs}=body;
   const identified=typeof browser==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(browser);
   if(action==='home'){
     if(!identified||!Number.isFinite(x)||!Number.isFinite(z))return reply({},400);
@@ -253,24 +253,34 @@ async function battleRequest(req,db,action){
     }else await db.prepare('DELETE FROM battle_homes WHERE browser=?').bind(browser).run();
     return reply({handle});
   }
-  if(won===false)return reply({recorded:false});
-  if(won!==true||!Number.isSafeInteger(elapsedMs)||elapsedMs<=0)return reply({},400);
+  // One player and up to nine bots.
+  if(!Number.isInteger(placement)||placement<1||placement>10||won!==(placement===1)||
+     !Number.isSafeInteger(elapsedMs)||elapsedMs<=0)return reply({},400);
   let recorded=false;
   if(identified){
-    const write=await db.prepare(`INSERT INTO battle_wins(browser,handle,elapsed_ms)
-      SELECT h.browser,p.id,? FROM battle_homes h JOIN places p ON p.id=h.handle
-      WHERE h.browser=? AND p.profile IS NOT NULL
-      ON CONFLICT(browser) DO UPDATE SET elapsed_ms=excluded.elapsed_ms,handle=excluded.handle
-      WHERE excluded.elapsed_ms<battle_wins.elapsed_ms`).bind(elapsedMs,browser).run();
+    const write=await db.prepare(`INSERT INTO battle_wins(browser,handle,elapsed_ms,placement)
+      VALUES (?,(SELECT h.handle FROM battle_homes h JOIN places p ON p.id=h.handle
+        WHERE h.browser=? AND p.profile IS NOT NULL),?,?)
+      ON CONFLICT(browser) DO UPDATE SET placement=excluded.placement,
+        elapsed_ms=excluded.elapsed_ms,handle=excluded.handle
+      WHERE excluded.placement<battle_wins.placement
+         OR (excluded.placement=battle_wins.placement AND
+             CASE WHEN excluded.placement=1 THEN excluded.elapsed_ms<battle_wins.elapsed_ms
+                  ELSE excluded.elapsed_ms>battle_wins.elapsed_ms END)`).bind(browser,browser,elapsedMs,placement).run();
     recorded=write.meta.changes>0;
   }
-  const {results}=await db.prepare(`SELECT p.profile,w.elapsed_ms AS elapsedMs FROM battle_wins w
-    JOIN places p ON p.id=w.handle WHERE p.profile IS NOT NULL
-    ORDER BY w.elapsed_ms,w.rowid LIMIT 10`).all();
-  return reply({recorded,leaders:results.map(({profile,elapsedMs})=>{
+  return reply({recorded,leaders:await battleLeaders(db)});
+}
+
+async function battleLeaders(db){
+  const {results}=await db.prepare(`SELECT p.profile,w.placement,w.elapsed_ms AS elapsedMs FROM battle_wins w
+    LEFT JOIN places p ON p.id=w.handle
+    ORDER BY w.placement,CASE WHEN w.placement=1 THEN w.elapsed_ms ELSE -w.elapsed_ms END,w.rowid LIMIT 10`).all();
+  return results.map(({profile,placement,elapsedMs})=>{
+    if(!profile)return {handle:'',name:'游客',avatar_url:'',placement,elapsedMs,guest:true};
     const {handle,name,avatar_url}=JSON.parse(profile);
-    return {handle,name,avatar_url,elapsedMs};
-  })});
+    return {handle,name,avatar_url,placement,elapsedMs};
+  });
 }
 
 export default {
@@ -290,6 +300,8 @@ export default {
         const image=await storedPortrait(env.DB,url.searchParams.get('url'));
         return reply(image?{image}:{});
       }
+      if(pathname==='/api/battle/leaderboard'&&req.method==='GET')
+        return reply({leaders:await battleLeaders(env.DB)});
       const battle=pathname.match(/^\/api\/battle\/(home|result)$/);
       if(battle){
         if(req.method!=='POST'||req.headers.get('Origin')!==origin||req.headers.get('X-Street')!=='1')return reply({},403);

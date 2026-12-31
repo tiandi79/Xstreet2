@@ -1,3 +1,4 @@
+import {neighbors} from "./neighbors.js";
 import {createStreetCats,hasPetted} from './street-animals.js';
 import {sightseeing} from './tram.js';
 import {createBattle} from './battle.js';
@@ -35,10 +36,10 @@ function bindHome({x,z}){
     return null;
   });
 }
-async function submitBattle(won,elapsedMs){
+async function submitBattle(won,placement,elapsedMs){
   const home=await homeSync;
   // A failed home change must never credit the previous resident.
-  return battlePost('result',{won,elapsedMs},home===null?null:browserId());
+  return battlePost('result',{won,placement,elapsedMs},home===null?null:browserId());
 }
 const record=createJournal($);
 const rateMessage='接口请求频率限制，请稍候再试。';
@@ -65,7 +66,7 @@ function setIntroDetail(text){
 setIntroDetail(online?'正在下载街区数据':'正在下载街区数据');
 const [data,plots]=online?await loadStreet('/api/state'):await Promise.all(['data','plots'].map(n=>loadStreet('./'+n+'.json')));
 setIntroDetail('正在整理住户和地块');
-const avatars={};
+const avatars=online?{}:await loadStreet('./avatars.json');
 const portraitJobs=new Map();
 let portraitsPaused=false;
 function showPortrait(image){
@@ -79,7 +80,9 @@ function showPortrait(image){
     return;
   }
   if(!online){
-    image.src=url;
+    const local=avatars[url.replace('_normal.', '_400x400.')];
+    if(!local)return;
+    image.src=local;
     image.portraitHost?.append(image);
     image.portraitSettled=true;
     return;
@@ -87,12 +90,7 @@ function showPortrait(image){
   if(image.portraitPending)return;
   if(portraitsPaused){image.portraitSettled=true;return}
   image.portraitPending=true;
-  let job=portraitJobs.get(url);
-  if(!job){
-    job=loadPortrait(url);
-    portraitJobs.set(url,job);
-  }
-  job.then(src=>{
+  portraitJob(url).then(src=>{
     image.portraitPending=false;
     if(image.portraitHost?.portraitImage!==image||image.avatarUrl!==url||image.portraitSettled)return;
     if(src){
@@ -101,6 +99,15 @@ function showPortrait(image){
     }
     image.portraitSettled=true;
   });
+}
+function portraitJob(url){
+  if(!portraitJobs.has(url))portraitJobs.set(url,loadPortrait(url));
+  return portraitJobs.get(url);
+}
+function npcPortrait(url){
+  const src=avatars[url]||avatars[url.replace('_normal.', '_400x400.')];
+  if(!src&&online&&!portraitsPaused)portraitJob(url);
+  return src;
 }
 async function loadPortrait(url){
   const path='/api/portrait?url='+encodeURIComponent(url);
@@ -848,6 +855,12 @@ function stream(budget=Infinity){
   return built;
 }
 const ctx=$('map').getContext('2d');
+function hudBounds(){
+  if(battle.active)return [];
+  const panels='header,aside,nav,footer,#screenTools,#runToggle,#petCat,#fxPanel,#matches,#notice,.startGuide,#tramSeats';
+  return Array.from(document.querySelectorAll(panels),el=>el.getBoundingClientRect())
+    .filter(r=>r.width&&r.height);
+}
 function hud(){
   $('saveStart').disabled=!atHouseDoor();
   const nearby=[];
@@ -864,7 +877,8 @@ function hud(){
     nearby.push({it,distance,x:(1+v.x)*innerWidth/2,y:(1-v.y)*innerHeight/2});
   }
   // Use the free side of the doorway. Never push a label away from its door.
-  const occupied=battle.active?[]:Array.from(document.querySelectorAll('header,aside,nav,footer,#screenTools'),el=>el.getBoundingClientRect());
+  const occupied=hudBounds();
+  crowd.reserveLabels(camera,occupied);
   if(kaya)occupied.push({left:innerWidth/2-innerHeight*.086,right:innerWidth/2+innerHeight*.086,
     top:innerHeight*.345,bottom:innerHeight*.81});
   for(const {it,x,y,distance} of nearby.sort((a,b)=>a.distance-b.distance)){
@@ -1763,6 +1777,17 @@ const battle=createBattle({onWin:()=>award('win'),submitBattle:online?submitBatt
   }
 });
 $('battleStart').onclick=battle.startBattle;
+const [genderCache,npcLines]=await Promise.all([
+  loadStreet('./npc-gender.json').catch(() => ({})),
+  loadStreet('./npc-lines.json').catch(() => ({}))
+]);
+const crowd=neighbors(scene,residents,active,genderCache,npcLines,people,npcPortrait);
+let afterTram=0;
+function streetContext(minute,playerAction){
+  const time=minute<360||minute>=1140?'夜晚':minute>=1020?'黄昏':'白天';
+  return {time,playerAction};
+}
+window.neighborStats=crowd.stats;
 const updateCats=createStreetCats(T,scene,streets,active,plots,()=>stepContext);
 const book=document.createElement('dialog');
 book.id='catBook';
@@ -1937,7 +1962,7 @@ function frame(now){
   if(clockChanged && menu.open || resumeDraw){
     resumeDraw=false;
     skyline?.userData?.renderRoadMirror?.(renderer,scene,camera);
-    renderer.render(scene,camera);
+    crowd.layout(camera,hudBounds());renderer.render(scene,camera);
   }
   const dt=Math.min((now-last)/1000,.1); last=now;
   if(document.querySelector('.streetSheet[open]')||$('catBook')?.open||$('debugPanel').open||$('overview').open){quietSteps();requestAnimationFrame(frame);return}
@@ -1966,6 +1991,7 @@ function frame(now){
     tramMenu.hidden=!label;
     if(tramAction.textContent!==label)tramAction.textContent=label;
   }
+  let playerAction="站着";
   if(kaya){
     if(riding&&!tram.busy)kaya.tramPose(0,null,false);
     const dist=riding||tram.busy?tram.stride:battle.airborne?0:Math.hypot(pos.x-x0,pos.z-z0);
@@ -1976,6 +2002,11 @@ function frame(now){
       facing+=Math.atan2(Math.sin(delta),Math.cos(delta))*(1-Math.exp(-16*dt));
     }
     const run=!riding&&((f||s)?!!down('shift'):dist>dt*3);
+    if(riding&&!tram.busy)afterTram=4;
+    else afterTram=Math.max(0,afterTram-dt);
+    if(tram.busy)playerAction='坐观光车';
+    else if(afterTram)playerAction='刚下观光车';
+    else if(dist>.00001)playerAction=run?'跑步':'走路';
     if(dist<=.00001)quietSteps();
     if(kaya.step(Math.min(dist,dt*5.4),dt,run,footfall))previous='';
   }
@@ -1994,7 +2025,8 @@ function frame(now){
   // Idle breathing and blinks only need a redraw, not a new street pass.
   const idlePaint=kaya&&now-lastIdlePaint>=1000/30;
   if(idlePaint)lastIdlePaint=now;
-  renderStreet(catsMoved||idlePaint);
+  const changed=crowd.update(pos,dt,!!kaya&&!battle.active&&!tram.busy,streetContext(lastMinute,playerAction));
+  renderStreet(catsMoved||idlePaint||changed);
   requestAnimationFrame(frame);
 }
 // One depth-tested batch, restricted to known flat road surfaces.
@@ -2029,7 +2061,7 @@ function placeContacts(){
 }
 function renderStreet(redraw=false){
   const state=[pos.x,pos.z,yaw,pitch,inspect.distance,inspect.focusHeight,inspect.blend,innerWidth,innerHeight].join(',');
-  if(state===previous&&redraw){placeContacts();renderer.render(scene,camera)}
+  if(state===previous&&redraw){placeContacts();crowd.layout(camera,hudBounds());renderer.render(scene,camera)}
   if(state!==previous){
     const lift=battle.altitude;
     if(kaya){
@@ -2074,7 +2106,7 @@ function renderStreet(redraw=false){
     selectDetail(camera,view.height,lift>0);placeContacts();
     // Keep the street visible from above even on the shortest view preset.
     if(lift){scene.fog.near=range.near+lift;scene.fog.far=range.far+lift}
-    skyline.userData.renderRoadMirror(renderer,scene,camera);renderer.render(scene,camera);
+    skyline.userData.renderRoadMirror(renderer,scene,camera);crowd.layout(camera,hudBounds());renderer.render(scene,camera);
     if(lift){scene.fog.near=range.near;scene.fog.far=range.far}
     hud();previous=state;
     if(firstPaint){

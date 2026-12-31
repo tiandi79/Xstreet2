@@ -141,6 +141,75 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       osc.start();osc.stop(now+.13);
     }
     function listen(el,type,fn){el.addEventListener(type,fn,{signal:events.signal})}
+    const portraits=new Set();
+    const duration=ms=>(ms/1000).toFixed(3)+' 秒';
+    function renderBoard(board,leaders){
+      board.replaceChildren();
+      if(!leaders.length)board.textContent='暂无上榜记录';
+      leaders.forEach((user,i)=>{
+        const line=document.createElement('div'),rank=document.createElement('b'),clock=document.createElement('time');
+        rank.textContent=i+1;clock.textContent=duration(user.elapsedMs);
+        const label=document.createElement('span');
+        label.className='placement';
+        label.textContent=(user.placement??1)===1?'吃鸡':'第'+user.placement+'名';
+        line.append(rank,fighter(user),label,clock);
+        board.append(line);
+      });
+    }
+    const toggle=$('battleLeaders'),overlay=$('rankOverlay'),list=$('rankList');
+    const cacheKey='xstreet2_battle_leaders_v1';
+    let revision=0;
+    toggle.hidden=false;
+    function closeRanks(){
+      revision++;
+      overlay.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      for(const img of portraits){
+        if(list.contains(img.portraitHost)){
+          img.portraitSettled=true;
+          portraits.delete(img);
+        }
+      }
+      list.replaceChildren();
+    }
+    function validRanks(rows){
+      return Array.isArray(rows)&&rows.every(u=>u&&Number.isFinite(u.elapsedMs)&&
+        typeof u.name==='string'&&typeof u.avatar_url==='string');
+    }
+    async function openRanks(){
+      const current=++revision;
+      held.clear();tap=false;
+      overlay.hidden=false;
+      toggle.setAttribute('aria-expanded','true');
+      list.textContent='正在读取排行榜…';
+      overlay.firstElementChild.scrollTop=0;
+      $('rankClose').focus({preventScroll:true});
+      if(submitBattle){
+        try{
+          const signal=AbortSignal.any?AbortSignal.any([events.signal,AbortSignal.timeout(10000)]):events.signal;
+          const res=await fetch('/api/battle/leaderboard',{cache:'no-store',signal});
+          const rows=res.status===200&&(await res.json()).leaders;
+          if(current!==revision)return;
+          if(validRanks(rows)){
+            renderBoard(list,rows);
+            try{localStorage.setItem(cacheKey,JSON.stringify(rows))}catch{}
+            return;
+          }
+        }catch{}
+      }
+      if(current!==revision)return;
+      let cached;
+      try{cached=JSON.parse(localStorage.getItem(cacheKey))}catch{}
+      if(validRanks(cached)){
+        renderBoard(list,cached);
+        list.prepend('上次记录');
+      }else list.textContent='排行榜暂时不可用';
+    }
+    listen(toggle,'click',()=>overlay.hidden?openRanks():closeRanks());
+    listen($('rankClose'),'click',closeRanks);
+    listen(overlay,'click',e=>{if(e.target===overlay)closeRanks()});
+    for(const el of [toggle,overlay])for(const type of ['pointerdown','pointermove','pointerup'])
+      listen(el,type,e=>e.stopPropagation());
     listen($('battleExit'),'click',stopBattle);
     listen($('battleBack'),'click',stopBattle);
     listen($('battleAgain'),'click',startBattle);
@@ -155,7 +224,12 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
     }
     listen(attack,'contextmenu',e=>e.preventDefault());
     listen(window,'keydown',e=>{
-      if(e.code==='Escape')return stopBattle();
+      if(!overlay.hidden){
+        if(e.code==='Escape')closeRanks();
+        if(['Space','KeyJ','Escape'].includes(e.code))e.preventDefault();
+        return;
+      }
+      if(e.code==='Escape'&&!e.repeat)return stopBattle();
       if(!game.finished&&(e.code==='Space'||e.code==='KeyJ')){
         e.preventDefault();
         if(!game.altitude&&!e.repeat){held.add(e.code);tap=true}
@@ -163,7 +237,6 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
     });
     listen(window,'keyup',e=>held.delete(e.code));
     listen(window,'blur',()=>{held.clear();tap=false});
-    const portraits=new Set();
     function portrait(user,host,paint){
       const img=new Image();
       portraits.add(img);
@@ -179,7 +252,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       const node=document.createElement('span'),icon=document.createElement('span'),name=document.createElement('span');
       node.className='fighter';icon.className='face';
       icon.textContent=initial(user);name.textContent=nickname(user);
-      portrait(user,icon);
+      if(!user.guest&&user.avatar_url)portrait(user,icon);
       node.append(icon,name);
       return node;
     }
@@ -188,6 +261,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       return a?.user?fighter(a.user):a?.reason||'安全区外伤害';
     }
     function dispose(){
+      closeRanks();
       events.abort();audio?.close().catch(()=>{});
       removeChutes();
       scene.remove(root);
@@ -534,11 +608,13 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       const alive=actors.filter(b=>b.hp);
       if(player.hp&&alive.length>1)return;
       game.finished=true;
+      const won=player.hp>0,placement=won?1:alive.length+1;
+      closeRanks();toggle.hidden=true;
       if(player.hp)onWin?.();
       const house=plots.filter(p=>people.has(p.id)).sort((p,q)=>distance(p,pos)-distance(q,pos))[0];
       $('battleTitle').textContent=player.hp?'大吉大利，今晚吃鸡！':'你被淘汰了';
       const summary=$('battleSummary');
-      summary.replaceChildren('第 '+(player.hp?1:alive.length+1)+' 名 / '+actors.length+'　淘汰 '+kills.length+' 人');
+      summary.replaceChildren('第 '+placement+' 名 / '+actors.length+'　淘汰 '+kills.length+' 人');
       function row(...content){
         const line=document.createElement('div');
         line.append(...content);summary.append(line);
@@ -548,7 +624,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       else row('未淘汰邻居');
       if(house)row('在 ',fighter(people.get(house.id)),' 家门口');
       const result={
-        title:$('battleTitle').textContent,rank:player.hp?1:alive.length+1,total:actors.length,
+        title:$('battleTitle').textContent,rank:placement,total:actors.length,
         kills:[...kills],killer:player.hp?null:by?.user,reason:by?.reason||'安全区外伤害',
         house:people.get(house?.id),portrait,nickname,signal:events.signal
       };
@@ -563,25 +639,23 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
           if(!events.signal.aborted)save.disabled=false;
         }
       });
-      const won=player.hp>0,elapsedMs=Math.max(1,Math.round(time*1000));
-      const duration=ms=>(ms/1000).toFixed(3)+' 秒';
+      const elapsedMs=Math.max(1,Math.round(time*1000));
       row('战斗用时 '+duration(elapsedMs));
       const button=$('battleRank'),board=$('battleBoard'),title=$('battleTitle');
       const reportTitle=title.textContent;
       board.hidden=true;board.replaceChildren();summary.hidden=false;
-      button.hidden=!won||!submitBattle;
+      button.hidden=!submitBattle;
       $('battleResult').classList.toggle('victory',won);
       $('battleResult').hidden=false;
       $('battleResult').firstElementChild.scrollTop=0;
       resetControls();
       if(!submitBattle)return;
-      const response=submitBattle(won,elapsedMs).catch(()=>null);
-      if(!won)return;
+      const response=submitBattle(won,placement,elapsedMs).catch(()=>null);
       listen(button,'click',()=>{
         const open=board.hidden;
-        $('battleResult').classList.toggle('victory',!open);
+        $('battleResult').classList.toggle('victory',won&&!open);
         board.hidden=!open;summary.hidden=open;
-        title.textContent=open?'吃鸡用时榜 · 前 10 名':reportTitle;
+        title.textContent=open?'吃鸡榜 · 前 10 名':reportTitle;
         button.textContent=open?'返回本局报告':'查看排行榜';
         button.closest('.card').scrollTop=0;
       });
@@ -590,14 +664,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       response.then(data=>{
         if(events.signal.aborted)return;
         if(!data){board.textContent='排行榜暂时不可用，本局成绩未确认';return}
-        board.replaceChildren();
-        if(!data.leaders.length)board.textContent='暂无上榜记录';
-        data.leaders.forEach((user,i)=>{
-          const line=document.createElement('div'),rank=document.createElement('b'),clock=document.createElement('time');
-          rank.textContent=i+1;clock.textContent=duration(user.elapsedMs);
-          line.append(rank,fighter(user),clock);
-          board.append(line);
-        });
+        renderBoard(board,data.leaders);
       });
     }
     function visible(p,q,d){

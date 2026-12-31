@@ -14,7 +14,8 @@ CREATE TABLE IF NOT EXISTS battle_homes (
 );
 CREATE TABLE IF NOT EXISTS battle_wins (
  browser TEXT PRIMARY KEY NOT NULL,
- handle TEXT NOT NULL REFERENCES places(id),
- elapsed_ms INTEGER NOT NULL CHECK(elapsed_ms > 0)
+ handle TEXT REFERENCES places(id),
+ elapsed_ms INTEGER NOT NULL CHECK(elapsed_ms > 0),
+ placement INTEGER NOT NULL DEFAULT 1
 );
-CREATE INDEX IF NOT EXISTS battle_time ON battle_wins(elapsed_ms);
+CREATE INDEX IF NOT EXISTS battle_rank ON battle_wins(placement, CASE WHEN placement=1 THEN elapsed_ms ELSE -elapsed_ms END);
