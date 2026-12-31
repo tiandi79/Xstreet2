@@ -22,6 +22,36 @@
 <meta property="og:image:alt" content="X中文街区2：三维粉丝邻居街区预览">
 <link rel="canonical" href="https://x-street-2.tiandi-zhang.workers.dev/">
 <style>
+#wanted,#wantedMenu,#rogue button{color:white;background:#131e34;border:1px solid #ffffff55;padding:10px 15px;border-radius:12px;font-weight:800;touch-action:none}
+#wanted,#wantedMenu,#rogue #rFire{background:linear-gradient(120deg,#c6224f,#f35138);box-shadow:0 4px 20px #d52e4644}
+#rogue{position:fixed;inset:0;z-index:12;pointer-events:none;color:white;font:bold clamp(11px,2vmin,15px)/1.6 system-ui;text-align:center}
+#rogue button,#rogue section{pointer-events:auto}
+#rTop,#rKeys,#rStats,#rHint,#rAlert{position:absolute}
+#rTop{top:10px;left:10px}
+#rKeys{right:3%;bottom:5%}
+#rKeys button{width:clamp(54px,10vmin,82px);aspect-ratio:1;border-radius:50%;padding:0}
+#rStats,#rHint,#rAlert{left:50%;transform:translateX(-50%);background:#081329eb;border-radius:14px;padding:6px 18px;white-space:nowrap}
+#rStats{top:10px;border-top:3px solid #ff405f;box-shadow:0 6px 24px #12193655}
+#rStats b,#rStats span{font-size:1.55em;letter-spacing:3px;color:#536079}
+#rStats b{animation:siren .65s infinite alternate;text-shadow:0 0 10px currentColor}
+@keyframes siren{from{color:#ff4763}to{color:#48cbff}}
+#rStats i{display:inline-block;width:6vw;height:7px;border-radius:4px}
+#rHint{bottom:5%}
+#rAlert{top:28%;font-size:1.55em;color:#ffdb74}
+#rModal:not([hidden]){position:absolute;inset:0;background:#030c20d9;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:auto}
+#rModal h2{font-size:4.3vmin;margin:1vmin 0 4vmin}
+#rModal small{color:#8bdfff;letter-spacing:3px}
+#rCards{display:flex;gap:2vw}
+#rCards button{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(27vw,290px);height:min(55vh,380px);border:2px solid var(--tone);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--tone) 32%,transparent),transparent 65%),linear-gradient(145deg,#1a2844,#090e21);box-shadow:inset 0 0 32px #ffffff0c;transition:.18s}
+#rCards button:hover{transform:translateY(-7px);box-shadow:0 0 24px color-mix(in srgb,var(--tone) 30%,transparent)}
+#rCards b,#rCards small,#rCards em{color:var(--tone)}
+#rCards b{font:900 10vmin/1 system-ui;text-shadow:0 0 28px currentColor}
+#rCards strong{font-size:3vmin}
+#rCards span{color:#cddbf0;font-size:clamp(11px,2vmin,15px)}
+#rCards em{font-style:normal;border-top:1px solid #ffffff30;width:90%;padding-top:1vmin}
+.wanted #runToggle,.wanted aside{display:none!important}
+@media(max-width:760px){#rTop button{display:block;padding:6px}#rStats{padding:4px 7px}#rHint{bottom:24%}#rCards button{padding:4px}#rCards small{letter-spacing:0}}
+@media(orientation:portrait){#rStats{left:auto;transform:none;right:4px}#rCards{flex-direction:column}#rCards button{width:86vw;height:21vh;display:grid;grid-template-columns:27% 73%}#rCards b{grid-row:1/5}#rCards strong{font-size:5vmin}#rKeys button{width:48px}}
 #catBook{width:min(820px,94vw);padding:16px;background:#fbf8ef;color:#174940;border:none;border-radius:20px}
 #catBook::backdrop{background:#102f32bb;backdrop-filter:blur(5px)}
 #catBook div{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -561,7 +591,7 @@ header:has(#matches:not([hidden])) #guideFind,.battling .startGuide{display:none
 </div>
 <button id="runToggle" type="button" aria-pressed="false">跑步</button>
 <nav id="pad" aria-label="移动方向"><button data-key="w" aria-label="前进">↑</button><button data-key="a" aria-label="左移">↑</button><button data-key="s" aria-label="后退">↑</button><button data-key="d" aria-label="右移">↑</button></nav>
-<div id="screenTools"><span id="screenHint" role="status" hidden>浏览器限制，已切换精简视图</span><div id="screenActions"><button class="debugIcon" id="showDebug" type="button" title="调试日志" aria-label="打开调试日志"></button><button id="menuOpen" type="button" aria-haspopup="dialog" aria-controls="streetMenu">菜单</button><button id="fullscreen" type="button" aria-pressed="false">全屏</button></div></div>
+<div id="screenTools"><button id="wanted">★ 通缉肉鸽</button><span id="screenHint" role="status" hidden>浏览器限制，已切换精简视图</span><div id="screenActions"><button class="debugIcon" id="showDebug" type="button" title="调试日志" aria-label="打开调试日志"></button><button id="menuOpen" type="button" aria-haspopup="dialog" aria-controls="streetMenu">菜单</button><button id="fullscreen" type="button" aria-pressed="false">全屏</button></div></div>
 <dialog class="streetSheet" id="streetMenu" aria-label="菜单">
 <div class="sheetHead">菜单<button data-dismiss>关闭</button></div>
 <span id="skinStatus" role="status">Kaya 皮肤</span>
@@ -573,6 +603,7 @@ header:has(#matches:not([hidden])) #guideFind,.battling .startGuide{display:none
 <button id="openWall">荣誉墙</button><button id="openBook">猫图鉴</button>
 <button id="fxOpen" aria-expanded="false" aria-controls="fxPanel">特效</button>
 <button id="battleStart">吃鸡</button>
+<button id="wantedMenu">★ 通缉肉鸽</button>
 </div>
 <div id="clockPanel">
 <label for="streetMinute">街区时间 · 上海</label><output id="clockStatus" for="streetMinute"></output>

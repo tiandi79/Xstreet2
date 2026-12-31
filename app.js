@@ -1,3 +1,4 @@
+import {createWanted} from './roguelike.js';
 import {neighbors} from "./neighbors.js";
 import {createStreetCats,hasPetted} from './street-animals.js';
 import {sightseeing} from './tram.js';
@@ -1765,7 +1766,7 @@ window.addEventListener('keydown',e=>{
     page.classList.remove('compact');syncScreen();
   }
 });
-const battle=createBattle({onWin:()=>award('win'),submitBattle:online?submitBattle:null,scene,view,pos,nodes,streets,districts,people,plots,me:data.me,showPortrait,lanes,distance,H,
+const classic=createBattle({onWin:()=>award('win'),submitBattle:online?submitBattle:null,scene,view,pos,nodes,streets,districts,people,plots,me:data.me,showPortrait,lanes,distance,H,
   strongCamo:()=>fx.battleModel!==false,
   getKaya:()=>kaya,getYaw:()=>yaw,
   face(angle){yaw=angle},
@@ -1776,7 +1777,29 @@ const battle=createBattle({onWin:()=>award('win'),submitBattle:online?submitBatt
     viewPointers.clear();visit=null;previous='';
   }
 });
-$('battleStart').onclick=battle.startBattle;
+$('battleStart').onclick=classic.startBattle;
+const wanted=createWanted({scene,pos,camera,view,distance,lanes,roadRoute,move,
+  doors:()=>Array.from(residents.values(),doorstep),hero:()=>kaya,
+  heading:()=>yaw,
+  enter(){
+    const saved=[pos.clone(),yaw,pitch,facing];
+    function reset(){
+      stopTrip();keys.clear();touches.clear();viewPointers.clear();setRunPointer(null);
+      previous='';visit=null;renderFx.revision++;
+    }
+    reset();pos.set(0,2.35,0);yaw=pitch=0;
+    return ()=>{reset();pos.copy(saved[0]);[,yaw,pitch,facing]=saved};
+  }
+});
+const battle={
+  get active(){return wanted.active||classic.active},
+  get finished(){return wanted.paused||classic.finished},
+  get airborne(){return classic.airborne},
+  get altitude(){return classic.altitude},
+  updateBattle(dt){if(wanted.active)wanted.step(dt);else classic.updateBattle(dt)},
+  drawMap:classic.drawMap,
+  syncCombat(){if(wanted.active)wanted.pose();else classic.syncCombat()}
+};
 const [genderCache,npcLines]=await Promise.all([
   loadStreet('./npc-gender.json').catch(() => ({})),
   loadStreet('./npc-lines.json').catch(() => ({}))
@@ -1977,7 +2000,7 @@ function frame(now){
   else if(trip)advanceTrip(dt);
   else if(f||s){
     const fast=down('shift');
-    const speed=battle.airborne?2.4:kaya?(fast?5.4:1.68):(fast?19:8);
+    const speed=wanted.active?wanted.speed:battle.airborne?2.4:kaya?(fast?5.4:1.68):(fast?19:8);
     const stride=dt*speed/Math.hypot(f,s);
     // Keep the input axes stable while the camera swings behind a sideways step.
     if(inspect.active&&streetOrbit())moveBasis=yaw;

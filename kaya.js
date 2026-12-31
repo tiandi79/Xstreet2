@@ -415,6 +415,11 @@ export async function loadKaya(scene,initial='daily'){
         if(Number.isFinite(low.y))visit(low,actor.rotation.y);
       }
     },
+    setStreetPose(hidden,roll){
+      actor.visible=!hidden;
+      actor.rotation.x=roll;
+      actor.position.y+=.82*(1-Math.cos(roll));
+    },
     get crouch(){return crouch},
     get skin(){return current},get loadedSkins(){return [...cache.keys()]},switchSkin,
     pet,combat,faceMesh,animate,lighting,
