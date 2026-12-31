@@ -10,7 +10,7 @@ ASSETS = (
     'three.module.js', 'street-rules.js', 'debug-log.js', 'models.js',
     'assets/models/Kaya_clean.glb', 'assets/models/Kaya_purple.glb', 'assets/three/BufferGeometryUtils.js',
     'assets/three/GLTFLoader.js', 'kaya.js', 'battle-card.js', 'battle-soldier.js',
-    'street-npc.js', 'neighbors.js', 'battle.js', 'street-animals.js', 'tram.js', 'roguelike.js', 'app.js',
+    'street-npc.js', 'neighbors.js', 'battle.js', 'street-animals.js', 'tram.js', 'rogue-models.js', 'roguelike.js', 'app.js',
 )
 PREFIX = 'street-static'
 ENTRY = re.compile(r'(<script type="module" src=")(?:(?:\./)?app\.js(?:\?[^"]*)?|/street-static/app\.[0-9a-f]+\.js)(">)')

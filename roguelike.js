@@ -1,5 +1,6 @@
 import * as T from './three.module.js';
-import {soldierFactory,march} from './battle-soldier.js';
+import {arsenal} from './rogue-models.js';
+import {march} from './battle-soldier.js';
 
 const $=id=>document.getElementById(id);
 const cards=[
@@ -20,7 +21,7 @@ const scores={
  write(rows){localStorage.setItem('street.wanted.v1',JSON.stringify(rows))}
 };
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
-const gold=0xffc341,ink=0x111929,red=0xff304e,blue=0x26dcff;
+const gold=0xffc341,red=0xff304e,blue=0x26dcff;
 const timeLabel=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 
 export function createWanted(ctx,storage=scores){
@@ -40,7 +41,7 @@ export function createWanted(ctx,storage=scores){
   const restore=enter(),events=new AbortController(),assets=new Set(),root=new T.Group();
   scene.add(root);ui.hidden=false;modal.hidden=true;
   document.body.classList.add('battling','wanted');$('map').inert=true;
-  const own=a=>{assets.add(a);return a},soldier=soldierFactory(own);
+  const own=a=>{assets.add(a);return a},models=arsenal(own);
   const cube=own(new T.BoxGeometry()),materials=new Map();
   const group=(parent=root)=>{const g=new T.Group();parent.add(g);return g};
   function box(parent,c,x,y,z,w,h,d,lit=false,geometry=cube){
@@ -49,36 +50,21 @@ export function createWanted(ctx,storage=scores){
    const m=new T.Mesh(geometry,materials.get(key));
    m.position.set(x,y,z);m.scale.set(w,h,d);parent.add(m);return m;
   }
-  const wheel=own(new T.CylinderGeometry(.42,.42,.32,14).rotateZ(Math.PI/2));
-  function vehicle(police=false){
-   const g=group(),paint=police?0xe2ecff:0xff5926;
-   box(g,ink,0,.48,0,2,.44,4.4);
-   box(g,paint,0,.85,0,2.1,.46,4.18);
-   box(g,0x163049,0,1.27,.2,1.8,.58,2.38);
-   box(g,paint,0,1.6,.2,1.86,.12,2.2);
-   box(g,ink,0,1.26,1.97,2.22,.12,.38);
-   for(const i of [-1,1]){
-    for(const j of [-1,1]){
-     box(g,ink,i,.47,j*1.4,1,1,1,false,wheel);
-     box(g,0xa1adbf,i*1.08,.47,j*1.4,.6,.6,.6,false,wheel);
-     box(g,j<0?0xffffbe:red,i*.69,.88,j*2.1,.51,.16,.06,true);
-    }
-    box(g,ink,i*.22,1.09,-1.72,.2,.03,.76);
-    box(g,paint,i*.9,1.29,.43,.08,.63,.11);
-    box(g,i<0?blue:red,i*.32,1.74,.2,.61,.16,.32,true);
-   }
-   return g;
-  }
+  const round=own(new T.SphereGeometry(.5,8,6));
+  const column=own(new T.CylinderGeometry(.5,.5,1,12));
   const cars=[],enemies=[],effects=[],chosen=[];
   for(const [x,z] of [[2.45,-3.5],[-2,-51],[2,45],[45,2],[-45,-2]]){
-   const g=vehicle();g.position.set(x,0,z);cars.push({g,p:g.position,hp:100});
+   const g=models.vehicle(false);root.add(g);g.position.set(x,0,z);cars.push({g,p:g.position,hp:100});
   }
   let t=0,wave=0,hp=100,shield=40,kills=0,rams=0,car,cat,drop,boss,weapon=-1,
    ammo=18,capacity=18,rate=1,pierce=0,agility=1,armor=1,roll=0,ready=0,
    fire=false,next=0,shake=0,spawnAt=0,left=0,paused=false,alertUntil=0,ended=false;
   const last=pos.clone(),gun=group();
-  box(gun,ink,.34,1.23,-.73,.14,.19,.86);
-  box(gun,gold,.34,1.27,-1.12,.15,.09,.3,true);
+  function equip(){
+   const m=models.weapon(weapon);m.position.set(.34,1.23,-.65);m.rotation.y=Math.PI;
+   gun.clear();gun.add(m);
+  }
+  equip();
   const audio=window.AudioContext?new AudioContext():null;
   function tone(freq,end,duration,level){
    if(!audio)return;
@@ -136,7 +122,7 @@ export function createWanted(ctx,storage=scores){
   }
   function sparks(p,n=10){
    for(let i=0;i<n;i++){
-    const m=box(root,i%2?gold:red,p.x,.9,p.z,.08,.08,.28,true);
+    const m=box(root,i%2?gold:red,p.x,.9,p.z,.08,.08,.28,true,round);
     const v=V(Math.random()-.5,Math.random(),Math.random()-.5).multiplyScalar(5);
     effect(m,.4,u=>{m.position.copy(p).addScaledVector(v,u);m.position.y=1+v.y*u-4*u*u});
    }
@@ -161,8 +147,10 @@ export function createWanted(ctx,storage=scores){
     rams++;shake=.34;sparks(e.p);tone(160,32,.25,.24);
     const start=e.p.clone(),dir=V(-Math.sin(car.g.rotation.y),0,-Math.cos(car.g.rotation.y));
     e.flight=.74;
+    if(e.g.contact)e.g.contact.visible=false;
     effect(e.g,.74,u=>{
      e.p.copy(start).addScaledVector(dir,8*u);e.p.y=16*u*(1-u);e.g.rotation.x=u*6.28;
+     if(u>=1&&e.g.contact)e.g.contact.visible=true;
      if(u>=1&&e.hp>0){e.g.rotation.x=0;if(!lanes(e.p).length)e.p.copy(start);root.add(e.g)}
     });
    }
@@ -179,7 +167,7 @@ export function createWanted(ctx,storage=scores){
    if(--ammo===0){ammo=capacity;next+=1}
    tone(290,44,.095,.11);
    if(weapon===2){
-    const rocket=box(root,gold,a.x,a.y,a.z,.23,.23,.6,true);
+    const rocket=models.rocket();rocket.position.copy(a);rocket.lookAt(b);root.add(rocket);
     effect(rocket,.38,u=>{rocket.position.lerpVectors(a,target?.p||b,u);if(u===1)blast(rocket.position,6,115)});
     return;
    }
@@ -196,8 +184,8 @@ export function createWanted(ctx,storage=scores){
    }
   }
   function spawn(type){
-   const unit=['drone','car','boss'].includes(type)?null:soldier(left);
-   const g=unit?.body||(type==='car'?vehicle(true):group());
+   const unit=['drone','car','boss'].includes(type)?null:models.soldier(type);
+   const g=unit?.body||(type==='car'?models.vehicle(true):models[type]());
    root.add(g);
    const p=g.position;
    const index=enemies.length;
@@ -210,22 +198,7 @@ export function createWanted(ctx,storage=scores){
    const max={patrol:76,rifle:110,heavy:240,drone:65,car:230,captain:190,boss:2400}[type];
    const e={g,p,type,unit,hp:max,max,next:t+2,flight:0};
    enemies.push(e);
-   if(unit){
-    box(g,ink,-.29,1.17,.48,.14,.17,.72);
-    if(type==='heavy')box(g,0x345785,0,1,.6,1,1.45,.15);
-    if(type==='captain')g.scale.setScalar(1.35);
-   }else if(type==='drone'){
-    box(g,ink,0,1.22,0,1.3,.29,.55);
-    for(const i of [-1,1])box(g,red,i*.68,1.42,0,.62,.05,.62,true);
-   }else if(type==='boss'){
-    boss=e;box(g,ink,0,3,0,3.6,3,2);
-    box(g,red,0,4,1.04,2.7,.4,.14,true);
-    for(const i of [-1,1]){
-     box(g,0x495774,i*1.1,1,0,1.1,2,1.5);
-     box(g,0x873038,i*2.2,3.2,.4,1.2,1.8,2.3);
-     box(g,gold,i*2.2,3.2,1.6,.72,.72,1,true);
-    }
-   }
+   if(type==='boss')boss=e;
    e.bar=box(g,red,0,type==='boss'?5:2.13,0,1,.075,.075,true);
   }
   const waves=[[],['patrol'],['rifle','patrol'],['heavy','drone'],['car','captain','rifle'],['captain','drone','heavy','rifle']];
@@ -269,7 +242,8 @@ export function createWanted(ctx,storage=scores){
     const stride=Math.min(distance(p,aim),dt*pace);
     p.x+=Math.sin(angle)*stride;p.z+=Math.cos(angle)*stride;
    }
-   if(unit)march(unit,walking?pace:0,dt);
+   if(type==='drone')for(const part of g.children)if(part.name==='rotor')part.rotation.y+=dt*62;
+   if(unit){march(unit,walking?pace:0,dt);unit.grip()}
    e.bar.scale.x=e.hp/e.max;e.bar.rotation.y=-heading()-g.rotation.y;
    if(e===boss&&e.warn&&t>e.strike){
     if(distance(pos,e.warn.position)<7)damage(40);
@@ -287,26 +261,18 @@ export function createWanted(ctx,storage=scores){
   }
   function choose(id){
    chosen.push(id);
-   if(id<4)weapon=id;
+   if(id<4){weapon=id;equip()}
    if(id===4)rate*=.68;
    if(id===5){capacity*=2;ammo=capacity;pierce++}
    if(id===6)agility=1.35;
    if(id===7){hp=100;shield+=80}
    if(id===8){
-    cat=group();cat.position.copy(pos);cat.position.y=0;
-    box(cat,0xff9335,0,.42,0,.46,.48,.88);
-    box(cat,gold,0,.75,.39,.61,.53,.5);
-    box(cat,blue,0,.8,.66,.64,.17,.07,true);
-    for(const i of [-1,1]){
-     box(cat,gold,i*.21,1.05,.38,.13,.24,.14);
-     for(const j of [-1,1])box(cat,ink,i*.17,.18,j*.31,.13,.31,.12);
-    }
-    box(cat,gold,0,.68,-.45,.1,.59,.12);
+    cat=models.cat();root.add(cat);cat.position.copy(pos);cat.position.y=0;
    }
    if(id===9){
     const p=doors().sort((a,b)=>distance(a,pos)-distance(b,pos))[0];
-    drop=box(root,gold,p.x,11,p.z,.48,22,.48,true);
-    box(root,gold,p.x,.52,p.z,1,.95,1).name='crate';
+    drop=box(root,gold,p.x,11,p.z,.48,22,.48,true,column);
+    const crate=models.crate();crate.position.set(p.x,0,p.z);crate.name='crate';root.add(crate);
    }
    if(id===10)armor=2;
    advance();
@@ -354,7 +320,7 @@ export function createWanted(ctx,storage=scores){
     car.p.set(pos.x,0,pos.z);if(engine)engine.frequency.value=60+speed*4;
     if(car.hp<30&&t>smoke){
      smoke=t+.14;
-     const m=box(root,0x45424b,pos.x,1,pos.z,.5,.5,.5);
+     const m=box(root,0x45424b,pos.x,1,pos.z,.5,.5,.5,false,round);
      effect(m,1,u=>{m.position.y=1+u*3;m.scale.setScalar(.3+u)});
     }
    }
@@ -367,8 +333,10 @@ export function createWanted(ctx,storage=scores){
    for(const e of targets())if(e.hp>0)pursue(e,dt);
    if(cat){
     const p=cat.position,e=targets()[0],goal=e?.p||pos;
+    cat.getObjectByName("tail").rotation.y=Math.sin(t*5)*.55;
     cat.lookAt(goal.x,p.y,goal.z);p.lerp(V(goal.x,0,goal.z),Math.min(1,dt*13/(distance(p,goal)||1)));
     p.y=.48*Math.abs(Math.sin(t*7));
+    cat.contact.position.y=.018-p.y;
     if(e&&distance(p,goal)<1&&t>=(cat.next||0)){hurt(e,52);sparks(p);cat.next=t+.6}
    }
    if(drop&&distance(drop.position,pos)<3){
