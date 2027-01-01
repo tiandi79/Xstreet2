@@ -213,25 +213,11 @@ export function arsenal(own){
    oval(black,[0,.875,0],[.228,.093,.172],'soft');
    plate(silver,[0,.872,.17],[.09,.063,.036],'metal');
    rod(black,[0,1.32,0],[0,1.55,0],.105);
-   oval(patrol?0xb97550:black,[0,1.562,.021],[.164,.196,.159],'soft');
-   oval(color,[0,1.673,-.012],[.196,.171,.197]);
-   oval(black,[0,1.63,.098],[.207,.047,.16]);
-   oval(black,[0,1.581,.132],[.174,.081,.089],'metal');
-   line(accent,[[-.15,1.58,.18],[0,1.563,.221],[.15,1.58,.18]],.018,'light');
-   if(!patrol){
-    plate(steel,[0,1.483,.168],[.17,.132,.106]);
-    for(const y of [1.46,1.49,1.52])rod(black,[-.051,y,.224],[.051,y,.224],.009);
-   }
    for(const i of S){
-    if(patrol&&i===1){
-     oval(0x78422b,[0,1.488,.167],[.035,.007,.007],'soft');
-    }
-    plate(black,[i*.183,1.584,0],[.073,.183,.144]);
     plate(steel,[i*.11,1.025,.169],[.14,.156,.081]);
     plate(black,[i*.202,.86,.062],[.084,.156,.133]);
     plate(heavy?steel:color,[i*.264,1.306,0],heavy?[.31,.31,.41]:[.205,.18,.278],undefined,[0,0,-i*.45]);
     if(chief){
-     rod(amber,[i*.154,1.69,0],[i*.246,1.942,-.093],.058,'metal',.006);
      plate(amber,[i*.273,1.39,0],[.22,.062,.31],'metal',[0,0,-i*.42]);
     }
    }
@@ -247,6 +233,27 @@ export function arsenal(own){
    }
   },true);
   body.add(upper);
+  const head=model(type+'head',({oval,line,plate,rod})=>{
+   oval(patrol?0xb97550:black,[0,1.562,.021],[.164,.196,.159],'soft');
+   oval(color,[0,1.673,-.012],[.196,.171,.197]);
+   oval(black,[0,1.63,.098],[.207,.047,.16]);
+   oval(black,[0,1.581,.132],[.174,.081,.089],'metal');
+   line(accent,[[-.15,1.58,.18],[0,1.563,.221],[.15,1.58,.18]],.018,'light');
+   if(!patrol){
+    plate(steel,[0,1.483,.168],[.17,.132,.106]);
+    for(const y of [1.46,1.49,1.52])rod(black,[-.051,y,.224],[.051,y,.224],.009);
+   }
+   for(const i of S){
+    if(patrol&&i===1){
+     oval(0x78422b,[0,1.488,.167],[.035,.007,.007],'soft');
+    }
+    plate(black,[i*.183,1.584,0],[.073,.183,.144]);
+    if(chief)rod(amber,[i*.154,1.69,0],[i*.246,1.942,-.093],.058,'metal',.006);
+   }
+  },true);
+  const neck=new T.Group();
+  neck.position.y=1.42;head.position.y=-1.42;neck.add(head);upper.add(neck);
+
   for(const sign of S)for(const arm of [true,false]){
    const length=arm?.297:.395,r=arm?.086:.108;
    const pivot=model(type+'upper'+arm,({rod,oval})=>{
@@ -269,14 +276,27 @@ export function arsenal(own){
   if(chief)body.scale.setScalar(1.35);
   // Keep the trigger hand on the receiver while march animates the torso and free arm.
   const hand=limbs.find(l=>l.arm&&l.sign<0);
-  function grip(){
+  const support=limbs.find(l=>l.arm&&l.sign>0);
+  function grip(aim=0,kick=0,hit=0,pace=0){
+   const sway=Math.sin(unit.phase)*Math.min(1,pace/3);
    body.contact.position.y=(.018-body.position.y)/body.scale.y;
-   hand.pivot.rotation.set(0,0,heavy?-.212:0);
-   hand.joint.rotation.x=-1.813;
-   if(heavy)hand.joint.rotation.z=-.207;
+   upper.rotation.set(.12*aim-.32*kick-.52*hit+.16*pace/4,0,.064*sway);
+   upper.position.set(.035*sway,.824*(1-Math.cos(upper.rotation.x)),-.824*Math.sin(upper.rotation.x));
+   neck.rotation.set(-upper.rotation.x*.7,-sway*.09,-sway*.045);
+   hand.pivot.rotation.set(.55*sway*(1-aim)-.44*aim+.36*kick,0,heavy?-.32:0);
+   hand.joint.rotation.set(-1.81-.42*kick,0,heavy?-.21:0);
+   if(aim){
+    support.pivot.rotation.x+=( -.86-support.pivot.rotation.x)*aim;
+    support.joint.rotation.set(support.joint.rotation.x*(1-aim)-.88*aim,-.85*aim,0);
+   }else support.joint.rotation.y=0;
+   gun.position.set(0,-.297,0).applyEuler(hand.joint.rotation).add(hand.joint.position)
+    .applyEuler(hand.pivot.rotation).add(hand.pivot.position);
+   gun.position.y+=.094;
+   gun.rotation.x=.42*(1-aim)+.26*sway*(1-aim)-upper.rotation.x-.31*kick;
   }
+  const unit={body,upper,limbs,gun,soldier:true,phase:0,grip};
   grip();
-  return {body,upper,limbs,soldier:true,phase:0,grip};
+  return unit;
  }
  function drone(){
   const g=model('drone',({oval,hoop,rod,hull})=>{

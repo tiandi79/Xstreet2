@@ -5,7 +5,9 @@ const manual=process.env.MANUAL==="1"
 const browser=await chromium.launch({headless:!manual,executablePath:process.env.CHROME||'/opt/google/chrome/chrome',args:['--no-sandbox','--enable-unsafe-swiftshader']})
 try{
 const page=await browser.newPage({viewport:{width:1500,height:900}})
-page.on('pageerror',e=>console.log(e.message))
+const errors=[]
+page.on('pageerror',e=>errors.push(e.message))
+page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
 await page.route('**/*',async route=>{
  const url=new URL(route.request().url())
  if(url.hostname!=='127.0.0.1')return route.abort()
@@ -15,6 +17,63 @@ await page.route('**/*',async route=>{
  let body=fs.readFileSync(name,'utf8')
  body=body.replace('const wanted=createWanted','window.game={renderer,scene,camera};const wanted=createWanted')
  .replace('advance();hud();',`advance();hud();
+ window.exercise=()=>{
+  const check=(ok,msg)=>{if(!ok)throw Error(msg)}
+  const ticks=n=>{for(let i=0;i<n;i++){step(1/60);pose()}}
+  check(enemies.every(e=>e.type==='patrol'),'wave 1')
+  const soldier=enemies[0],leg=soldier.unit.limbs.find(l=>!l.arm)
+  ticks(6)
+  check(leg.pivot.rotation.x&&soldier.unit.phase,'march')
+  shoot();pose()
+  check(playerFlash.visible&&recoil()>0&&soldier.hp===38&&numbers.size,'pistol')
+  ticks(16);shoot();ticks(10)
+  check(soldier.g.rotation.x<0&&soldier.g.parent,'fall')
+  ticks(32);check(!soldier.g.parent,'fade')
+  pos.set(2.45,2.35,-3.5);ticks(1)
+  check(!contact(cars[0],pos,.52),'walk into parked car')
+  board();ticks(16);check(car&&distance(pos,car.p)<.01,'entry')
+  board();check(!car&&!contact(cars[0],pos,.52)&&lanes(pos).length,'exit')
+  for(const e of enemies)e.g.removeFromParent()
+  enemies.length=0
+  pos.set(0,2.35,0);last.copy(pos);advance()
+  const police=enemies.find(e=>e.type==='car')
+  check(police?.armor===120&&police.hp===420,'wave 2')
+  for(const e of enemies)if(e!==police){e.hp=0;e.g.removeFromParent()}
+  spawnAt=Infinity
+  police.p.set(-1,0,-12);police.g.rotation.y=Math.PI
+  ticks(70);check(police.warn,'warning')
+  const before=shield
+  ticks(64)
+  check(shield===before-22&&!contact(police,pos,.52),'charge')
+  ticks(22);check(enemies.length===3&&police.deploy===Infinity,'reinforcements')
+  ticks(40);check(police.burst>0,'window shots')
+  hurt(police,130);check(police.hp===410&&police.armor===0,'armor')
+  hurt(police,410);check(bounty===350,'bounty')
+  ticks(4)
+  for(const e of enemies)e.g.removeFromParent()
+  enemies.length=0
+  pos.set(0,2.35,0);board();ticks(16)
+  spawn('car');const target=enemies[0]
+  target.p.set(2.45,0,-9);target.g.rotation.y=Math.PI
+  pos.z-=2;step(.08)
+  check(target.hp===375&&!overlap(car,target),'vehicle impact')
+  target.g.removeFromParent();enemies.length=0
+  spawn('heavy')
+  const heavy=enemies[0]
+  heavy.p.copy(car.p);heavy.p.z-=2.9
+  pos.z-=.12;step(.04)
+  check(!contact(car,heavy.p,radius(heavy))&&!heavy.flight,'slow push')
+  pos.z-=1;step(.04)
+  check(heavy.flight&&heavy.hp===75,'ram')
+  ticks(48)
+  check(!heavy.flight&&!contact(car,heavy.p,radius(heavy)),'landing')
+  board()
+  for(weapon=0;weapon<4;weapon++){
+   equip();next=t;shoot();pose()
+   check(playerFlash.visible&&recoil()>0,'weapon '+weapon)
+   ticks(26)
+  }
+ }
  window.review=()=>{
  const disposed=new Set()
  window.allDisposed=()=>disposed.size===assets.size&&root.parent===null
@@ -41,14 +100,23 @@ await page.addInitScript(()=>{
 })
 await page.goto('http://127.0.0.1:8189/',{waitUntil:'domcontentloaded'})
 await page.waitForFunction(()=>window.readyForReview,null,{timeout:120000})
+await page.evaluate(()=>{
+ if(document.querySelector('#wanted'))throw Error('exposed button')
+ document.querySelector('#menuOpen').click()
+ document.querySelector('#wantedMenu').click()
+ if(document.querySelector('#streetMenu').open||document.querySelector('#rogue').hidden)throw Error('menu')
+})
 if(manual){
- await page.evaluate(()=>document.querySelector('#wanted').click())
+
  await page.waitForEvent('close',{timeout:0})
 }else{
 const stats=await page.evaluate(()=>{
  const {scene,camera,renderer}=game
  const env=scene.environment
- document.querySelector('#wanted').click()
+ exercise()
+ document.querySelector('#rExit').click()
+ document.querySelector('#menuOpen').click()
+ document.querySelector('#wantedMenu').click()
  const models=review()
  const stats={}
  for(const [k,g] of Object.entries(models)){
@@ -84,6 +152,7 @@ if(!process.env.BASELINE)for(const [name,...args] of [
  fs.writeFileSync('roguelike-review/'+name+'.png',Buffer.from(data.split(',')[1],'base64'))
 }
 if(!await page.evaluate(()=>leave()))throw Error('exit cleanup failed')
+if(errors.length)throw Error(errors.join('\n'))
 console.log('restored and disposed')
 }
 }finally{await browser.close()}
