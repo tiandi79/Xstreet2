@@ -231,11 +231,38 @@ async function serveCardAsset(req,env){
   headers.set('content-type','text/html; charset=utf-8');
   return new Response(asset.body,{status:asset.status,headers});
 }
+async function rogueLeaders(db){
+  const {results}=await db.prepare(`SELECT p.profile,s.score,s.won,s.stars,s.kills,s.rams,s.elapsed_ms AS elapsedMs,s.grade
+    FROM rogue_scores s LEFT JOIN places p ON p.id=s.handle
+    ORDER BY s.won DESC,s.score DESC,s.elapsed_ms,s.rowid LIMIT 10`).all();
+  return results.map(({profile,...stats})=>{
+    if(!profile)return {...stats,handle:'',name:'游客',avatar_url:'',guest:true};
+    const {handle,name,avatar_url}=JSON.parse(profile);
+    return {...stats,handle,name,avatar_url};
+  });
+}
+
+async function rogueResult(db,body,identified){
+  const {browser,score,won,stars,kills,rams,elapsedMs,grade}=body;
+  if(!identified||typeof won!=='boolean'||![score,stars,kills,rams,elapsedMs].every(n=>Number.isSafeInteger(n)&&n>=0)
+    ||stars<1||stars>5||!elapsedMs||!['S','A','B'].includes(grade))return reply({},400);
+  const write=await db.prepare(`INSERT INTO rogue_scores(browser,handle,score,won,stars,kills,rams,elapsed_ms,grade)
+    VALUES (?,(SELECT h.handle FROM battle_homes h JOIN places p ON p.id=h.handle
+      WHERE h.browser=? AND p.profile IS NOT NULL),?,?,?,?,?,?,?)
+    ON CONFLICT(browser) DO UPDATE SET handle=excluded.handle,score=excluded.score,won=excluded.won,
+      stars=excluded.stars,kills=excluded.kills,rams=excluded.rams,elapsed_ms=excluded.elapsed_ms,grade=excluded.grade
+    WHERE excluded.won>rogue_scores.won OR (excluded.won=rogue_scores.won AND
+      (excluded.score>rogue_scores.score OR (excluded.score=rogue_scores.score AND excluded.elapsed_ms<rogue_scores.elapsed_ms)))`)
+    .bind(browser,browser,score,Number(won),stars,kills,rams,elapsedMs,grade).run();
+  return reply({recorded:write.meta.changes>0,leaders:await rogueLeaders(db)});
+}
+
 async function battleRequest(req,db,action){
   const body=await req.json().catch(()=>null);
   if(!body)return reply({},400);
   const {browser,x,z,won,placement,elapsedMs}=body;
   const identified=typeof browser==='string'&&/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/.test(browser);
+  if(action==='rogue')return rogueResult(db,body,identified);
   if(action==='home'){
     if(!identified||!Number.isFinite(x)||!Number.isFinite(z))return reply({},400);
     // Match startLabel's six-unit doorstep radius, including its tie order.
@@ -303,9 +330,11 @@ export default {
       if(pathname==='/api/battle/leaderboard'&&req.method==='GET')
         return reply({leaders:await battleLeaders(env.DB)});
       const battle=pathname.match(/^\/api\/battle\/(home|result)$/);
-      if(battle){
+      if(pathname==='/api/rogue/leaderboard'&&req.method==='GET')
+        return reply({leaders:await rogueLeaders(env.DB)});
+      if(battle||pathname==='/api/rogue/result'){
         if(req.method!=='POST'||req.headers.get('Origin')!==origin||req.headers.get('X-Street')!=='1')return reply({},403);
-        return await battleRequest(req,env.DB,battle[1]);
+        return await battleRequest(req,env.DB,battle?.[1]??'rogue');
       }
       const m=pathname.match(/^\/api\/(add|refresh)\/(\w{1,15})$/);
       if(!m)return reply({},404);

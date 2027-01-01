@@ -37,10 +37,43 @@
 @keyframes siren{from{color:#ff4763}to{color:#48cbff}}
 #rStats i{display:inline-block;width:6vw;height:7px;border-radius:4px}
 #rHint{bottom:5%}
-#rAlert{top:28%;font-size:1.55em;color:#ffdb74}
 #rModal:not([hidden]){position:absolute;inset:0;background:#030c20d9;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;flex-direction:column;overflow:auto}
 #rModal h2{font-size:4.3vmin;margin:1vmin 0 4vmin}
 #rModal small{color:#8bdfff;letter-spacing:3px}
+#rogue.paused>:not(#rModal){display:none}
+#rogue #rWeapon{padding:2px 12px;background:linear-gradient(#54efbe,#54efbe) bottom left/var(--loaded) 3px no-repeat,#ffffff10;color:#ffdf8c;padding-bottom:5px}
+#rAlert{color:#ffdb74;top:max(135px,28%);white-space:normal;width:max-content;max-width:94vw;font-size:clamp(13px,2.6vmin,22px)}
+#rHint{font-size:clamp(10px,1.6vmin,14px);max-width:94vw}
+@media(pointer:coarse){#rHint:not(.driving){display:none}}
+#rModal{z-index:100}
+.rResult{--accent:#ffca58;width:min(94vw,570px);animation:rEnter .38s ease-out}
+.rResult.wasted{--accent:#ff4753}
+@keyframes rEnter{from{opacity:0;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+#rModal .rResult h2{margin:0;font:1000 clamp(28px,min(9.3vw,11vh),68px)/1.12 Arial,sans-serif;letter-spacing:-.055em;background:linear-gradient(#fff4be,var(--accent) 55%,#ce7a18);background-clip:text;color:transparent;-webkit-text-stroke:1px #271401;filter:drop-shadow(0 4px 0 #000) drop-shadow(0 5px 10px #0009)}
+#rModal .wasted h2{background-image:linear-gradient(#ff9281,#ff303c 58%,#b11525)}
+.rSubtitle{font-size:clamp(15px,3vmin,23px);letter-spacing:.14em;margin:1vh 0 2vh}
+.rPanel{padding:clamp(10px,3vmin,24px);background:#070a10ce;border:1px solid #ffffff30;border-top:3px solid var(--accent);border-radius:14px;font-size:clamp(14px,2.3vmin,18px);box-shadow:0 14px 42px #0005}
+#rSummary:not([hidden]){display:grid;grid-template-columns:2fr 1fr;align-items:center;gap:4%}
+.rValues>div{display:flex;justify-content:space-between;align-items:center;padding:.8vh 0;border-bottom:1px solid #ffffff20;color:#ccd5e5}
+.rValues strong{color:white;font-variant-numeric:tabular-nums}
+.rValues>div:first-child strong,.rValues>div:last-child strong{color:#ffce61}
+.rValues>div:last-child{border:0;font-size:1.2em}
+.rGrade{color:var(--accent);letter-spacing:.12em}
+.rGrade strong{display:grid;place-items:center;border-radius:50%;margin:0 auto 8px;width:1.45em;aspect-ratio:1;border:4px double;background:#ffffff09;font:italic 1000 clamp(42px,10vmin,82px)/1 Arial;box-shadow:0 0 22px #ffffff12}
+.rActions{display:flex;justify-content:center;gap:2%;margin-top:2vh}
+#rogue .rActions button{padding:9px 2.8%;font-size:clamp(12px,2vmin,16px)}
+#rogue #rAgain{background:var(--accent);color:#100d08}
+#rBoard{width:100%;max-height:49dvh;overflow:auto;touch-action:pan-y;margin:4px auto 0;font-size:clamp(12px,2vmin,15px)}
+#rBoard>div{grid-template-columns:1.6em minmax(0,1fr) 2em 4em 5em}
+#rBoard strong{text-align:right}
+#rBoard .placement,#rBoard .face{text-align:center}
+@media(max-height:480px){
+ .rSubtitle{margin:0 0 1vh}
+ .rValues>div{padding:2px 0}
+ #rBoard{max-height:43dvh}
+ #rAlert{top:110px}
+ #rHint{bottom:2%}
+}
 #rCards{display:flex;gap:2vw}
 #rCards button{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;width:min(27vw,290px);height:min(55vh,380px);border:2px solid var(--tone);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--tone) 32%,transparent),transparent 65%),linear-gradient(145deg,#1a2844,#090e21);box-shadow:inset 0 0 32px #ffffff0c;transition:.18s}
 #rCards button:hover{transform:translateY(-7px);box-shadow:0 0 24px color-mix(in srgb,var(--tone) 30%,transparent)}
@@ -384,7 +417,7 @@ body .folded{width:40px;padding:0}
 .battleBoard>div:nth-child(-n+3) b{color:#ffc154}
 .battleBoard time{color:#99f1d9;white-space:nowrap}
 .battleBoard .placement{color:#ffda81;background:#ffffff12;padding:2px 5px;border-radius:6px;font-size:.9em}
-#battleUI .battleBoard .fighter{min-width:0;margin:2px 0}
+:is(#battleUI,#rRanking) .battleBoard .fighter{min-width:0;margin:2px 0}
 .battleBoard .fighter span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:420px){
   .battleBoard{font-size:13px;max-width:100%}
@@ -394,9 +427,9 @@ body .folded{width:40px;padding:0}
 }
 #battleSummary{line-height:1.9;margin:12px auto;max-width:min(65vw,420px)}
 #battleSummary>div{margin:6px 0}
-#battleUI .fighter{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;margin:2px 3px;overflow-wrap:anywhere}
-#battleUI .face{position:relative;flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;background:#24766a;line-height:26px;color:white;box-shadow:0 0 0 1px #fff9}
-#battleUI .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:is(#battleUI,#rBoard) .fighter{display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:middle;margin:2px 3px;overflow-wrap:anywhere}
+:is(#battleUI,#rBoard) .face{position:relative;flex:none;width:26px;height:26px;border-radius:50%;overflow:hidden;background:#24766a;line-height:26px;color:white;box-shadow:0 0 0 1px #fff9}
+:is(#battleUI,#rBoard) .face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #battleNews .fighter{background:#092e32de;border-radius:16px;padding:2px 9px 2px 2px}
 #battleNews .fighter span:last-child{max-width:34vw;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 @media(max-width:490px){#battleUI .health{left:calc(50% + 32px);width:22vw;padding:6px;font-size:12px}}

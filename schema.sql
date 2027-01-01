@@ -19,3 +19,16 @@ CREATE TABLE IF NOT EXISTS battle_wins (
  placement INTEGER NOT NULL DEFAULT 1
 );
 CREATE INDEX IF NOT EXISTS battle_rank ON battle_wins(placement, CASE WHEN placement=1 THEN elapsed_ms ELSE -elapsed_ms END);
+
+CREATE TABLE IF NOT EXISTS rogue_scores (
+  browser TEXT PRIMARY KEY NOT NULL,
+  handle TEXT REFERENCES places(id),
+  score INTEGER NOT NULL CHECK(score >= 0),
+  won INTEGER NOT NULL DEFAULT 0,
+  stars INTEGER NOT NULL DEFAULT 1,
+  kills INTEGER NOT NULL DEFAULT 0,
+  rams INTEGER NOT NULL DEFAULT 0,
+  elapsed_ms INTEGER NOT NULL CHECK(elapsed_ms > 0),
+  grade TEXT NOT NULL DEFAULT 'B'
+);
+CREATE INDEX IF NOT EXISTS rogue_rank ON rogue_scores(won DESC, score DESC, elapsed_ms ASC);

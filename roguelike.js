@@ -5,12 +5,12 @@ import {march} from './battle-soldier.js';
 
 const $=id=>document.getElementById(id);
 const cards=[
- ['散弹喷子','五弹扇射，贴脸重创','✹'],
- ['连发冲锋枪','每秒十发，持续压制','»'],
+ ['霰弹枪','五弹扇射，贴脸重创','✹'],
+ ['冲锋枪','每秒十发，持续压制','»'],
  ['追踪火箭筒','锁定追兵，爆破半径 6 米','➤'],
  ['激光脉冲枪','光束贯穿整条火线','ϟ'],
  ['射速狂飙','射击间隔缩短 32%','⌁'],
- ['弹匣扩容','弹量翻倍，额外穿透一人','▥'],
+ ['弹匣扩容','强力武器弹量上限 +50%，补满并穿透 +1','▥'],
  ['疾风翻滚','移速 +35%，翻滚冷却减半','⟳'],
  ['急救装甲','生命回满，护盾 +80','✚'],
  ['街头战猫','召唤夜光战猫自动扑咬','🐾'],
@@ -31,7 +31,7 @@ export function createWanted(ctx,storage=scores){
  const ui=document.createElement('div');
  ui.id='rogue';ui.hidden=true;document.body.append(ui);
  ui.innerHTML=`
- <div id="rStats"></div><div id="rTop"><button id="rFull">全屏</button> <button id="rExit">退出</button></div>
+ <div id="rStats"><div id="rVitals"></div><button id="rWeapon" title="切换武器 · 1–5"></button></div><div id="rTop"><button id="rFull">全屏</button> <button id="rExit">退出</button></div>
  <div id="rAlert"></div><div id="rHint"></div>
  <div id="rKeys"><button id="rRoll">翻滚</button> <button id="rCar">上车</button> <button id="rFire">攻击</button></div>
  <section id="rModal" hidden></section>`;
@@ -58,7 +58,7 @@ export function createWanted(ctx,storage=scores){
    const g=models.vehicle(false);root.add(g);g.position.set(x,0,z);cars.push({g,p:g.position,hp:100});
   }
   let t=0,wave=0,hp=100,shield=40,kills=0,rams=0,car,cat,drop,boss,weapon=-1,
-   ammo=18,capacity=18,rate=1,pierce=0,agility=1,armor=1,roll=0,ready=0,
+   rate=1,pierce=0,agility=1,armor=1,roll=0,ready=0,
    fire=false,next=0,shake=0,spawnAt=0,left=0,paused=false,alertUntil=0,ended=false;
   const last=pos.clone(),gun=group();
   let playerFlash,shot=-Infinity;
@@ -88,8 +88,14 @@ export function createWanted(ctx,storage=scores){
   let engine;
   function announce(msg){$('rAlert').textContent=msg;alertUntil=t+1.7}
   function listen(el,name,fn){el.addEventListener(name,fn,{signal:events.signal})}
+  function pause(){
+   paused=true;fire=false;
+   numbers.forEach(n=>n.label.remove());numbers.clear();
+   for(const id of ['rAlert','rHint'])$(id).textContent='';
+   ui.classList.add('paused');
+  }
   function exit(){
-   numbers.forEach(n=>n.label.remove());
+   pause();
    events.abort();audio?.close();root.removeFromParent();assets.forEach(a=>a.dispose());
    hero()?.setStreetPose(false,0);hero()?.clearCombat();restore();
    ui.hidden=true;modal.replaceChildren();$('map').inert=false;
@@ -188,13 +194,15 @@ export function createWanted(ctx,storage=scores){
   listen(window,'keydown',e=>{
    if(e.repeat||paused)return;
    if(e.code==='KeyF')board();
-   if(e.code==='KeyR')dodge();
+   if(e.code==='KeyQ')dodge();
+   if(e.code==='KeyR')reload();
+   if(/^Digit[1-5]$/.test(e.code))select(Number(e.code.slice(-1))-1);
    if(e.code==='Space'){e.preventDefault();fire=true;shoot()}
   });
   listen(window,'keyup',e=>{if(e.code==='Space')fire=false});
   let pointer;
   for(const el of [view,$('rFire')])listen(el,'pointerdown',e=>{
-   if(el===view&&e.pointerType==='touch')return;
+   if(paused||el===view&&e.pointerType==='touch')return;
    pointer=e.pointerId;fire=true;shoot();
   });
   for(const name of ['pointerup','pointercancel'])listen(window,name,e=>{if(pointer===e.pointerId)fire=false});
@@ -269,6 +277,7 @@ export function createWanted(ctx,storage=scores){
   }
   const numbers=new Set();
   function number(p,d,shielded){
+   if(paused)return;
    const label=document.createElement('strong');
    label.textContent='−'+d;label.style.cssText='position:absolute;pointer-events:none;font:bold 23px sans-serif;text-shadow:0 2px 4px black;color:'+(shielded?'#62edff':d>50?'#ffbe38':'white');
    ui.append(label);numbers.add({label,p:p.clone(),start:t,x:Math.random()*40-20});
@@ -327,20 +336,83 @@ export function createWanted(ctx,storage=scores){
      }
     });
    }
-   if(e.hp<=0){kills++;if(e.type==='car')destroy(e);
+   if(e.hp<=0){kills++;
+    if(e.type==='car'||e.unit&&Math.random()<.5)dropAmmo(e.p,e.type==='car');
+    if(e.type==='car')destroy(e);
     if(!e.flight){if(e.unit)fall(e);else e.g.removeFromParent()}
     e.warn?.removeFromParent();sparks(e.p,5)}
   }
   function targets(p=pos){return enemies.filter(e=>e.hp>0).sort((a,b)=>distance(a.p,p)-distance(b.p,p))}
+  const weapons=[
+   {name:'手枪',ammo:12,max:12,open:true},
+   ...[[18,24],[50,80],[6,10],[18,26]].map(([ammo,max],i)=>({name:cards[i][0],ammo,max,open:false}))
+  ];
+  const packs=new Set(),reloadTime=1.1;
+  let reloadEnd=0;
+  function reload(){
+   if(paused||car||weapon!==-1||reloadEnd||weapons[0].ammo===12)return;
+   reloadEnd=t+reloadTime;tone(550,95,.19,.12);
+  }
+  function select(slot){
+   const item=weapons[slot];
+   if(paused||!item?.open||weapon===slot-1)return;
+   if(slot&&!item.ammo)return announce('弹药不足 · 击倒敌兵拾取弹药包');
+   weapon=slot-1;shot=-Infinity;equip();
+   if(!slot&&!item.ammo)reload();
+   hud();
+  }
+  listen($('rWeapon'),'click',()=>{
+   for(let i=1;i<weapons.length;i++){
+    const slot=(weapon+1+i)%weapons.length;
+    if(weapons[slot].open&&(!slot||weapons[slot].ammo))return select(slot);
+   }
+   announce('暂无其他可用武器');
+  });
+  function dropAmmo(p,large){
+   const base=circle(p,large?1.35:1,0x4affac),box=models.ammoBox();
+   root.add(box);box.position.copy(p);box.position.y=.85;
+   if(large)box.scale.setScalar(1.4);
+   glow(box,0x36ff99,2.2);
+   packs.add({base,box,large});
+  }
+  function supplies(dt){
+   if(reloadEnd&&t>=reloadEnd){
+    weapons[0].ammo=12;reloadEnd=0;tone(170,740,.12,.1);
+   }
+   for(const pack of packs){
+    const {base,box,large}=pack;
+    box.rotation.y+=dt*2;box.position.y=.89+.14*Math.sin(t*4);
+    if(distance(base.position,pos)>(car?3.6:2.2))continue;
+    let used=false;
+    for(const item of weapons.slice(1)){
+     if(!item.open||item.ammo>=item.max)continue;
+     item.ammo=Math.min(item.max,item.ammo+Math.ceil(item.max*(large?.5:.2)));used=true;
+    }
+    if(!used)continue;
+    base.removeFromParent();box.removeFromParent();packs.delete(pack);
+    announce(large?'+弹药 · 大型子弹箱':'+弹药');tone(650,1550,.26,.14);
+   }
+  }
   function shoot(){
-   if(paused||car||t<next)return;
+   if(paused||car||t<next||weapon===-1&&reloadEnd)return;
+   const item=weapons[weapon+1];
+   item.ammo--;
+   fireRound();
+   if(!item.ammo){
+    if(weapon===-1)reload();
+    else{
+     next=Math.min(next,t+.24*rate);select(0);
+     announce('弹药耗尽，已切回手枪 · 击倒敌兵拾取弹药包');
+    }
+   }
+  }
+  function fireRound(){
    shot=t;aimGun();
    const a=playerFlash.getWorldPosition(V()),target=targets().find(e=>distance(e.p,pos)<42);
    const b=target?target.p.clone().add(V(0,1,0)):a.clone().add(V(Math.sin(heading()),0,-Math.cos(heading())).multiplyScalar(30));
    const dir=b.clone().sub(a).normalize();
 
    next=t+([.56,.1,.72,.35][weapon]??.24)*rate;
-   if(--ammo===0){ammo=capacity;next+=1}
    tone(290,44,.095,.11);
    if(weapon===2){
     const rocket=models.rocket();rocket.position.copy(a);rocket.lookAt(b);root.add(rocket);
@@ -406,7 +478,7 @@ export function createWanted(ctx,storage=scores){
    left--;
   }
   function advance(){
-   wave++;audio?.resume();paused=false;modal.hidden=true;left=10+wave*3;spawnAt=t+2;
+   ui.classList.remove('paused');wave++;audio?.resume();paused=false;modal.hidden=true;left=10+wave*3;spawnAt=t+2;
    announce('通缉升级 '+'★'.repeat(wave));tone(450,1100,.65,.16);tone(1050,430,.88,.09);
    if(wave===5)spawn('boss');
    for(let i=0;i<4;i++)summon();
@@ -534,9 +606,9 @@ export function createWanted(ctx,storage=scores){
   }
   function choose(id){
    chosen.push(id);
-   if(id<4){weapon=id;equip()}
+   if(id<4){weapons[id+1].open=true;weapon=id;equip()}
    if(id===4)rate*=.68;
-   if(id===5){capacity*=2;ammo=capacity;pierce++}
+   if(id===5){for(const w of weapons.slice(1))w.ammo=w.max=Math.ceil(w.max*1.5);pierce++}
    if(id===6)agility=1.35;
    if(id===7){hp=100;shield+=80}
    if(id===8){
@@ -551,7 +623,7 @@ export function createWanted(ctx,storage=scores){
    advance();
   }
   function upgrade(){
-   paused=true;fire=false;audio?.suspend();modal.hidden=false;
+   pause();audio?.suspend();modal.hidden=false;
    modal.innerHTML='<small>WAVE 0'+wave+'　 /　 街区突围</small><h2>波次击退 · 三选一强化</h2><div id="rCards"></div>';
    const pool=cards.map((_,i)=>i).filter(i=>!chosen.includes(i));
    for(let n=0;n<3;n++){
@@ -567,24 +639,89 @@ export function createWanted(ctx,storage=scores){
   }
   const score=()=>bounty+kills*100+rams*75+wave*250+Math.floor(t)*2;
   function finish(win){
-   ended=paused=true;fire=false;engine?.stop();
+   ended=true;pause();engine?.stop();
+   if(win)for(const f of [261.63,329.63,392,523.25])tone(f,f,1.45,.12);
+   else tone(130,31,1.65,.32);
    const total=score()+(win?5000:0);
-   let rows=[],saved=false;
+   const grade=win?(total>=14500&&t<=300&&hp>=40?'S':'A'):total>=9000&&wave===5?'A':'B';
+   const result={won:win,score:total,stars:wave,kills,rams,elapsedMs:Math.max(1,Math.round(t*1000)),grade};
+   const local={...result,name:'本机玩家',guest:true};
+   let rows=[local],saved=false;
    try{
-    rows=[...storage.read(),total].filter(Number.isFinite).sort((a,b)=>b-a).slice(0,10);
+    const old=storage.read().map(v=>typeof v==='number'?{score:v,name:'历史记录',guest:true}:v)
+     .filter(v=>Number.isFinite(v?.score));
+    rows=rows.concat(old).sort((a,b)=>Number(!!b.won)-Number(!!a.won)||b.score-a.score||
+     (a.elapsedMs??Infinity)-(b.elapsedMs??Infinity)).slice(0,10);
     storage.write(rows);saved=true;
    }catch{}
    modal.hidden=false;
-   modal.innerHTML=`<h2>${win?'街头传说 · 通关胜利':'被捕 · 战败结算'}</h2>
-   <strong>最高通缉 ${'★'.repeat(wave)}　总积分 ${total}</strong>
-   <p>击倒 ${kills}　撞飞 ${rams}　用时 ${timeLabel(t)}</p>
-   <div>${chosen.map(i=>cards[i][0]).join(' · ')||'初始装备'}</div>
-   <p>本地 TOP 10　${saved?rows.map((v,i)=>'#'+(i+1)+' '+v).join('　'):'无法保存'}</p>
-   <div><button id="rAgain">再来一局</button> <button id="rBack">返回街区漫游</button></div>`;
+   modal.innerHTML=`<div class="rResult ${win?'passed':'wasted'}">
+    <h2>${win?'MISSION PASSED':'WASTED'}</h2>
+    <div class="rSubtitle">${win?'街头传说 · 通关胜利':'通缉落网 · 战败结算'}</div>
+    <div class="rPanel" id="rSummary">
+     <div class="rValues">
+      <div>最高通缉星级<strong>${'★'.repeat(wave)}</strong></div>
+      <div>击倒数<strong>${kills}</strong></div>
+      <div>撞飞数<strong>${rams}</strong></div>
+      <div>${win?'通关用时':'生存用时'}<strong>${timeLabel(t)}</strong></div>
+      <div>总积分<strong>${total.toLocaleString('zh-CN')}</strong></div>
+     </div>
+     <div class="rGrade"><strong>${grade}</strong>综合评级</div>
+    </div>
+    <div class="rPanel" id="rRanking" hidden>
+     <div id="rSource" role="status"></div>
+     <div class="battleBoard" id="rBoard"></div>
+    </div>
+    <div class="rActions"><button id="rAgain">再来一局</button><button id="rRank">查看排行榜</button><button id="rBack">返回街区漫游</button></div>
+   </div>`;
    $('rAgain').onclick=()=>{exit();run=start()};$('rBack').onclick=exit;
+   const board=$('rBoard'),source=$('rSource'),rank=$('rRank');
+   function render(list,title){
+    if(events.signal.aborted)return;
+    source.textContent=title;
+    board.replaceChildren();
+    for(const [i,u] of list.entries()){
+     const line=document.createElement('div');
+     line.innerHTML='<b></b><span class="fighter"><span class="face"></span><span></span></span><span class="placement"></span><time></time><strong></strong>';
+     const [badge,fighter,label,clock,points]=line.children;
+     badge.textContent=i+1;
+     const [icon,name]=fighter.children;
+     name.textContent=u.name||u.handle||'游客';
+     icon.textContent=u.guest?'客':Array.from(name.textContent)[0];
+     if(!u.guest&&u.avatar_url){
+      const img=new Image();img.alt='';img.onerror=()=>img.remove();
+      img.avatarUrl=u.avatar_url;img.portraitHost=icon;ctx.showPortrait(img);
+     }
+     label.textContent=u.grade||'—';
+     clock.textContent=u.elapsedMs?timeLabel(u.elapsedMs/1000):'—';
+     points.textContent=u.score;
+     board.append(line);
+    }
+   }
+   const fallback=()=>render(rows,saved?'本地排行榜 · TOP 10':'本地排行榜 · 无法保存');
+   async function online(request){
+    try{
+     const {leaders}=await request;
+     if(!Array.isArray(leaders)||!leaders.length||!leaders.every(u=>Number.isFinite(u?.score)&&
+       u.elapsedMs>0&&typeof u.name==='string'&&['S','A','B'].includes(u.grade)))throw Error();
+     render(leaders.slice(0,10),'街区排行榜 · TOP 10');
+    }catch{fallback()}
+   }
+   if(ctx.submitRogue){
+    source.textContent='正在读取排行榜…';
+    const timer=setTimeout(fallback,4500);
+    online(ctx.submitRogue(result)).finally(()=>clearTimeout(timer));
+   }else fallback();
+   rank.onclick=()=>{
+    const open=$('rRanking').hidden;
+    $('rRanking').hidden=!open;$('rSummary').hidden=open;
+    rank.textContent=open?'返回战绩':'查看排行榜';
+    if(open&&ctx.fetchRogue&&board.childElementCount)online(ctx.fetchRogue());
+   };
   }
   let speed=0,smoke=0;
   function step(dt){
+   if(paused)return;
    t+=dt;shake=Math.max(0,shake-dt);
    if(roll>0){move(Math.sin(heading())*dt*12,-Math.cos(heading())*dt*12);roll=Math.max(0,roll-dt)}
    if(boarding){
@@ -614,6 +751,7 @@ export function createWanted(ctx,storage=scores){
     if(left<=0)left=4;
     summon();spawnAt=t+2.9;
    }
+   supplies(dt);
    if(fire)shoot();
    for(const e of targets())if(e.hp>0)pursue(e,dt);
    if(cat){
@@ -641,15 +779,24 @@ export function createWanted(ctx,storage=scores){
   }
   let lastStats;
   function hud(){
+   if(paused)return;
+   const item=weapons[weapon+1];
+   const loading=weapon===-1&&reloadEnd;
+   const button=$('rWeapon');
+   const caption=item.name+' '+item.ammo+'/'+item.max+(weapon===-1?' ∞':'')+(loading?' · 换弹中…':'　⇄');
+   if(button.textContent!==caption)button.textContent=caption;
+   button.style.setProperty('--loaded',loading?(100*(1-(reloadEnd-t)/reloadTime))+'%':'0%');
    $('rAlert').hidden=t>alertUntil;
+   $('rHint').classList.toggle('driving',!!car);
    $('rCar').textContent=car?'下车':'上车';
-   $('rHint').textContent=car?(car.hp<30?'⚠ 冒烟！立即下车':'F 下车 · 高速冲撞'):nearby()?'F 上车　·　长按攻击 / 空格　·　R 翻滚':'长按攻击 / 空格　·　R 翻滚';
+   $('rHint').textContent=car?(car.hp<30?'⚠ 冒烟！立即下车':'F 下车 · 高速冲撞'):
+    (nearby()?'F 上车 · ':'')+'空格 / 长按攻击 · Q 翻滚 · R 换弹 · 1–5 切枪';
    const bar=(v,c)=>'<i style="background:linear-gradient(90deg,'+c+' '+v+'%,#394356 '+v+'%)"></i>';
    const stats=`<div><b>${'★'.repeat(wave)}</b><span>${'★'.repeat(5-wave)}</span>　WAVE 0${wave} / 05　 ${timeLabel(t)}</div>
-   击倒 ${kills}　撞飞 ${rams}　积分 ${score()}　${car?'耐久 '+Math.ceil(car.hp):(cards[weapon]?.[0]||'手枪')+' '+ammo+'/'+capacity}
+   击倒 ${kills}　撞飞 ${rams}　积分 ${score()}　${car?'耐久 '+Math.ceil(car.hp):''}
    <div>生命 ${Math.max(0,hp)} ${bar(hp,'#39edb1')} 护盾 ${shield} ${bar(Math.min(100,shield),'#46caff')}${car?bar(car.hp,'orange'):''}</div>
    ${boss?'封锁机甲 '+bar(boss.hp/24,'red'):''}${drop?'　◆ 补给 '+Math.round(distance(pos,drop.position))+'m':''}`;
-    if(stats!==lastStats)$('rStats').innerHTML=lastStats=stats;
+    if(stats!==lastStats)$('rVitals').innerHTML=lastStats=stats;
   }
   function pose(){
    hero()?.setStreetPose(!!car&&!boarding,roll?roll/.42*6.28:0);
@@ -667,6 +814,7 @@ export function createWanted(ctx,storage=scores){
      }
     }else e.bar.scale.x=e.hp/e.max;
    }
+   if(paused)return;
    for(const n of numbers){
     const age=t-n.start;
     if(age>.68){n.label.remove();numbers.delete(n);continue}

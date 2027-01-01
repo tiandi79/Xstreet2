@@ -22,8 +22,8 @@ function browserId(create=false){
   }catch{return null}
 }
 browserId(true);
-async function battlePost(action,payload,browser=browserId()){
-  const res=await fetch('/api/battle/'+action,{
+async function battlePost(action,payload,browser=browserId(),mode='battle'){
+  const res=await fetch('/api/'+mode+'/'+action,{
     method:'POST',headers:{'X-Street':'1','Content-Type':'application/json'},
     body:JSON.stringify({...payload,browser}),keepalive:true
   });
@@ -41,6 +41,15 @@ async function submitBattle(won,placement,elapsedMs){
   const home=await homeSync;
   // A failed home change must never credit the previous resident.
   return battlePost('result',{won,placement,elapsedMs},home===null?null:browserId());
+}
+async function submitRogue(result){
+  const home=await homeSync;
+  return battlePost('result',result,home===null?null:browserId(),'rogue');
+}
+async function fetchRogue(){
+  const res=await fetch('/api/rogue/leaderboard',{cache:'no-store',signal:AbortSignal.timeout(4500)});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  return res.json();
 }
 const record=createJournal($);
 const rateMessage='接口请求频率限制，请稍候再试。';
@@ -1778,7 +1787,7 @@ const classic=createBattle({onWin:()=>award('win'),submitBattle:online?submitBat
   }
 });
 $('battleStart').onclick=classic.startBattle;
-const wanted=createWanted({scene,pos,camera,view,distance,lanes,roadRoute,move,
+const wanted=createWanted({showPortrait,submitRogue:online?submitRogue:null,fetchRogue:online?fetchRogue:null,scene,pos,camera,view,distance,lanes,roadRoute,move,
   doors:()=>Array.from(residents.values(),doorstep),hero:()=>kaya,
   heading:()=>yaw,
   enter(){

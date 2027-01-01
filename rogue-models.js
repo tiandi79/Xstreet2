@@ -415,6 +415,21 @@ export function arsenal(own){
   });
   tail.position.set(0,.407,-.32);tail.name='tail';g.add(tail);return g;
  }
+ const ammoBox=()=>model('ammoBox',({plate,rod})=>{
+  const mint=0x48ffac;
+  plate(0x165345,[0,0,0],[1.1,.56,.64]);
+  for(const i of S){
+   plate(black,[0,i*.28,0],[1.16,.09,.7]);
+   plate(mint,[0,i*.22,0],[1.12,.035,.66],'light');
+   plate(steel,[i*.45,0,0],[.11,.65,.72],'metal');
+   rod(steel,[i*.21,.32,0],[i*.21,.45,0],.038,'metal');
+   for(const x of [-.16,0,.16]){
+    rod(amber,[x,-.14,i*.34],[x,.055,i*.34],.057,'metal');
+    rod(0xffec94,[x,.055,i*.34],[x,.15,i*.34],.049,'light',.012);
+   }
+  }
+  rod(black,[-.24,.45,0],[.24,.45,0],.046);
+ });
  const crate=()=>model('crate',({plate,rod,hoop})=>{
   plate(steel,[0,.45,0],[.92,.81,.92]);
   plate(amber,[0,.831,0],[1,.19,1]);
@@ -430,7 +445,7 @@ export function arsenal(own){
   rod(amber,[0,0,.13],[0,0,.31],.11,'light',.006);
  });
  return {
-  soldier,weapon,drone,rocket,
+  soldier,weapon,drone,rocket,ammoBox,
   vehicle:police=>contact(vehicle(police),3.65,6.35),
   boss:()=>contact(boss(),6,3.2),
   cat:()=>contact(cat(),1.03,1.52),
