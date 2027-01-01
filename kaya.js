@@ -315,9 +315,10 @@ export async function loadKaya(scene,initial='daily'){
   // Solve in actor space so running and torso sway do not steer the barrel.
   const arms=sides.flatMap(s=>[s.arm,s.elbow,s.hand]);
   const base=arms.map(()=>new T.Quaternion());
-  let posed=false;
+  let posed=false,loadingChest;
   function clearCombat(){
     if(!posed)return;
+    if(loadingChest){chest.quaternion.copy(loadingChest);loadingChest=null}
     arms.forEach((joint,i)=>joint.quaternion.copy(base[i]));
     posed=false;
   }
@@ -340,7 +341,7 @@ export async function loadKaya(scene,initial='daily'){
     orient(elbow,new T.Quaternion().setFromUnitVectors(hand.position.clone().normalize(),second.normalize()));
     orient(hand,new T.Quaternion().setFromEuler(new T.Euler(kick,-sign*Math.PI/2,0)));
   }
-  function combat(gun,kick,punch,side){
+  function combat(gun,kick,punch,side,loading){
     clearCombat();
     if(!gun&&!punch)return;
     arms.forEach((joint,i)=>base[i].copy(joint.quaternion));
@@ -351,6 +352,14 @@ export async function loadKaya(scene,initial='daily'){
         const power=s.sign===side?punch:0;
         reach(s,new T.Vector3(-s.sign*(.16-.08*power),height-.12+.16*power,-.19-.32*power),0);
       }
+      return;
+    }
+    if(loading){
+      loadingChest=chest.quaternion.clone();
+      chest.rotation.y=loading.twist;
+      chest.rotation.z=-loading.twist*.38;
+      reach(sides[1],loading.right,loading.pitch);
+      reach(sides[0],loading.left,loading.pitch*.5);
       return;
     }
     const pistol=gun===1;

@@ -31,7 +31,7 @@ export function createWanted(ctx,storage=scores){
  const ui=document.createElement('div');
  ui.id='rogue';ui.hidden=true;document.body.append(ui);
  ui.innerHTML=`
- <div id="rStats"><div id="rVitals"></div><button id="rWeapon" title="切换武器 · 1–5"></button></div><div id="rTop"><button id="rFull">全屏</button> <button id="rExit">退出</button></div>
+ <div id="rStats"><div id="rVitals"></div><button id="rWeapon" title="切换武器 · 1–5"></button><button id="rReload">↻ 换弹</button></div><div id="rTop"><button id="rFull">全屏</button> <button id="rExit">退出</button></div>
  <div id="rAlert"></div><div id="rHint"></div>
  <div id="rKeys"><button id="rRoll">翻滚</button> <button id="rCar">上车</button> <button id="rFire">攻击</button></div>
  <section id="rModal" hidden></section>`;
@@ -68,12 +68,22 @@ export function createWanted(ctx,storage=scores){
   function aimGun(){
    const kick=recoil(),m=gun.children[0];
    gun.position.set(pos.x,0,pos.z);gun.rotation.y=-heading();
-   m.position.set(.24,1.23+kick*.18,-.52+kick*.52);m.rotation.x=kick*.6;
+   m.position.set(.24,1.23+kick*.18,-.52+kick*.52);m.rotation.set(kick*.6,Math.PI,0,'YXZ');
+   if(weapon===2)m.position.set(.32,1.49,-.32+kick*.32);
    flash(playerFlash,t-shot);
+   playerFlash.scale.multiplyScalar([.64,1.55,.47,1.44,.9][weapon+1]);
+   if(m.magazine)m.magazine.visible=!loading;
+   if(loading)return reloadPose(m);
+   if(weapon===2)return {left:V(.23,1.39,-.51),right:V(.32,1.37,-.32),twist:-.09,pitch:kick};
   }
   function equip(){
+   cancelReload();shot=-Infinity;
    const m=models.weapon(weapon);m.position.set(.34,1.23,-.65);m.rotation.y=Math.PI;
-   gun.clear();gun.add(m);playerFlash=muzzle(m,weapon===3?.74:.6,weapon===3?blue:gold);
+   if(weapon===1||weapon===3){
+    m.magazine=models.cartridge(weapon);
+    m.magazine.position.set(0,-.19,.16);m.add(m.magazine);
+   }
+   gun.clear();gun.add(m);playerFlash=muzzle(m,weapon<0?.31:weapon===3?.74:.6,weapon===3?blue:gold);
   }
 
   const audio=window.AudioContext?new AudioContext():null;
@@ -122,9 +132,9 @@ export function createWanted(ctx,storage=scores){
     if(!p&&car.hp>0)return announce('车侧受阻，请驶至空旷处');
     engine?.stop();engine=null;
     if(p){pos.x=p.x;pos.z=p.z}
-    car=null;boarding=null;last.copy(pos);
+    car=null;boarding=null;if(!weapons[weapon+1].mag)reload();last.copy(pos);
    }else if((car=nearby())){
-    boarding={from:pos.clone(),time:t};roll=0;impulse.setScalar(0);
+    cancelReload();boarding={from:pos.clone(),time:t};roll=0;impulse.setScalar(0);
     engine=tone(65,65,600,.09);
    }else announce('靠近橙色改装车');
   }
@@ -211,6 +221,14 @@ export function createWanted(ctx,storage=scores){
   function effect(g,duration,animate){
    effects.push({g,duration,age:0,animate});
   }
+  function updateEffects(dt){
+   for(let i=effects.length-1;i>=0;i--){
+    const f=effects[i];f.age+=dt;
+    if(f.age>=f.duration)f.g.removeFromParent();
+    const done=f.animate(Math.min(1,f.age/f.duration));
+    if(done===true||f.age>=f.duration)effects.splice(i,1);
+   }
+  }
   function sparks(p,n=10){
    for(let i=0;i<n;i++){
     const m=box(root,i%2?gold:red,p.x,.9,p.z,.08,.08,.28,true,round);
@@ -228,7 +246,7 @@ export function createWanted(ctx,storage=scores){
    return box(root,c,p.x,.23,p.z,r,1,r,true,ring);
   }
   function blast(p,r,damage){
-   const m=circle(p,1,gold);effect(m,.45,u=>m.scale.setScalar(.1+r*u));sparks(p,20);
+   waveRing(V(p.x,.23,p.z),r,gold);sparks(p,20);
    for(const e of enemies)if(distance(e.p,p)<=r)hurt(e,damage);
   }
   // Shared additive halo for the light bar, tracers and muzzle flashes.
@@ -253,15 +271,17 @@ export function createWanted(ctx,storage=scores){
    m.scale.setScalar(Math.max(.01,1.45-11*age));
   }
   function tracer(a,b,hostile=0){
-   const g=group(),color=hostile?0xff4017:gold;
+   const g=group(),color=hostile?0xff4017:weapon===1?0xff961f:gold;
+   const width=hostile?.077:weapon<0?.033:weapon===1?.054:.046;
+   const streak=hostile?2:weapon===1?1.85:weapon===0?5:3.8;
    g.position.copy(a);g.lookAt(b);
    box(g,0xfff8bc,0,0,0,.135,.135,.32,true,round);
    glow(g,color,.62);
-   const tail=box(g,color,0,0,0,.077,.077,1,true);
+   const tail=box(g,color,0,0,0,width,width,1,true);
    const length=a.distanceTo(b),duration=Math.max(.08,length/(hostile?19:88));
    effect(g,duration,u=>{
     const old=g.position.clone();g.position.lerpVectors(a,b,u);
-    tail.scale.z=Math.min(hostile?2:3.8,u*length);tail.position.z=-tail.scale.z/2;
+    tail.scale.z=Math.min(streak,u*length);tail.position.z=-tail.scale.z/2;
     if(!hostile)return;
     const segment=g.position.clone().sub(old);
     const aim=V(pos.x,1,pos.z).sub(old);
@@ -343,28 +363,116 @@ export function createWanted(ctx,storage=scores){
     e.warn?.removeFromParent();sparks(e.p,5)}
   }
   function targets(p=pos){return enemies.filter(e=>e.hp>0).sort((a,b)=>distance(a.p,p)-distance(b.p,p))}
+  // Slot order follows the original card and number-key bindings.
   const weapons=[
-   {name:'手枪',ammo:12,max:12,open:true},
-   ...[[18,24],[50,80],[6,10],[18,26]].map(([ammo,max],i)=>({name:cards[i][0],ammo,max,open:false}))
-  ];
-  const packs=new Set(),reloadTime=1.1;
-  let reloadEnd=0;
-  function reload(){
-   if(paused||car||weapon!==-1||reloadEnd||weapons[0].ammo===12)return;
-   reloadEnd=t+reloadTime;tone(550,95,.19,.12);
+   ['手枪',12,Infinity,12,.9,[.18,.66,.81,.89]],
+   [cards[0][0],24,30,6,1.8,[.34,.51,.69,.79,.9]],
+   [cards[1][0],90,120,30,1.2,[.29,.65,.82]],
+   [cards[2][0],6,10,1,2.3,[.11,.64,.74]],
+   [cards[3][0],24,40,16,1.5,[.07,.37,.71,.78]]
+  ].map(([name,total,max,cap,time,cues],i)=>({name,max,cap,time,cues,open:!i,
+   mag:cap,reserve:i?total-cap:Infinity}));
+  const packs=new Set();
+  let loading=null;
+  function cancelReload(){
+   if(!loading)return;
+   loading.parts.removeFromParent();
+   loading=null;
+   const m=gun.children[0];
+   if(m.action)m.action.position.z=0;
   }
+  function reload(){
+   const w=weapons[weapon+1];
+   if(paused||car||loading||w.mag>=w.cap||!w.reserve)return;
+   const parts=group(gun),fresh=models.cartridge(weapon),old=fresh.clone();
+   parts.add(fresh,old);
+   old.visible=fresh.visible=false;
+   const motes=[];
+   for(let i=0;i<(weapon===3?22:6);i++){
+    const m=box(parts,weapon===3?blue:gold,0,0,0,.032,.032,.09,true,round);
+    m.visible=false;motes.push(m);
+   }
+   loading={w,start:t,u:0,cue:0,parts,fresh,old,motes};
+  }
+  function advanceReload(){
+   const r=loading,w=r.w;
+   r.u=Math.min(1,(t-r.start)/w.time);
+   while(w.cues[r.cue]<=r.u){
+    const i=r.cue++;
+    const [a,b,d,level]=[
+     [[980,300,.06],[640,170,.085],[1650,360,.09],[520,120,.065]],
+     [[970,380,.07],[1100,410,.07],[1250,430,.07],[410,90,.13],[760,140,.12]],
+     [[1150,320,.065],[900,210,.055],[310,65,.1]],
+     [[185,48,.28,.24],[120,39,.22,.29],[510,85,.14]],
+     [[3200,690,.34],[710,310,.08],[420,950,.1],[240,1810,.29]]
+    ][weapon+1][i];
+    tone(a,b,d,level??.126);noise(a*2,d,weapon===3&&i===0?.19:.09);
+   }
+   if(r.u===1){
+    const n=Math.min(w.cap-w.mag,w.reserve);
+    w.mag+=n;w.reserve-=n;cancelReload();
+   }
+  }
+  function reloadPose(m){
+   const {u,fresh,old,motes}=loading;
+   const ramp=(a,b)=>T.MathUtils.smoothstep(u,a,b);
+   const slot=weapon+1,pump=weapon===0,tube=weapon===2,laser=weapon===3;
+   const lift=ramp(0,[.28,.2,.25,.3,.35][slot])*(1-ramp(.86,1));
+   const pull=ramp(.72,.8)-ramp(.81,.91);
+   const pitch=lift*[.55,.64,.36,.48,.93][slot]+(weapon<0?.24*pull:0);
+   m.position.lerp(V(tube?.43:.39,tube?1.56:1.48,-.29),lift);
+   m.rotation.set(-pitch,Math.PI-lift*(tube?1.12:.38),lift*[.86,.91,1.26,.12,.7][slot],'YXZ');
+   if(m.action)m.action.position.z=-pull*(pump?.155:.094);
+   const local=(x,y,z)=>V(x,y,z).applyQuaternion(m.quaternion).add(m.position);
+   const start=[.28,.2,.32,.3,.38][slot],end=[.68,.72,.68,.75,.73][slot];
+   const eject=[.18,0,.29,0,.37][slot];
+   const socket=local(0,tube?0:weapon<0?-.18:-.155,tube?-.35:weapon<0?0:.16);
+   const cycle=(u-start)/(end-start)*3;
+   const insert=pump?T.MathUtils.smoothstep(cycle%1,.05,.83):ramp(start,end);
+   const waist=V(-.38,.84,.04);
+   fresh.position.copy(waist).lerp(socket,insert);
+   fresh.position.y+=.19*Math.sin(insert*Math.PI);
+   fresh.quaternion.copy(m.quaternion);
+   if(tube)fresh.position.copy(local(0,0,-1.03+insert*.85));
+   fresh.visible=u>=start&&u<end;
+   old.visible=!pump&&!tube&&u<eject+.39;
+   const fall=Math.max(0,(u-eject)/.39);
+   old.position.copy(socket).add(V(.51*fall,-1.66*fall*fall,.36*fall));
+   old.quaternion.copy(m.quaternion);old.rotateX(fall*5);
+   const left=local(0,-.09,.28);
+   if(u<start)left.lerp(socket,ramp(0,eject||start)).lerp(waist,ramp(eject||.1,start));
+   else if(u<end)left.copy(fresh.position);
+   else if(pump)left.copy(local(0,-.09,.32-.155*pull));
+   else if(weapon<0)left.copy(local(0,.08,-pull*.1));
+   else if(weapon===1)left.add(V(-.38*(1-pull),.12,-.17));
+   else left.lerp(socket,1-ramp(end,.92));
+   const burst=laser&&u<.35?u/.35:(u-(pump?.69:end-.02))/.2;
+   motes.forEach((p,i)=>{
+    const f=burst-i/motes.length*.32;
+    p.visible=f>0&&f<.68;
+    if(p.visible)p.position.copy(laser?local(0,0,.68):socket).add(V(Math.sin(i*7),Math.cos(i*7)+.55,Math.sin(i*3)).multiplyScalar(f*.64));
+   });
+   if(laser){
+    playerFlash.visible=true;
+    playerFlash.scale.setScalar(.12+.86*(ramp(0,.09)-ramp(.1,.32)+ramp(.74,.8)-ramp(.81,.97)));
+   }
+   const right=local(0,-.1,0);
+   left.lerp(tube?V(.23,1.39,-.51):V(.045,1.2,-.445),1-lift);
+   return {left,right,pitch,twist:-lift*(tube?.43:.32)-(tube?.09:0)};
+  }
+  listen($('rReload'),'click',reload);
   function select(slot){
    const item=weapons[slot];
    if(paused||!item?.open||weapon===slot-1)return;
-   if(slot&&!item.ammo)return announce('弹药不足 · 击倒敌兵拾取弹药包');
+   if(slot&&!item.mag&&!item.reserve)return announce('弹药不足 · 击倒敌兵拾取弹药包');
    weapon=slot-1;shot=-Infinity;equip();
-   if(!slot&&!item.ammo)reload();
+   if(!item.mag)reload();
    hud();
   }
   listen($('rWeapon'),'click',()=>{
    for(let i=1;i<weapons.length;i++){
     const slot=(weapon+1+i)%weapons.length;
-    if(weapons[slot].open&&(!slot||weapons[slot].ammo))return select(slot);
+    if(weapons[slot].open&&(weapons[slot].mag||weapons[slot].reserve))return select(slot);
    }
    announce('暂无其他可用武器');
   });
@@ -376,35 +484,131 @@ export function createWanted(ctx,storage=scores){
    packs.add({base,box,large});
   }
   function supplies(dt){
-   if(reloadEnd&&t>=reloadEnd){
-    weapons[0].ammo=12;reloadEnd=0;tone(170,740,.12,.1);
-   }
+   if(loading)advanceReload();
    for(const pack of packs){
     const {base,box,large}=pack;
     box.rotation.y+=dt*2;box.position.y=.89+.14*Math.sin(t*4);
     if(distance(base.position,pos)>(car?3.6:2.2))continue;
     let used=false;
     for(const item of weapons.slice(1)){
-     if(!item.open||item.ammo>=item.max)continue;
-     item.ammo=Math.min(item.max,item.ammo+Math.ceil(item.max*(large?.5:.2)));used=true;
+     if(!item.open||item.mag+item.reserve>=item.max)continue;
+     item.reserve=Math.min(item.max-item.mag,item.reserve+Math.ceil(item.max*(large?.5:.2)));used=true;
     }
     if(!used)continue;
+    if(!weapons[weapon+1].mag)reload();
     base.removeFromParent();box.removeFromParent();packs.delete(pack);
     announce(large?'+弹药 · 大型子弹箱':'+弹药');tone(650,1550,.26,.14);
    }
   }
   function shoot(){
-   if(paused||car||t<next||weapon===-1&&reloadEnd)return;
+   if(paused||car||t<next||loading)return;
    const item=weapons[weapon+1];
-   item.ammo--;
+   if(!item.mag)return reload();
+   item.mag--;
    fireRound();
-   if(!item.ammo){
-    if(weapon===-1)reload();
+   if(!item.mag){
+    if(item.reserve)reload();
     else{
      next=Math.min(next,t+.24*rate);select(0);
      announce('弹药耗尽，已切回手枪 · 击倒敌兵拾取弹药包');
     }
    }
+  }
+  const hiss=audio?.createBuffer(1,audio.sampleRate,audio.sampleRate);
+  if(hiss){
+   const data=hiss.getChannelData(0);
+   for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+  }
+  function noise(freq,duration,level){
+   if(!audio)return;
+   const source=audio.createBufferSource(),filter=audio.createBiquadFilter(),gain=audio.createGain(),now=audio.currentTime;
+   source.buffer=hiss;filter.type='bandpass';filter.frequency.value=freq;
+   gain.gain.value=level;gain.gain.exponentialRampToValueAtTime(.001,now+duration);
+   source.connect(filter).connect(gain).connect(audio.destination);
+   source.start();source.stop(now+duration);
+  }
+  // Each fading mesh needs independent opacity. Reuse materials across volleys.
+  const faded=[];
+  function fadeMesh(p,geometry,color,duration,animate){
+   const mat=faded.pop()||own(new T.MeshBasicMaterial({transparent:true,depthWrite:false,side:T.DoubleSide}));
+   mat.color.setHex(color);mat.opacity=1;
+   const m=new T.Mesh(geometry,mat);m.position.copy(p);root.add(m);
+   const frame=u=>{
+    mat.opacity=1-u;
+    animate(m,u);
+    if(u===1)faded.push(mat);
+   };
+   frame(0);effect(m,duration,frame);
+   return m;
+  }
+  function waveRing(p,r,color){
+   fadeMesh(p,ring,color,.49,(m,u)=>m.scale.setScalar(.1+r*(1-(1-u)**3)));
+  }
+  function flame(p,size,duration){
+   const m=fadeMesh(p,round,0xff5614,duration,(m,u)=>{
+    m.scale.setScalar(size*(.32+Math.sin(Math.PI*u)**.6));
+    m.material.color.setRGB(1,.59*(1-u)**5,.008);
+    m.position.y=p.y+u*size*.42;
+   });
+   glow(m,0xff6618,1.9);
+  }
+  function detonate(p){
+   shake=Math.max(.31,shake);
+   tone(103,23,.88,.44);noise(154,.83,.94);noise(1600,.28,.32);
+   waveRing(V(p.x,.26,p.z),7,0xff8b32);
+   for(let i=0;i<26;i++){
+    const v=V(Math.sin(i*2.4),.1+Math.random()*.86,Math.cos(i*2.4)).multiplyScalar(4+Math.random()*4);
+    const spark=box(root,i%2?gold:0xff5412,p.x,p.y,p.z,.055,.055,.51,true,round);
+    spark.lookAt(p.clone().add(v));
+    effect(spark,.52+Math.random()*.32,u=>{
+     spark.position.copy(p).addScaledVector(v,1-(1-u)**3);
+     spark.position.y-=5*u*u;spark.scale.z=.64*(1-u);
+    });
+   }
+   flame(p,4.6,.57);
+   for(let i=0;i<8;i++){
+    flame(p.clone().add(V(1.44*Math.sin(i*2.4),Math.random(),1.44*Math.cos(i*2.4))),2+Math.random(),.45+.33*Math.random());
+   }
+   blast(p,6,115);
+  }
+  const exhaust=own(new T.ConeGeometry(.155,.91,16).rotateX(-Math.PI/2));
+  function launch(a,b,target){
+   const rocket=models.rocket();root.add(rocket);rocket.position.copy(a);rocket.lookAt(b);
+   rocket.scale.setScalar(1.39);
+   const jet=box(rocket,0xff4711,0,0,-.91,1,1,1,true,exhaust);
+   box(rocket,0xffed92,0,0,-.74,.74,.74,.65,true,exhaust);
+   glow(jet,0xff6011,1.4);
+   flame(a,1,.21);flame(gun.children[0].localToWorld(V(0,0,-.62)),1.24,.25);
+   const from=a.clone(),range=a.distanceTo(b),height=Math.min(4,range*.19);
+   effect(rocket,.44+range*.009,u=>{
+    const end=target?target.p.clone().add(V(0,1,0)):b;
+    const p=rocket.position;
+    p.lerpVectors(a,end,u);p.y+=4*height*u*(1-u);
+    const tangent=p.clone().sub(from);
+    rocket.lookAt(p.clone().add(tangent));
+    jet.scale.z=.97+.19*Math.sin(u*79);
+    // Sample distance instead of frames, including on slow mobile devices.
+    const count=Math.ceil(tangent.length()/.31);
+    for(let i=0;i<count;i++){
+     const q=from.clone().lerp(p,i/count);
+     q.x+=.15*(Math.random()-.5);
+     fadeMesh(q,round,0xf4f4f0,.72,(m,f)=>{
+      m.position.y=q.y+f*.68;m.scale.setScalar(.44+f*1.18);m.material.opacity*=.72;
+     });
+    }
+    from.copy(p);
+    if(u===1)detonate(p);
+   });
+  }
+  function impact(p){
+   if(weapon===3){
+    waveRing(p,1.48,blue);
+    for(let i=0;i<6;i++){
+     const mid=p.clone().add(V(.46*Math.cos(i),.46*Math.sin(i),.24));
+     beam(p,mid,blue,.048);
+     beam(mid,mid.clone().add(V(.57*Math.cos(i+.7),.57*Math.sin(i+.7),-.28)),0xdfffff,.033);
+    }
+   }else sparks(p,weapon<0?5:weapon===0?7:3);
   }
   function fireRound(){
    shot=t;aimGun();
@@ -413,17 +617,12 @@ export function createWanted(ctx,storage=scores){
    const dir=b.clone().sub(a).normalize();
 
    next=t+([.56,.1,.72,.35][weapon]??.24)*rate;
-   tone(290,44,.095,.11);
-   if(weapon===2){
-    const rocket=models.rocket();rocket.position.copy(a);rocket.lookAt(b);root.add(rocket);
-    glow(rocket,gold,.85);
-    let trail=0;
-    effect(rocket,.38,u=>{
-     rocket.position.lerpVectors(a,target?.p||b,u);
-     if(u>trail){trail=u+.09;smokeAt(rocket.position.clone(),rocket.position.y)}
-     if(u===1)blast(rocket.position,6,115);
-    });
-    return;
+   switch(weapon){
+    case -1:tone(680,108,.106,.16);noise(4100,.11,.33);break;
+    case 0:tone(156,33,.38,.34);noise(640,.4,.75);flame(a,.92,.18);break;
+    case 1:tone(335,71,.062,.14);noise(2200,.072,.28);break;
+    case 2:tone(232,41,.57,.27);noise(440,.54,.52);launch(a,b,target);return;
+    case 3:tone(2600,104,.28,.15);tone(1240,69,.34,.09);break;
    }
    for(let i=weapon===0?-2:0;i<=(weapon===0?2:0);i++){
     const ray=dir.clone().applyAxisAngle(V(0,1,0),i*.105);
@@ -431,12 +630,16 @@ export function createWanted(ctx,storage=scores){
     for(const e of targets()){
      const delta=e.p.clone().add(V(0,1,0)).sub(a),along=delta.dot(ray);
      if(along<0||along>42||delta.addScaledVector(ray,-along).length()>(e===boss?2:e.type==='car'?1.4:.82))continue;
-     hurt(e,[37,23,0,82][weapon]??38);sparks(e.p,3);
+     hurt(e,[37,23,0,82][weapon]??38);impact(a.clone().addScaledVector(ray,along));
      if(--remaining===0){length=along;break}
     }
     const end=a.clone().addScaledVector(ray,length);
-    if(weapon===3){beam(a,end,blue,.16);beam(a.clone().add(V(0,.078,0)),end.clone().add(V(0,.078,0)),0xffffff,.06)}
-    else tracer(a,end);
+    if(weapon===3){
+     const halo=fadeMesh(a.clone().lerp(end,.5),cube,blue,.25,(m,u)=>{
+      m.scale.set(.31-u*.2,.31-u*.2,length);m.material.opacity*=.37;
+     });
+     halo.lookAt(end);beam(a,end,blue,.136);beam(a,end,0xf3ffff,.078);
+    }else tracer(a,end);
    }
   }
   function spawn(type,point){
@@ -608,7 +811,14 @@ export function createWanted(ctx,storage=scores){
    chosen.push(id);
    if(id<4){weapons[id+1].open=true;weapon=id;equip()}
    if(id===4)rate*=.68;
-   if(id===5){for(const w of weapons.slice(1))w.ammo=w.max=Math.ceil(w.max*1.5);pierce++}
+   if(id===5){
+    if(weapon>=0)cancelReload();
+    for(const w of weapons.slice(1)){
+     w.max=Math.ceil(w.max*1.5);w.cap=Math.ceil(w.cap*1.5);
+     w.mag=w.cap;w.reserve=w.max-w.cap;
+    }
+    pierce++;
+   }
    if(id===6)agility=1.35;
    if(id===7){hp=100;shield+=80}
    if(id===8){
@@ -765,12 +975,7 @@ export function createWanted(ctx,storage=scores){
    if(drop&&distance(drop.position,pos)<3){
     blast(drop.position,1000,999);hp=100;drop.removeFromParent();root.getObjectByName('crate')?.removeFromParent();drop=null;
    }
-   for(let i=effects.length-1;i>=0;i--){
-    const f=effects[i];f.age+=dt;
-    if(f.age>=f.duration)f.g.removeFromParent();
-    const done=f.animate(Math.min(1,f.age/f.duration));
-    if(done===true||f.age>=f.duration)effects.splice(i,1);
-   }
+   updateEffects(dt);
    for(let i=enemies.length-1;i>=0;i--)if(enemies[i].hp<=0)enemies.splice(i,1);
    last.copy(pos);
    if(hp<=0||boss?.hp<=0)finish(hp>0);
@@ -781,11 +986,11 @@ export function createWanted(ctx,storage=scores){
   function hud(){
    if(paused)return;
    const item=weapons[weapon+1];
-   const loading=weapon===-1&&reloadEnd;
+
    const button=$('rWeapon');
-   const caption=item.name+' '+item.ammo+'/'+item.max+(weapon===-1?' ∞':'')+(loading?' · 换弹中…':'　⇄');
+   const caption=item.name+' '+item.mag+'/'+(weapon<0?'12 ∞':item.reserve)+(loading?' · 换弹中…':'　⇄');
    if(button.textContent!==caption)button.textContent=caption;
-   button.style.setProperty('--loaded',loading?(100*(1-(reloadEnd-t)/reloadTime))+'%':'0%');
+   button.style.setProperty('--loaded',loading?(100*loading.u)+'%':'0%');
    $('rAlert').hidden=t>alertUntil;
    $('rHint').classList.toggle('driving',!!car);
    $('rCar').textContent=car?'下车':'上车';
@@ -800,8 +1005,9 @@ export function createWanted(ctx,storage=scores){
   }
   function pose(){
    hero()?.setStreetPose(!!car&&!boarding,roll?roll/.42*6.28:0);
-   hero()?.combat(car?0:weapon<0?1:3,recoil(),0);
-   gun.visible=!car;aimGun();
+
+   gun.visible=!car;
+   hero()?.combat(car?0:weapon<0?1:3,recoil(),0,0,aimGun());
    const back=car?8:5;
    camera.position.set(pos.x-back*Math.sin(heading())+shake*Math.random(),(car?4.8:2.9)+recoil()*.17,pos.z+back*Math.cos(heading()));
    camera.lookAt(pos.x+5*Math.sin(heading()),1,pos.z-5*Math.cos(heading()));

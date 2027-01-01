@@ -168,8 +168,13 @@ export function arsenal(own){
   });
  }
  function weapon(type){
-  return model('weapon'+type,({plate,rod,oval})=>{
+  const gun=model('weapon'+type,({plate,rod,oval})=>{
    const rocket=type===2,long=type===3,c=long?ice:amber;
+   if(type===-1){
+    plate(black,[0,-.1,0],[.106,.235,.126],'soft',[.16,0,0]);
+    plate(steel,[0,0,.092],[.119,.084,.36]);
+    rod(black,[0,.04,.17],[0,.04,.303],.038,'metal');return;
+   }
    plate(steel,[0,0,.06],[.132,.153,.45]);
    plate(black,[0,-.117,0],[.078,.21,.092],'soft',[.3,0,0]);
    plate(black,[0,-.123,.19],[.089,.205,.1],undefined,[-.26,0,0]);
@@ -179,7 +184,7 @@ export function arsenal(own){
    rod(black,[0,0,.57],[0,0,long?.735:.59],rocket?.123:.05);
    if(type===0){
     rod(steel,[0,-.084,.23],[0,-.084,.58],.046,'metal');
-    rod(0x854126,[0,-.084,.226],[0,-.084,.413],.067);
+
     plate(0x854126,[0,-.036,-.222],[.115,.174,.264],undefined,[-.27,0,0]);
    }else if(rocket){
     rod(steel,[0,0,-.347],[0,0,-.195],.158,'metal',.121);
@@ -192,14 +197,39 @@ export function arsenal(own){
     }
     plate(silver,[0,.002,-.22],[.14,.163,.231]);
    }else{
-    rod(black,[-.082,-.141,.205],[.082,-.141,.205],.101);
-    rod(steel,[-.09,-.141,.205],[.09,-.141,.205],.064);
+
     plate(black,[0,-.047,-.299],[.09,.21,.059]);
    }
    for(const i of S)plate(c,[i*.067,0,.059],[.01,.019,.13],'light');
    rod(black,[0,.106,-.12],[0,.106,.12],.047);
    oval(c,[0,.106,.12],[.035,.035,.012],'light');
   },true);
+  if(type===0||type===-1){
+   const part=model('action'+type,({plate,rod})=>{
+    if(type===0){
+     rod(0x854126,[0,-.084,.226],[0,-.084,.413],.073);
+     for(let i=0;i<6;i++)rod(black,[0,-.084,.24+i*.03],[0,-.084,.25+i*.03],.075);
+    }else{
+     plate(silver,[0,.055,.09],[.132,.083,.38],'metal');
+     plate(amber,[0,.106,.24],[.028,.026,.03],'light');
+    }
+   });
+   gun.add(part);gun.action=part;
+  }
+  return gun;
+ }
+ function cartridge(type){
+  if(type===2)return rocket();
+  return model('load'+type,({rod,plate})=>{
+   if(type===0){
+    rod(red,[0,0,-.09],[0,0,.09],.046,'paint');
+    rod(amber,[0,0,-.112],[0,0,-.065],.05,'metal');return;
+   }
+   const h=type===1?.36:type===3?.255:.19;
+   plate(steel,[0,0,0],[.097,h,.123],'metal');
+   for(const sign of S)plate(black,[0,sign*h*.45,0],[.111,.039,.135]);
+   plate(type===3?ice:amber,[0,0,0],[.102,h*.52,.13],'light');
+  });
  }
  function soldier(type){
   const body=new T.Group(),limbs=[],heavy=type==='heavy',patrol=type==='patrol',chief=type==='captain';
@@ -440,11 +470,19 @@ export function arsenal(own){
   }
   hoop(black,[0,.936,0],.21,.041,[pi/2,0,0]);
  });
- const rocket=()=>model('rocket',({rod})=>{
-  rod(steel,[0,0,-.3],[0,0,.13],.108,'metal');
-  rod(amber,[0,0,.13],[0,0,.31],.11,'light',.006);
+ const rocket=()=>model('rocket',({rod,plate})=>{
+  rod(steel,[0,0,-.4],[0,0,.17],.109,'metal',.137,20);
+  rod(orange,[0,0,.17],[0,0,.34],.138,'paint',.104,20);
+  rod(silver,[0,0,.34],[0,0,.53],.104,'metal',.009,20);
+  for(const z of [-.34,.12])rod(amber,[0,0,z],[0,0,z+.047],.141,'light');
+  for(let i=0;i<4;i++){
+   const a=i*pi/2;
+   plate(orange,[.147*Math.cos(a),.147*Math.sin(a),-.275],[.16,.028,.23],'paint',[0,-.36,a]);
+  }
+  rod(black,[0,0,-.475],[0,0,-.38],.129,'metal',.093);
  });
  return {
+  cartridge,
   soldier,weapon,drone,rocket,ammoBox,
   vehicle:police=>contact(vehicle(police),3.65,6.35),
   boss:()=>contact(boss(),6,3.2),
