@@ -42,7 +42,9 @@
 #rModal small{color:#8bdfff;letter-spacing:3px}
 #rogue.paused>:not(#rModal){display:none}
 #rogue #rReload{padding:6px 10px;margin-left:5px;color:#82ffda;touch-action:manipulation}
-#rogue #rWeapon{padding:2px 12px;background:linear-gradient(#54efbe,#54efbe) bottom left/var(--loaded) 3px no-repeat,#ffffff10;color:#ffdf8c;padding-bottom:5px}
+#rogue #rWeapon,#battleUI #battleWeapon{padding:5px 10px;border:1px solid #fff4ce;border-radius:22px;background:linear-gradient(#279975,#279975) bottom left/var(--loaded,0%) 3px no-repeat,#fff8e5;color:#164c41;white-space:nowrap;font-variant-numeric:tabular-nums;touch-action:manipulation}
+#rogue #rWeapon:active,#battleUI #battleWeapon:active{background-color:#ffda83}
+#battleUI #battleWeapon{width:100%;padding:5px 0;font-size:clamp(10px,2.95vw,14px)}
 #rAlert{color:#ffdb74;top:max(135px,28%);white-space:normal;width:max-content;max-width:94vw;font-size:clamp(13px,2.6vmin,22px)}
 #rHint{font-size:clamp(10px,1.6vmin,14px);max-width:94vw}
 @media(pointer:coarse){#rHint:not(.driving){display:none}}
@@ -68,10 +70,7 @@
 #rBoard>div{grid-template-columns:1.6em minmax(0,1fr) auto 3em auto}
 #rBoard strong{text-align:right;color:#69efbb}
 #rBoard .placement{white-space:nowrap;font-weight:900}
-#rSight{position:absolute;top:50%;left:50%;margin:-10px;width:16px;height:16px;border:2px solid white;border-radius:50%;box-shadow:0 0 4px #000,inset 0 0 3px #000}
-#rSight:after{content:"";position:absolute;inset:6px;background:white;border-radius:50%}
 #rEvolve{position:absolute;top:38%;left:0;width:100%;background:linear-gradient(90deg,transparent,#301700ee,transparent);color:#ffde74;font-size:clamp(15px,3vmin,26px);padding:10px 0;animation:rEnter .38s ease-out}
-.rProgress{color:#a5e6ff;font-size:.92em}
 #rogue #rCash{background:#ffcb57;color:#241503}
 #rogue #rAlert{top:max(155px,28%)}
 @media(max-height:480px){
@@ -463,10 +462,6 @@ body .folded{width:40px;padding:0}
 #battleUI #attack{position:absolute;right:var(--right);bottom:var(--bottom);width:72px;height:72px;border:3px solid white;background:#e94d26;color:white;border-radius:50%;font-size:18px;user-select:none}
 #battleUI #attack:active{background:#952e15}
 #battleUI #attack{touch-action:none;-webkit-touch-callout:none}
-#battleSight{position:absolute;left:50%;top:50%;pointer-events:none;width:20px;height:20px;
- transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-sizing:border-box;
- box-shadow:0 1px 4px #14312ea6,inset 0 0 3px #14312e99}
-#battleSight:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#ffda78;box-shadow:0 0 2px #5d3100}
 .battling #runToggle{right:var(--right);bottom:calc(var(--bottom) + 82px)}
 #battleUI .result{position:absolute;inset:0;background:#07252c99;pointer-events:auto;align-content:center}
 #battleUI .card{max-width:80vw;padding:20px;max-height:80dvh;overflow:auto;overflow-wrap:anywhere}
@@ -670,8 +665,7 @@ header:has(#matches:not([hidden])) #guideFind,.battling .startGuide{display:none
 </div>
 <div class="plate top"><span id="battleCount"></span> <button id="battleExit">退出</button></div>
 <div id="battleNews" role="status"></div>
-<div class="plate health"><span id="battleWeapon"></span><i id="battleHP"></i><i id="battleShield" hidden></i></div>
-<div id="battleSight" aria-hidden="true" hidden></div>
+<div class="plate health"><button id="battleWeapon" title="切换已拾取的武器 · 1–3"></button><i id="battleHP"></i><i id="battleShield" hidden></i></div>
 <button id="attack">攻击</button>
 <div class="result" id="battleResult" hidden><div class="plate card">
 <div class="feast" aria-hidden="true">
@@ -740,7 +734,7 @@ header:has(#matches:not([hidden])) #guideFind,.battling .startGuide{display:none
 <button id="openWall">荣誉墙</button><button id="openBook">猫图鉴</button>
 <button id="fxOpen" aria-expanded="false" aria-controls="fxPanel">特效</button>
 <button id="battleStart">吃鸡</button>
-<button id="wantedMenu">★ 通缉肉鸽</button>
+<button id="wantedMenu">通缉肉鸽</button>
 </div>
 <div id="clockPanel">
 <label for="streetMinute">街区时间 · 上海</label><output id="clockStatus" for="streetMinute"></output>

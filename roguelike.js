@@ -71,7 +71,7 @@ export function createWanted(ctx,storage=scores){
  ui.innerHTML=`
  <div id="rStats"><div id="rVitals"></div><button id="rWeapon" title="切换武器 · 1–5"></button><button id="rReload">↻ 换弹</button></div><div id="rTop"><button id="rFull">全屏</button> <button id="rExit">退出</button></div>
  <div id="rAlert"></div><div id="rHint"></div>
- <div id="rSight"></div><div id="rEvolve" hidden></div><div id="rKeys"><button id="rRoll">翻滚</button> <button id="rCar">上车</button> <button id="rFire">攻击</button></div>
+ <div id="rEvolve" hidden></div><div id="rKeys"><button id="rRoll">翻滚</button> <button id="rCar">上车</button> <button id="rFire">攻击</button></div>
  <section id="rModal" hidden></section>`;
  const modal=$('rModal');
  $('rFull').onclick=()=>$('fullscreen').click();
@@ -100,9 +100,8 @@ export function createWanted(ctx,storage=scores){
    fire=false,next=0,shake=0,spawnAt=0,left=0,paused=false,alertUntil=0,ended=false;
   let rerolls=2,offered=[],choosing=false,power=1,streak=0,evolvedUntil=0;
   const counts=paths.map(()=>0),has=id=>chosen.includes(id),superGun=i=>counts[i]>=3;
-  const progress=()=>paths.map((name,i)=>name+(superGun(i)?'★':counts[i]+'/3')).join(' ');
   const multiplier=()=>1+Math.max(0,wave-5)*.25;
-  const feedback=['pistol','shotgun','smg','rocket','laser'].map(name=>({name,shots:0,vibrate:0,camera:0,button:0,sight:0,explosions:0}));
+  const feedback=['pistol','shotgun','smg','rocket','laser'].map(name=>({name,shots:0,vibrate:0,camera:0,button:0,explosions:0}));
   let lastVibrate=null,blastReady=0,hapticReady=0,kickAt=-1,kickSlot=0;
   function vibrate(slot,ms){
    const now=performance.now();
@@ -118,12 +117,10 @@ export function createWanted(ctx,storage=scores){
    const f=feedback[slot];f.shots++;f.camera++;
    kickAt=t;kickSlot=slot;
    vibrate(slot,[13,37,8,48,19][slot]);
-   for(const [id,key,transform] of [['rFire','button','translateY(2px) scale(.89)'],['rSight','sight','scale(1.65)']]){
-    const node=$(id);
-    node.getAnimations?.().forEach(a=>a.cancel());
-    node.animate?.([{transform},{transform:'none'}],{duration:[115,185,70,210,105][slot],easing:'ease-out'});
-    f[key]++;
-   }
+   const button=$('rFire');
+   button.getAnimations?.().forEach(a=>a.cancel());
+   button.animate?.([{transform:'translateY(2px) scale(.89)'},{transform:'none'}],{duration:[115,185,70,210,105][slot],easing:'ease-out'});
+   f.button++;
   }
   function snapshot(){
    const byPath=fn=>Object.freeze(Object.fromEntries(paths.map((name,i)=>[name,fn(i)])));
@@ -1176,7 +1173,7 @@ export function createWanted(ctx,storage=scores){
    const item=weapons[weapon+1];
 
    const button=$('rWeapon');
-   const caption=item.name+' '+item.mag+'/'+(weapon<0?'12 ∞':item.reserve)+(loading?' · 换弹中…':'　⇄');
+   const caption=item.name+(superGun(weapon<0?4:weapon)?'★':'')+' '+item.mag+'/'+(item.reserve===Infinity?'∞':item.reserve)+' ⇄';
    if(button.textContent!==caption)button.textContent=caption;
    button.style.setProperty('--loaded',loading?(100*loading.u)+'%':'0%');
    $('rAlert').hidden=t>alertUntil;
@@ -1188,7 +1185,6 @@ export function createWanted(ctx,storage=scores){
    $('rEvolve').hidden=t>=evolvedUntil;
    const stars=Math.min(5,wave);
    const stats=`<div><b>${'★'.repeat(stars)}</b><span>${'★'.repeat(5-stars)}</span>　WAVE ${wave<=5?'0'+wave+' / 05':wave+' 无尽 ×'+multiplier()}　 ${timeLabel(t)}</div>
-   <div class="rProgress">${progress()}</div>
    击倒 ${kills}　撞飞 ${rams}　赏金 ¥${score()}　${car?'耐久 '+Math.ceil(car.hp):''}
    <div>生命 ${Math.max(0,hp)} ${bar(hp,'#39edb1')} 护盾 ${shield} ${bar(Math.min(100,shield),'#46caff')}${car?bar(car.hp,'orange'):''}</div>
    ${boss?'封锁机甲 '+bar(100*boss.hp/boss.max,'red'):''}${drop?'　◆ 补给 '+Math.round(distance(pos,drop.position))+'m':''}`;
