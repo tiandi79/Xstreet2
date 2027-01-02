@@ -232,9 +232,9 @@ async function serveCardAsset(req,env){
   return new Response(asset.body,{status:asset.status,headers});
 }
 async function rogueLeaders(db){
-  const {results}=await db.prepare(`SELECT p.profile,s.score,s.won,s.stars,s.kills,s.rams,s.elapsed_ms AS elapsedMs,s.grade
+  const {results}=await db.prepare(`SELECT p.profile,s.score,s.won,s.stars,COALESCE(s.wave,CASE WHEN s.won THEN 5 ELSE s.stars END) AS wave,s.kills,s.rams,s.elapsed_ms AS elapsedMs,s.grade
     FROM rogue_scores s LEFT JOIN places p ON p.id=s.handle
-    ORDER BY s.won DESC,s.score DESC,s.elapsed_ms,s.rowid LIMIT 10`).all();
+    ORDER BY s.won DESC,wave DESC,s.score DESC,s.elapsed_ms,s.rowid LIMIT 10`).all();
   return results.map(({profile,...stats})=>{
     if(!profile)return {...stats,handle:'',name:'游客',avatar_url:'',guest:true};
     const {handle,name,avatar_url}=JSON.parse(profile);
@@ -246,14 +246,18 @@ async function rogueResult(db,body,identified){
   const {browser,score,won,stars,kills,rams,elapsedMs,grade}=body;
   if(!identified||typeof won!=='boolean'||![score,stars,kills,rams,elapsedMs].every(n=>Number.isSafeInteger(n)&&n>=0)
     ||stars<1||stars>5||!elapsedMs||!['S','A','B'].includes(grade))return reply({},400);
-  const write=await db.prepare(`INSERT INTO rogue_scores(browser,handle,score,won,stars,kills,rams,elapsed_ms,grade)
+  const wave=body.wave===undefined?(won?5:stars):body.wave;
+  if(!Number.isSafeInteger(wave)||wave<1||(won&&wave<5))return reply({},400);
+  // Reaching endless proves the campaign was cleared, even on a later defeat.
+  const write=await db.prepare(`INSERT INTO rogue_scores(browser,handle,score,won,stars,kills,rams,elapsed_ms,grade,wave)
     VALUES (?,(SELECT h.handle FROM battle_homes h JOIN places p ON p.id=h.handle
-      WHERE h.browser=? AND p.profile IS NOT NULL),?,?,?,?,?,?,?)
+      WHERE h.browser=? AND p.profile IS NOT NULL),?,?,?,?,?,?,?,?)
     ON CONFLICT(browser) DO UPDATE SET handle=excluded.handle,score=excluded.score,won=excluded.won,
-      stars=excluded.stars,kills=excluded.kills,rams=excluded.rams,elapsed_ms=excluded.elapsed_ms,grade=excluded.grade
-    WHERE excluded.won>rogue_scores.won OR (excluded.won=rogue_scores.won AND
-      (excluded.score>rogue_scores.score OR (excluded.score=rogue_scores.score AND excluded.elapsed_ms<rogue_scores.elapsed_ms)))`)
-    .bind(browser,browser,score,Number(won),stars,kills,rams,elapsedMs,grade).run();
+      stars=excluded.stars,kills=excluded.kills,rams=excluded.rams,elapsed_ms=excluded.elapsed_ms,grade=excluded.grade,wave=excluded.wave
+    WHERE (excluded.won,excluded.wave,excluded.score,-excluded.elapsed_ms)>
+      (rogue_scores.won,COALESCE(rogue_scores.wave,CASE WHEN rogue_scores.won THEN 5 ELSE rogue_scores.stars END),
+       rogue_scores.score,-rogue_scores.elapsed_ms)`)
+    .bind(browser,browser,score,Number(won||wave>5),stars,kills,rams,elapsedMs,grade,wave).run();
   return reply({recorded:write.meta.changes>0,leaders:await rogueLeaders(db)});
 }
 
@@ -332,7 +336,7 @@ export default {
       const battle=pathname.match(/^\/api\/battle\/(home|result)$/);
       if(pathname==='/api/rogue/leaderboard'&&req.method==='GET')
         return reply({leaders:await rogueLeaders(env.DB)});
-      if(battle||pathname==='/api/rogue/result'){
+      if(battle||pathname==='/api/rogue/result'||pathname==='/api/rogue/leaderboard'){
         if(req.method!=='POST'||req.headers.get('Origin')!==origin||req.headers.get('X-Street')!=='1')return reply({},403);
         return await battleRequest(req,env.DB,battle?.[1]??'rogue');
       }
