@@ -91,93 +91,95 @@
  #rAlert{top:110px}
  #rHint{bottom:2%}
 }
-#rModal:has(#rCards){
- background:radial-gradient(ellipse at 50% 45%,#142444b8,#040815ee 85%),repeating-linear-gradient(125deg,#ffffff07 0 1px,transparent 1px 6px);
- backdrop-filter:blur(10px);font-family:system-ui,"Noto Sans CJK SC",sans-serif
-}
-#rDraft{width:min(91%,1060px);display:grid;justify-items:center;gap:clamp(12px,3.3dvh,32px);line-height:1.35}
-#rDraft .rWave{display:flex;align-items:center;gap:16px;color:#8de3ff;font:800 13px system-ui;letter-spacing:3px}
-.rWave:before,.rWave:after{content:"";height:1px;width:62px;background:linear-gradient(90deg,transparent,#68cafa)}
-.rWave:after{transform:scaleX(-1)}
-#rDraft h2{font-size:clamp(22px,4.8vmin,40px);margin:8px 0 0;letter-spacing:.05em;text-shadow:0 2px 14px #8fccff44}
-#rPaths{display:flex;gap:clamp(10px,2.8vw,38px);font-size:14px;color:#d4e1f7}
-#rPaths>span,.rMeter{display:flex;align-items:center;gap:8px}
-#rPaths>span{--tone:#65dbff}
-#rPaths .ready{--tone:#ffda79;color:var(--tone)}
-.rPips{display:inline-flex;gap:4px}
-.rPips i{width:7px;height:7px;border-radius:50%;border:1px solid #ffffff50;background:#02092166;box-sizing:border-box}
-.rPips i.on{background:var(--tone);border-color:var(--tone);box-shadow:0 0 7px var(--tone)}
-#rCards{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:2vw}
+/* Street-style upgrade picker. Keep the scenery sharp outside the cards. */
+#rModal:has(#rDraft){background:rgba(18,28,42,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+#rDraft{width:min(88%,900px);margin:auto;display:grid;justify-items:center;gap:clamp(12px,2.4dvh,22px);line-height:1.35;color:#183b38;font-family:system-ui,sans-serif}
+#rDraft>div:first-child,#rPaths{background:rgba(255,253,248,.85);border:1px solid #ffffffbf;border-radius:18px;box-shadow:0 4px 18px #11383322}
+#rDraft>div:first-child{padding:8px 24px 10px}
+#rDraft .rWave{color:#30695b;font-size:12px;letter-spacing:1px}
+#rDraft h2{font-size:clamp(21px,3.7vmin,30px);margin:2px 0 0;color:#123f39}
+#rPaths{display:flex;gap:clamp(10px,2vw,24px);padding:8px 18px;font-size:13px;color:#28574d;--ink:#21836c}
+#rPaths>span,#rDraft .rMeter{display:flex;align-items:center;gap:6px}
+#rPaths .ready{--ink:#a75a07;color:var(--ink)}
+#rDraft .rPips{display:inline-flex;gap:4px}
+#rDraft .rPips i{width:7px;height:7px;border-radius:50%;background:#cbd8d5;box-shadow:inset 0 1px 2px #183b3817}
+#rDraft .rPips i.on{background:var(--ink)}
+#rCards{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.7vw,22px)}
 #rogue #rCards button{
- --wash:color-mix(in srgb,var(--tone) 26%,transparent);
- --edge:color-mix(in srgb,var(--tone) 74%,transparent);
- position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-items:center;
- grid-template-rows:auto 1fr auto 3.5em auto auto;gap:1.5dvh;
- min-width:0;height:min(56dvh,460px);padding:clamp(14px,2.8vmin,26px);
- font-family:inherit;font-size:clamp(14px,1.8vmin,17px);line-height:1.5;
- background:radial-gradient(ellipse at 50% 14%,var(--wash),transparent 60%),linear-gradient(160deg,#243047ea,#0c1426ed 65%,#10192bf5);
- border:1px solid var(--edge);border-radius:20px;box-shadow:0 14px 32px #0006,0 0 20px var(--wash),inset 0 1px 14px #ffffff09;
- transition:transform .18s,filter .18s;animation:rDeal .29s ease-out backwards;cursor:pointer
+ --ink:color-mix(in srgb,var(--tone) 45%,#071632);
+ --pastel:color-mix(in srgb,var(--tone) 27%,white);
+ --rim:color-mix(in srgb,var(--tone) 74%,white);
+ position:relative;overflow:hidden;display:grid;justify-items:center;align-items:center;
+ grid-template-rows:auto 1fr auto 3em auto auto;gap:clamp(5px,1.1dvh,10px);
+ height:clamp(300px,47dvh,376px);padding:clamp(14px,2.3vmin,21px);
+ color:#183b38;font:700 clamp(14px,1.95vmin,16px)/1.5 system-ui,sans-serif;
+ background:linear-gradient(var(--pastel),transparent 24%),rgba(255,253,248,.84);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ border:1.5px solid var(--rim);border-radius:22px;
+ box-shadow:0 8px 24px #11383329,0 2px 5px #11383312,inset 0 1px 2px white;
+ transition:transform .16s,box-shadow .16s;animation:rDeal .24s ease-out backwards
 }
-#rogue #rCards button:nth-child(2){animation-delay:.055s}
-#rogue #rCards button:nth-child(3){animation-delay:.11s}
-#rogue #rCards .legend{--edge:#ffdf85;background:radial-gradient(ellipse at 50% 10%,#ffa91850,transparent 64%),linear-gradient(150deg,#393341ed,#171726ef 70%,#292027);box-shadow:0 14px 32px #0006,0 0 28px #ffaa193d,inset 0 0 22px #ffbc4117}
-#rCards button:before,#rCards button:after{content:"";position:absolute;pointer-events:none}
-#rCards button:before{inset:5px;border:1px solid #ffffff17;border-radius:inherit}
-#rCards button:after{top:0;left:12%;width:76%;height:3px;background:linear-gradient(90deg,transparent,var(--tone),white,var(--tone),transparent);box-shadow:0 0 13px var(--tone)}
-#rCards .legend:after{height:4px;background-size:150% 100%;animation:rGleam 4s ease-in-out infinite alternate}
-#rCards .rTags{display:flex;width:100%;align-items:center;justify-content:space-between;color:#e7edf9;font-size:.95em}
-#rCards .rTags small{font-size:1em;letter-spacing:1px;color:var(--tone);border:1px solid var(--edge);background:#080f2166;padding:2px 10px;border-radius:6px}
-#rCards b{position:relative;display:grid;place-items:center;width:clamp(68px,13dvh,114px);aspect-ratio:1;border-radius:50%;border:1px solid var(--tone);background:radial-gradient(circle,var(--wash),#080f20aa);color:var(--tone);box-shadow:0 0 0 6px #ffffff08,0 0 0 7px var(--wash),0 0 30px var(--wash),inset 0 0 15px var(--wash);font:900 clamp(34px,7dvh,64px)/1 system-ui;text-shadow:0 0 15px var(--edge)}
-#rCards b:after{content:"";position:absolute;inset:-11px;border:2px solid transparent;border-left-color:var(--tone);border-right-color:var(--tone);border-radius:50%;transform:rotate(-35deg)}
-#rCards b svg{width:66%;height:auto;filter:drop-shadow(0 0 6px var(--edge))}
-#rCards strong{font-size:clamp(20px,3.6vmin,32px);letter-spacing:.04em}
-#rCards .rDesc{color:#d7dfef;font-weight:500;font-size:1.1em;text-wrap:balance;align-self:start}
-.rMeter{color:var(--tone);font-size:.95em}
-#rCards em{color:var(--tone);font-style:normal;width:100%;border-top:1px solid var(--wash);padding-top:1.6dvh;letter-spacing:2px}
-#rogue #rReroll{display:flex;align-items:center;gap:12px;padding:9px 19px;border:1px solid #ffefad;background:linear-gradient(#ffe792,#ffbf45);box-shadow:0 3px #a9600b,0 5px 22px #ffba3026;color:#2b1c08;font-size:16px;transition:transform .12s,filter .12s;cursor:pointer}
-#rReroll b{font-size:.84em;border-radius:8px;padding:4px 9px;background:#362000;color:#ffdf83}
-#rogue #rReroll:disabled{filter:grayscale(1);opacity:.5;cursor:default}
-@keyframes rDeal{from{opacity:0;transform:translateY(13px)}}
-@keyframes rGleam{from{background-position:0%}to{background-position:100%}}
-@media(hover:hover){#rogue #rCards button:hover{transform:translateY(-5px);filter:brightness(1.15)}}
-#rogue #rCards button:active,#rogue #rReroll:enabled:active{transform:scale(.97);filter:brightness(.86)}
+#rogue #rCards button:nth-child(2){animation-delay:.05s}
+#rogue #rCards button:nth-child(3){animation-delay:.1s}
+#rogue #rCards .legend{--ink:#93530a;--rim:#efb64d;--pastel:#ffedbf}
+#rCards button:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--rim)}
+#rCards .legend:after{content:"✦";position:absolute;right:19px;top:0;background:linear-gradient(125deg,#ffdc7d,#e9a32d);color:#754005;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);width:23px;height:32px;line-height:26px}
+#rCards .rTags{display:flex;width:100%;align-items:center;justify-content:space-between;color:#42645e;font-size:.94em}
+#rCards .legend .rTags{padding-right:32px;box-sizing:border-box}
+#rCards .rTags small{margin:0;font-size:1em;letter-spacing:0;color:var(--ink);background:var(--pastel);padding:2px 10px;border-radius:18px}
+#rCards b{display:grid;place-items:center;width:clamp(60px,11dvh,92px);aspect-ratio:1;border-radius:50%;background:linear-gradient(155deg,white,var(--pastel) 58%,var(--rim));color:var(--ink);box-shadow:inset 0 2px 3px white,0 3px 0 var(--rim),0 6px 12px #17493e17;font:900 clamp(30px,5.6dvh,46px)/1 system-ui}
+#rCards b svg{width:61%;height:auto}
+#rCards strong{font-size:clamp(19px,3.25vmin,26px);color:#123f39}
+#rCards .rDesc{color:#354957;font-weight:500;font-size:1.05em;text-wrap:balance;align-self:start}
+#rDraft .rMeter{color:var(--ink);font-size:.94em}
+#rCards em{color:#176654;font-style:normal;width:100%;border-top:1px solid #17665426;padding-top:1.2dvh}
+#rogue #rReroll{display:flex;align-items:center;gap:12px;padding:8px 18px 8px 22px;border-radius:28px;border:2px solid #fff4ce;background:#ffce69;box-shadow:0 4px 14px #102a2833;color:#402c0a;font-size:16px;transition:transform .12s,background .12s}
+#rReroll b{font-size:.82em;border-radius:18px;padding:4px 10px;background:#fff7df;color:#744509}
+#rogue #rReroll:disabled{background:#e2e8e5;color:#667773;border-color:#ffffffa8;box-shadow:none;cursor:default}
+#rReroll:disabled b{color:inherit;background:#ffffff85}
+@keyframes rDeal{from{opacity:0;transform:translateY(8px)}}
+@media(hover:hover){#rogue #rCards button:hover{transform:translateY(-4px);box-shadow:0 12px 28px #11383338,inset 0 1px 2px white}}
+#rogue #rCards button:active,#rogue #rReroll:enabled:active{transform:scale(.97)}
+#rogue #rReroll:enabled:active{background:#ffb53d}
 @media(orientation:portrait){
- #rDraft{gap:2.3dvh;width:min(92%,560px)}
- #rPaths{width:100%;justify-content:space-around;gap:0;font-size:12px}
- #rPaths>span{flex-direction:column;gap:5px}
- #rCards{grid-template-columns:1fr;gap:1.65dvh}
- #rogue #rCards button{height:min(20dvh,190px);grid-template-columns:26% 1fr auto;grid-template-rows:auto auto 1fr auto;gap:3px 8px;padding:13px 16px;text-align:left;justify-items:start;font-size:13px}
- #rCards b{grid-area:1/1/5/2;justify-self:center;width:min(15vw,70px);font-size:32px}
+ #rDraft{gap:1.55dvh;width:min(89%,490px)}
+ #rPaths{width:100%;box-sizing:border-box;justify-content:space-around;gap:0;padding:7px 4px;font-size:12px}
+ #rPaths>span{flex-direction:column;gap:4px}
+ #rCards{grid-template-columns:1fr;gap:1.35dvh}
+ #rogue #rCards button{height:clamp(134px,17.5dvh,165px);grid-template-columns:24% 1fr auto;grid-template-rows:auto auto 1fr auto;gap:1px 8px;padding:11px 15px;text-align:left;justify-items:start;font-size:13px}
+ #rCards b{grid-area:1/1/5/2;justify-self:center;width:min(15vw,66px);font-size:30px}
  #rCards .rTags,#rCards strong,#rCards .rDesc{grid-column:2/4}
- #rCards strong{font-size:20px}
- #rCards .rDesc{font-size:13px;align-self:center}
- #rCards em{width:auto;justify-self:end;letter-spacing:0;border:0;padding:0;font-size:12px}
- .rMeter{font-size:12px;gap:5px}
+ #rCards strong{font-size:19px}
+ #rCards .rDesc{font-size:13px;align-self:center;line-height:1.35}
+ #rCards em{width:auto;justify-self:end;border:0;padding:0;font-size:12px}
+ #rDraft .rMeter{font-size:12px;gap:4px}
  #rCards .rTags small{padding:1px 6px}
 }
 @media(orientation:landscape) and (max-height:560px){
- #rDraft{gap:2dvh;width:92%}
+ #rDraft{gap:1.5dvh;width:92%}
+ #rDraft>div:first-child{padding:2px 15px}
  #rDraft .rWave{display:none}
  #rDraft h2{margin:0;font-size:5.5dvh}
- #rPaths{font-size:12px}
- #rogue #rCards button{height:60dvh;padding:8px 12px;gap:2px;font-size:12px;grid-template-rows:auto 1fr auto 3em auto auto}
- #rCards b{width:10dvh;font-size:7dvh}
- #rCards b:after{inset:-6px}
+ #rPaths{font-size:12px;padding:3px 12px}
+ #rogue #rCards button{height:60dvh;padding:8px 12px;gap:2px;font-size:12px;grid-template-rows:auto 1fr auto 3em auto auto;border-radius:16px}
+ #rCards b{width:10dvh;font-size:6dvh}
+ #rCards .legend:after{right:10px;width:16px;height:23px;line-height:20px}
+ #rCards .legend .rTags{padding-right:18px}
+ #rCards .rTags small{padding:1px 4px}
  #rCards strong{font-size:4.5dvh}
  #rCards .rDesc{font-size:12px}
  #rCards em{padding-top:2px}
- #rogue #rReroll{padding:4px 15px;font-size:14px}
+ #rogue #rReroll{padding:3px 15px;font-size:14px}
 }
 @media(orientation:portrait) and (max-height:710px){
- #rDraft{gap:1.5dvh}
+ #rDraft{gap:1dvh}
  #rCards{gap:1dvh}
- #rogue #rCards button{height:max(128px,21dvh);padding:7px 12px;gap:0 6px}
+ #rogue #rCards button{height:max(125px,20dvh);padding:7px 12px;gap:0 6px}
  #rCards strong{font-size:17px}
  #rCards .rDesc{line-height:1.25}
  #rogue #rReroll{padding:5px 12px}
 }
-@media(prefers-reduced-motion:reduce){#rogue #rCards button,#rogue #rCards button:after{animation:none;transition:none}}
+@media(prefers-reduced-motion:reduce){#rogue #rCards button{animation:none;transition:none}}
 .wanted #runToggle,.wanted aside{display:none!important}
 @media(max-width:760px){#rTop button{display:block;padding:6px}#rStats{padding:4px 7px}#rHint{bottom:24%}}
 @media(orientation:portrait){#rStats{left:auto;transform:none;right:4px}#rKeys button{width:48px}}
