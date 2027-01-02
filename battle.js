@@ -11,6 +11,20 @@ const guns=[
   {name:'冲锋枪',range:26,delay:.15,damage:10},
   {name:'步枪',range:37,delay:.25,damage:22}
 ];
+// Durations in ms, except for the existing simulation clock (seconds).
+const shotProfiles=[
+  null,
+  {ms:13,lift:.047,damping:130,press:.89,spread:1.55,pulse:115,trail:210,width:.065,tail:3.4,flash:95,color:0xffb336},
+  {ms:8,lift:.034,damping:88,press:.91,spread:1.42,pulse:82,trail:180,width:.055,tail:2.5,flash:78,color:0xff8226},
+  {ms:24,lift:.075,damping:165,press:.86,spread:1.72,pulse:145,trail:240,width:.086,tail:6,flash:116,color:0xffcd54}
+];
+// Triangle sweep [Hz, Hz, seconds, gain], bandpass noise [Hz, seconds, gain].
+const attackSounds=[
+  {tone:[145,52,.12,.17],noise:[680,.15,.24]},
+  {tone:[680,108,.106,.18],noise:[4100,.11,.36]},
+  {tone:[335,71,.062,.15],noise:[2200,.072,.31]},
+  {tone:[240,48,.175,.29],noise:[2950,.155,.49]}
+];
 const colors=['#ff4359','#50cfff','#ca78ff','#ffbd2b','#26f5ef'];
 const shieldMax=50;
 const hpColor=h=>h>55?'#45e999':h>25?'#ffd459':'#ff5248';
@@ -98,8 +112,9 @@ function chooseLanding(nodes,districts,H,last){
   return {center,landing,radius:best};
 }
 
-export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,districts,people,plots,me,showPortrait,lanes,distance,H,strongCamo=()=>true,getKaya=()=>null,getYaw=()=>0,onDrop=()=>{},face,resetControls}){
+export function createBattle({testing=false,onWin,submitBattle,scene,camera,view,pos,nodes,streets,districts,people,plots,me,showPortrait,lanes,distance,H,strongCamo=()=>true,getKaya=()=>null,getYaw=()=>0,onDrop=()=>{},face,resetControls}){
   let round,lastCenter;
+  if(testing)Object.defineProperty(window,'__battleDebug',{configurable:true,get:()=>round?.debug()??null});
   function startBattle(){
     stopBattle();
     resetControls();
@@ -112,7 +127,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
     const player={p:pos,hp:100,shield:0,gun:0,next:0};
     const actors=[player],items=[],kills=[],held=new Set();
     const ui=$('battleUI'),attack=$('attack');
-    const game=round={center,actors,items,radius,finished:false,altitude:30,dispose,step,syncCombat};
+    const game=round={center,actors,items,radius,finished:false,altitude:30,dispose,step,syncCombat,debug};
     scene.add(root);
     document.body.classList.add('battling');
     $('map').inert=true;
@@ -123,22 +138,92 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
     let time=0,tick=1,newsUntil=4,redUntil=0,tap=false,audio;
     $('battleNews').textContent='空降中 · 微调落点';
     attack.disabled=true;
+    const sight=$('battleSight');
+    sight.hidden=true;
+    const feedback=guns.map(({name},id)=>({id,name,shots:0,vibrate:0,camera:0,button:0,sight:0}));
+    let lastVibrate=null,vibrateAfter=0,buttonPulse,sightPulse,forcedGun=null;
+    function debug(){
+      return {altitude:game.altitude,finished:game.finished,gun:player.gun,lastVibrate,
+        audioState:audio?.state??"unavailable",feedback:feedback.map(f=>({...f})),
+        activeEffects:trails.length+actors.filter(a=>a.weapon?.userData.muzzle.visible).length,
+        tracers:trails.filter(f=>f.core.visible).length,impacts:trails.filter(f=>f.burst.visible).length,
+        flashes:actors.filter(a=>a.weapon?.userData.muzzle.visible).length,
+        playerEffects:trails.filter(f=>f.local).length,
+        equip(id){
+          if(round!==game||game.finished||game.altitude||!Number.isInteger(id)||!guns[id])return false;
+          forcedGun=player.gun=id;player.shot=undefined;player.next=time;
+          return true;
+        }};
+    }
+    function pulse(type){
+      const f=feedback[type],profile=shotProfiles[type],now=performance.now();
+      if(now>=vibrateAfter&&typeof navigator.vibrate==='function'){
+        try{
+          navigator.vibrate(profile.ms);
+          f.vibrate++;lastVibrate=profile.ms;vibrateAfter=now+profile.ms+35;
+        }catch{}
+      }
+      const timing={duration:profile.pulse,easing:'ease-out'};
+      buttonPulse?.cancel();sightPulse?.cancel();
+      buttonPulse=attack.animate?.([{scale:String(profile.press)},{scale:'1.035',offset:.72},{scale:'1'}],timing);
+      sightPulse=sight.animate?.([{scale:String(profile.spread)},{scale:'1'}],timing);
+      if(buttonPulse)f.button++;
+      if(sightPulse)f.sight++;
+    }
+    function clearShots(){
+      buttonPulse?.cancel();sightPulse?.cancel();sight.hidden=true;
+      for(const f of trails)f.group.visible=false;
+      trails.length=0;
+      for(const a of actors)if(a.weapon)a.weapon.userData.muzzle.visible=false;
+    }
     $('battleShield').hidden=true;
+    let powder;
+    function resumeAudio(){
+      if(!audio||audio.state==='running'||audio.state==='closed')return;
+      try{audio.resume()?.catch(()=>{})}catch{}
+    }
     try{
       const Context=window.AudioContext||window.webkitAudioContext;
       audio=new Context();
-      audio.resume().catch(()=>{});
+      resumeAudio();
+      powder=audio.createBuffer(1,Math.ceil(audio.sampleRate*.2),audio.sampleRate);
+      const samples=powder.getChannelData(0);
+      for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
     }catch{}
-    function sound(hit){
+    function playVoice(source,start,duration,level,filter){
+      const envelope=audio.createGain();
+      envelope.gain.setValueAtTime(0,start);
+      envelope.gain.linearRampToValueAtTime(level,start+.002);
+      envelope.gain.exponentialRampToValueAtTime(.001,start+duration);
+      if(filter)source.connect(filter);
+      (filter||source).connect(envelope);
+      envelope.connect(audio.destination);
+      source.onended=()=>{
+        source.disconnect();filter?.disconnect();envelope.disconnect();
+        source.onended=null;
+      };
+      source.start(start);source.stop(start+duration+.005);
+    }
+    function tone(from,to,duration,level,delay=0){
       if(!audio)return;
-      const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
-      osc.type=hit?'triangle':'sawtooth';
-      osc.frequency.setValueAtTime(hit?160:620,now);
-      osc.frequency.exponentialRampToValueAtTime(46,now+.09);
-      gain.gain.setValueAtTime(hit ? .18 : .045,now);
-      gain.gain.exponentialRampToValueAtTime(.001,now+.12);
-      osc.connect(gain).connect(audio.destination);
-      osc.start();osc.stop(now+.13);
+      const osc=audio.createOscillator(),start=audio.currentTime+delay;
+      osc.type='triangle';
+      osc.frequency.setValueAtTime(from,start);
+      osc.frequency.exponentialRampToValueAtTime(to,start+duration*.75);
+      playVoice(osc,start,duration,level);
+    }
+    function attackSound(id,target){
+      if(!audio)return;
+      const profile=attackSounds[id];
+      tone(...profile.tone);
+      if(powder){
+        const [hz,duration,gain]=profile.noise;
+        const source=audio.createBufferSource(),filter=audio.createBiquadFilter();
+        source.buffer=powder;
+        filter.type='bandpass';filter.frequency.value=hz;filter.Q.value=.72;
+        playVoice(source,audio.currentTime,duration,gain,filter);
+      }
+      if(target)tone(target.shield?1920:1330,680,.067,.09,.045);
     }
     function listen(el,type,fn){el.addEventListener(type,fn,{signal:events.signal})}
     const portraits=new Set();
@@ -216,6 +301,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
     for(const el of [view,attack]){
       listen(el,'pointerdown',e=>{
         if(game.altitude||e.button!==0||el===view&&e.pointerType!=='mouse')return;
+        resumeAudio();
         el.setPointerCapture(e.pointerId);
         held.add(e.pointerId);tap=true;
       });
@@ -232,7 +318,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       if(e.code==='Escape'&&!e.repeat)return stopBattle();
       if(!game.finished&&(e.code==='Space'||e.code==='KeyJ')){
         e.preventDefault();
-        if(!game.altitude&&!e.repeat){held.add(e.code);tap=true}
+        if(!game.altitude&&!e.repeat){resumeAudio();held.add(e.code);tap=true}
       }
     });
     listen(window,'keyup',e=>held.delete(e.code));
@@ -261,6 +347,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       return a?.user?fighter(a.user):a?.reason||'安全区外伤害';
     }
     function dispose(){
+      clearShots();
       closeRanks();
       events.abort();audio?.close().catch(()=>{});
       removeChutes();
@@ -585,7 +672,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
           if(a.shield===shieldMax)continue;
           a.shield=shieldMax;a.paint?.();
         }else if(item.type){
-          if(item.type<=a.gun)continue;
+          if(item.type<=a.gun||(a===player&&forcedGun!==null))continue;
           a.gun=item.type;a.shot=undefined;
         }else{
           if(a.hp===100)continue;
@@ -598,7 +685,7 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       const absorbed=Math.min(a.shield,amount);
       a.shield-=absorbed;
       a.hp=Math.max(0,a.hp-(amount-absorbed));
-      if(a===player){redUntil=time+.18;sound(true)}
+      if(a===player){redUntil=time+.18;tone(160,46,.12,.18)}
       else {a.flash=time+.12;a.paint()}
       if(a.hp)return;
       a.fell=time;
@@ -607,10 +694,10 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       newsUntil=time+3;
       const alive=actors.filter(b=>b.hp);
       if(player.hp&&alive.length>1)return;
-      game.finished=true;
+      game.finished=true;clearShots();
       const won=player.hp>0,placement=won?1:alive.length+1;
       closeRanks();toggle.hidden=true;
-      if(player.hp)onWin?.();
+      if(player.hp&&!testing)onWin?.();
       const house=plots.filter(p=>people.has(p.id)).sort((p,q)=>distance(p,pos)-distance(q,pos))[0];
       $('battleTitle').textContent=player.hp?'大吉大利，今晚吃鸡！':'你被淘汰了';
       const summary=$('battleSummary');
@@ -644,12 +731,12 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       const button=$('battleRank'),board=$('battleBoard'),title=$('battleTitle');
       const reportTitle=title.textContent;
       board.hidden=true;board.replaceChildren();summary.hidden=false;
-      button.hidden=!submitBattle;
+      button.hidden=!submitBattle||testing;
       $('battleResult').classList.toggle('victory',won);
       $('battleResult').hidden=false;
       $('battleResult').firstElementChild.scrollTop=0;
       resetControls();
-      if(!submitBattle)return;
+      if(!submitBattle||testing)return;
       const response=submitBattle(won,placement,elapsedMs).catch(()=>null);
       listen(button,'click',()=>{
         const open=board.hidden;
@@ -671,7 +758,61 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       for(let i=.7;i<d;i+=.7)if(!lanes(mix(p,q,i/d)).length)return false;
       return true;
     }
+    // One reusable group per concurrent tracer. Capture the muzzle only after
+    // the current frame's hand pose, so a moving shooter never drags old shots.
+    const trails=[],spares=[];
     const axis=new T.Vector3(0,0,1);
+    const tracerPaint=shotProfiles.map(p=>p&&flat(p.color,{fog:false,toneMapped:false}));
+    const enemyPaint=flat(0xef622c,{fog:false,toneMapped:false});
+    function makeTrail(){
+      const group=new T.Group(),burst=new T.Group();
+      root.add(group);group.add(burst);
+      const core=mesh(group,ball,hot,0,0,0),tail=mesh(group,ball,spark,0,0,0);
+      const flecks=[];
+      for(let i=0;i<6;i++){
+        const chip=mesh(burst,ball,i%2?hot:spark,0,0,0,.06,.06,.34);
+        const angle=i*2.4;
+        const direction=new T.Vector3(Math.cos(angle),Math.sin(angle),-.35-i*.09).normalize();
+        chip.quaternion.setFromUnitVectors(axis,direction);
+        flecks.push({chip,direction});
+      }
+      return {group,burst,core,tail,flecks,delta:new T.Vector3()};
+    }
+    function trace(a,muzzle){
+      const f=spares.pop()||makeTrail();
+      f.local=a===player;f.profile=shotProfiles[a.gun];f.start=time;f.hit=a.impact;
+      f.group.visible=true;
+      muzzle.getWorldPosition(f.group.position);
+      f.delta.subVectors(a.end,f.group.position);
+      f.length=f.delta.length();
+      f.group.quaternion.setFromUnitVectors(axis,f.delta.normalize());
+      f.tail.material=f.local?tracerPaint[a.gun]:enemyPaint;
+      f.burst.position.z=f.length;
+      trails.push(f);
+    }
+    function updateTrails(){
+      for(let i=trails.length-1;i>=0;i--){
+        const f=trails[i],p=f.profile,u=(time-f.start)*1000/p.trail;
+        if(u>=1){
+          f.group.visible=false;trails.splice(i,1);spares.push(f);continue;
+        }
+        const head=f.length*Math.min(1,.16+u*1.65);
+        const fade=Math.min(1,(1-u)*2.1);
+        const length=Math.min(head,p.tail)*fade;
+        const width=p.width*(f.local?1:.72)*fade;
+        f.tail.position.z=head-length/2;
+        f.tail.scale.set(width,width,length);
+        f.core.position.z=head;
+        f.core.scale.set(width*2,width*2,Math.min(head,.44*fade));
+        // The damage is still instantaneous. Only the visual travels.
+        f.burst.visible=f.hit&&u>=.45;
+        if(f.burst.visible){
+          const v=(u-.45)/.55;
+          f.burst.scale.setScalar((f.local?1:.65)*(1-v*v));
+          for(const {chip,direction} of f.flecks)chip.position.copy(direction).multiplyScalar(.18+v*.94);
+        }
+      }
+    }
     const spark=flat(0xffdf65,{fog:false}),hot=flat(0xfff8ce,{fog:false});
     const wind=own(new T.RingGeometry(.74,.83,24,1,-1.08,2.16));
     const windMat=flat(0xcfffff,{side:T.DoubleSide,transparent:true,opacity:.8,depthWrite:false});
@@ -681,12 +822,13 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       gun.add(new T.Mesh(models[type],alloy));
       const muzzle=new T.Group();
       gun.add(muzzle);muzzle.position.set(0,.075,-length-.025);
-      const size=[0,.085,.105,.18][type];
+      const size=[0,.145,.125,.21][type];
       mesh(muzzle,ball,spark,0,0,-size*.55,size*1.35,size*1.35,size*2);
       mesh(muzzle,cube,hot,0,0,-size,size*.41,size*.41,size*2.8);
       mesh(muzzle,cube,hot,0,0,-size*.6,size*2.65,size*.22,size*.28);
       mesh(muzzle,cube,hot,0,0,-size*.6,size*.22,size*2.65,size*.28);
-      gun.userData.muzzle=muzzle;
+      mesh(muzzle,ball,tracerPaint[type],0,0,-size*1.35,size*.65,size*.65,size*2.7);
+      muzzle.visible=false;gun.userData.muzzle=muzzle;
       return gun;
     }
     function equip(a,kaya){
@@ -709,7 +851,8 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
       const age=time-(a.shot??-10),type=a.gun;
       const duration=[.32,.24,.13,.245][type];
       const progress=Math.min(1,age/duration);
-      const kick=[0,.27,.11,.34][type]*(1-progress)**2;
+      const recoil=a===player?[0,.29,.14,.37]:[0,.27,.11,.34];
+      const kick=recoil[type]*(1-progress)**2;
       const punch=type?0:Math.sin(Math.PI*Math.min(1,progress+.04))*(progress<1?1:0);
       equip(a,kaya);
       const yaw=a===player?-getYaw():a.body.rotation.y+Math.PI;
@@ -725,7 +868,6 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
         aimEnemy(a,recoil,strike,age);
       }
       if(a.arc)a.arc.visible=false;
-      if(a.beam)a.beam.visible=false;
       if(!type){
         if(!punch||!a.hp)return;
         const arc=a.arc??=mesh(root,wind,windMat,0,0,0);
@@ -736,22 +878,26 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
         return;
       }
       const muzzle=a.weapon.userData.muzzle;
-      muzzle.visible=!!a.hp&&age<(a===player?[0,.065,.06,.095][type]:[0,.108,.088,.128][type]);
-      if(!muzzle.visible)return;
-      if(a!==player)muzzle.scale.setScalar(1.65-age*4);
-      const start=muzzle.getWorldPosition(new T.Vector3());
-      const delta=a.end.clone().sub(start);
-      const width=[0,.028,.038,.077][type];
-      const beam=a.beam??=mesh(root,cube,type===3?hot:spark,0,0,0);
-      beam.material=type===3?hot:spark;
-      beam.position.copy(start).addScaledVector(delta,.5);
-      beam.scale.set(width,width,delta.length());
-      beam.quaternion.setFromUnitVectors(axis,delta.normalize());
-      beam.visible=true;
+      const profile=shotProfiles[type],phase=age*1000/profile.flash;
+      muzzle.visible=!!a.hp&&phase<1;
+      if(muzzle.visible)muzzle.scale.setScalar((a===player?1.48:1.15)*(1-.75*phase));
+      if(a.pending){
+        trace(a,muzzle);a.pending=false;
+        if(a===player&&camera)feedback[type].camera++;
+      }
+      // app.js rebuilds the base camera each frame. Never change aim or yaw.
+      if(a===player&&camera&&age*1000<profile.damping){
+        const u=age*1000/profile.damping,k=profile.lift*(1-u)**2;
+        camera.translateY(k*Math.cos(6*u));
+        camera.translateX(a.side*.38*k*Math.sin(9*u));
+        camera.updateMatrixWorld();
+      }
     }
     function syncCombat(){
-      if(game.altitude)return;
+      if(game.altitude||game.finished)return;
+      sight.hidden=!player.gun;
       for(const a of actors)animateAttack(a,a===player?getKaya():null);
+      updateTrails();
     }
     function fire(a){
       const gun=guns[a.gun];
@@ -767,7 +913,10 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
         if(a===player)face(Math.atan2(dx,-dz));
         else a.body.rotation.y=Math.atan2(dx,dz);
       }
-      if(a===player)sound(false);
+      if(a===player){
+        feedback[a.gun].shots++;
+        attackSound(a.gun,target);
+      }
       a.shot=time;a.side=-(a.side||1);
       if(target)a.end=new T.Vector3(target.p.x,1.35,target.p.z);
       else if(a.gun){
@@ -775,6 +924,10 @@ export function createBattle({onWin,submitBattle,scene,view,pos,nodes,streets,di
         let d=.5;
         while(d<range&&lanes({x:pos.x+dx*d,z:pos.z+dz*d}).length)d+=.5;
         a.end=new T.Vector3(pos.x+dx*d,1.35,pos.z+dz*d);
+      }
+      if(a.gun){
+        a.pending=true;a.impact=!!target||distance(a.p,a.end)<gun.range;
+        if(a===player)pulse(a.gun);
       }
       a.next=time+gun.delay*(a===player?1:2.6+Math.random());
       if(target)damage(target,a===player?gun.damage:Math.ceil(gun.damage*.61),a);

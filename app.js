@@ -9,7 +9,9 @@ import * as T from './three.module.js';
 import {classifyByFollowers,model,release,ground,cityBackdrop,setLampLevel,setRoomLevel,renderFx,settleLot,selectDetail,restoreCanvasTextures,installRoofShadows} from './models.js';
 
 const $=id=>document.getElementById(id);
-const online=document.querySelectorAll('meta[name="street-d1"]').length>0;
+const battleTest=['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&
+  new URLSearchParams(location.search).get('cod212')==='1';
+const online=!battleTest&&document.querySelectorAll('meta[name="street-d1"]').length>0;
 const browserKey='xstreet2_browser_v1';
 function browserId(create=false){
   try{
@@ -1775,7 +1777,7 @@ window.addEventListener('keydown',e=>{
     page.classList.remove('compact');syncScreen();
   }
 });
-const classic=createBattle({onWin:()=>award('win'),submitBattle:online?submitBattle:null,scene,view,pos,nodes,streets,districts,people,plots,me:data.me,showPortrait,lanes,distance,H,
+const classic=createBattle({testing:battleTest,onWin:()=>award('win'),submitBattle:online?submitBattle:null,scene,camera,view,pos,nodes,streets,districts,people,plots,me:data.me,showPortrait,lanes,distance,H,
   strongCamo:()=>fx.battleModel!==false,
   getKaya:()=>kaya,getYaw:()=>yaw,
   face(angle){yaw=angle},

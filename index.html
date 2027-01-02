@@ -462,6 +462,11 @@ body .folded{width:40px;padding:0}
 #battleHP{display:block;height:7px;border-radius:5px;margin-top:4px}
 #battleUI #attack{position:absolute;right:var(--right);bottom:var(--bottom);width:72px;height:72px;border:3px solid white;background:#e94d26;color:white;border-radius:50%;font-size:18px;user-select:none}
 #battleUI #attack:active{background:#952e15}
+#battleUI #attack{touch-action:none;-webkit-touch-callout:none}
+#battleSight{position:absolute;left:50%;top:50%;pointer-events:none;width:20px;height:20px;
+ transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;box-sizing:border-box;
+ box-shadow:0 1px 4px #14312ea6,inset 0 0 3px #14312e99}
+#battleSight:after{content:"";position:absolute;inset:6px;border-radius:50%;background:#ffda78;box-shadow:0 0 2px #5d3100}
 .battling #runToggle{right:var(--right);bottom:calc(var(--bottom) + 82px)}
 #battleUI .result{position:absolute;inset:0;background:#07252c99;pointer-events:auto;align-content:center}
 #battleUI .card{max-width:80vw;padding:20px;max-height:80dvh;overflow:auto;overflow-wrap:anywhere}
@@ -666,6 +671,7 @@ header:has(#matches:not([hidden])) #guideFind,.battling .startGuide{display:none
 <div class="plate top"><span id="battleCount"></span> <button id="battleExit">退出</button></div>
 <div id="battleNews" role="status"></div>
 <div class="plate health"><span id="battleWeapon"></span><i id="battleHP"></i><i id="battleShield" hidden></i></div>
+<div id="battleSight" aria-hidden="true" hidden></div>
 <button id="attack">攻击</button>
 <div class="result" id="battleResult" hidden><div class="plate card">
 <div class="feast" aria-hidden="true">
